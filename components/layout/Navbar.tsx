@@ -190,9 +190,11 @@ export const Navbar: React.FC = () => {
               {/* Portal Jump Button */}
               <Link
                 href={currentUser.role === 'admin' ? '/teacher' : '/profile'}
-                className="px-3 py-1.5 rounded-md text-xs font-cyber font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 shadow-[0_0_12px_rgba(0,240,255,0.3)] transition-all"
+                className="px-3.5 py-1.5 rounded-full text-xs font-thai font-bold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-105 shadow-sm transition-all"
               >
-                {currentUser.role === 'admin' ? 'ไปแดชบอร์ดครู' : 'โปรไฟล์นักเรียน'}
+                <span className="text-white">
+                  {currentUser.role === 'admin' ? 'ไปแดชบอร์ดครู' : 'โปรไฟล์นักเรียน'}
+                </span>
               </Link>
 
               {/* Direct Logout Button */}

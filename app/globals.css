@@ -369,7 +369,7 @@ html.light :is(
   .text-slate-100,
   .text-slate-200,
   .text-white
-):not(.arcade-dark-canvas):not(.arcade-dark-canvas *) {
+):not(.arcade-dark-canvas):not(.arcade-dark-canvas *):not(.bento-dark-card):not(.bento-dark-card *) {
   color: var(--text-primary) !important;
 }
 
@@ -377,7 +377,7 @@ html.light :is(
   .text-slate-300,
   .text-slate-400,
   .text-slate-500
-):not(.arcade-dark-canvas):not(.arcade-dark-canvas *) {
+):not(.arcade-dark-canvas):not(.arcade-dark-canvas *):not(.bento-dark-card):not(.bento-dark-card *) {
   color: var(--text-secondary) !important;
 }
 
@@ -393,7 +393,7 @@ html.light :is(
   .text-\[\#00CFEF\],
   .text-\[\#00cfef\],
   .text-\[\#00f0ff\]
-):not(.arcade-dark-canvas):not(.arcade-dark-canvas *) {
+):not(.arcade-dark-canvas):not(.arcade-dark-canvas *):not(.bento-dark-card):not(.bento-dark-card *) {
   color: var(--neon-accent) !important;
 }
 
@@ -448,9 +448,11 @@ html.light :is(
   color: #6d28d9 !important;
 }
 
-/* 8. Preserve Crisp White Text on Vibrant Solid Buttons, Badges & LEGO Blocks in Light Mode */
+/* 8. Preserve Crisp White Text on Vibrant Solid & Gradient Buttons/Badges in Light Mode */
 html.light :is(
   .bg-\[var\(--neon-accent\)\],
+  .bg-cyan-500,
+  .bg-cyan-600,
   .bg-sky-500,
   .bg-sky-600,
   .bg-blue-500,
@@ -467,21 +469,53 @@ html.light :is(
   .bg-pink-600,
   .from-sky-500,
   .from-sky-600,
-  .from-blue-600
-),
+  .from-blue-600,
+  .from-cyan-400,
+  .from-cyan-500
+):not(.bento-pill-btn),
 html.light :is(
   .bg-\[var\(--neon-accent\)\] *,
-  .bg-sky-500.text-white *,
-  .bg-sky-600.text-white *,
-  .bg-blue-600.text-white *,
-  .bg-violet-600.text-white *,
-  .bg-emerald-600.text-white *,
-  .bg-rose-600.text-white *,
-  .bg-pink-500.text-white *,
-  .from-sky-500.text-white *,
-  .from-sky-600.text-white *,
-  .from-blue-600.text-white *
-):not(input):not(select):not(textarea):not(.bg-amber-300):not(.bg-amber-400):not(.bg-white):not(.bg-white *):not(.bg-white\/90) {
+  .bg-cyan-500 *,
+  .bg-sky-500 *,
+  .bg-sky-600 *,
+  .bg-blue-600 *,
+  .bg-violet-600 *,
+  .bg-emerald-500 *,
+  .bg-emerald-600 *,
+  .bg-rose-600 *,
+  .bg-pink-500 *,
+  .from-sky-500 *,
+  .from-sky-600 *,
+  .from-blue-600 *,
+  .from-cyan-400 *,
+  .from-cyan-500 *
+):not(input):not(select):not(textarea):not(.bg-amber-300):not(.bg-amber-400):not(.bg-white):not(.bg-white\/90):not(.bento-pill-btn):not(.bento-pill-btn *) {
+  color: #ffffff !important;
+}
+
+html.theme-pink :is(
+  .bg-cyan-500,
+  .bg-sky-500,
+  .bg-sky-600,
+  .bg-blue-500,
+  .bg-blue-600,
+  .from-sky-500,
+  .from-sky-600,
+  .from-blue-600,
+  .from-cyan-400,
+  .from-cyan-500
+):not(.bento-pill-btn),
+html.theme-pink :is(
+  .bg-cyan-500 *,
+  .bg-sky-500 *,
+  .bg-sky-600 *,
+  .bg-blue-600 *,
+  .from-sky-500 *,
+  .from-sky-600 *,
+  .from-blue-600 *,
+  .from-cyan-400 *,
+  .from-cyan-500 *
+):not(.bento-pill-btn):not(.bento-pill-btn *) {
   color: #ffffff !important;
 }
 
@@ -564,12 +598,16 @@ html.light .bento-dark-card {
   color: #ffffff !important;
 }
 
-html.light .bento-dark-card .bento-dark-title {
+html.light .bento-dark-card :is(h1, h2, h3, h4, .bento-dark-title) {
   color: #ffffff !important;
 }
 
-html.light .bento-dark-card .bento-dark-sub {
-  color: #cbd5e1 !important;
+html.light .bento-dark-card :is(p, .bento-dark-sub) {
+  color: #e2e8f0 !important;
+}
+
+html.light .bento-dark-card .text-sky-300 {
+  color: #7dd3fc !important;
 }
 
 html.light .bento-dark-card .bento-pill-btn {
@@ -902,43 +940,48 @@ html.theme-pink .drop-shadow-\[0_0_15px_rgba\(0\,207\,239\,0\.9\)\] {
   filter: drop-shadow(0 0 15px rgba(255, 45, 149, 0.9)) !important;
 }
 
-/* 6. GRADIENTS (Sky/Cyan -> Pink, Blue/Indigo -> Deep Pink) */
-html.theme-pink .from-cyan-400,
-html.theme-pink .from-cyan-500,
-html.theme-pink .from-sky-400,
-html.theme-pink .from-sky-500,
-html.theme-pink .from-sky-600,
-html.theme-pink .from-\[\#00CFEF\] {
-  --tw-gradient-from: var(--neon-accent) var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: rgba(236, 72, 153, 0) var(--tw-gradient-to-position) !important;
-  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-from), var(--tw-gradient-to)) !important;
+/* 6. GRADIENTS (Tailwind v4 Safe: Direct Pink -> Deep Pink Linear Gradients) */
+html.theme-pink :is(
+  .from-cyan-400,
+  .from-cyan-500,
+  .from-sky-400,
+  .from-sky-500,
+  .from-sky-600,
+  .from-blue-500,
+  .from-blue-600,
+  .from-\[\#00CFEF\]
+) {
+  background-image: linear-gradient(135deg, var(--neon-accent) 0%, var(--neon-accent-secondary) 100%) !important;
 }
 
-html.theme-pink .from-blue-500,
-html.theme-pink .from-blue-600,
-html.theme-pink .to-blue-500,
-html.theme-pink .to-blue-600,
-html.theme-pink .to-blue-700,
-html.theme-pink .to-indigo-600 {
-  --tw-gradient-to: var(--neon-accent-secondary) var(--tw-gradient-to-position) !important;
+/* Dark Pink: Replace Cool Navy/Slate Surfaces with Rich Dark Plum-Rose (Zero Blue Leaks) */
+html.dark.theme-pink :is(
+  .dark\:bg-\[\#0b1220\],
+  .dark\:bg-slate-900,
+  .dark\:bg-slate-900\/90,
+  .dark\:bg-slate-900\/80,
+  .bg-\[\#101827\],
+  .bg-slate-900,
+  .bg-slate-950
+):not(.bento-dark-card):not(.arcade-dark-canvas):not(.arcade-dark-canvas *) {
+  background-color: #1a0d18 !important;
 }
 
-html.theme-pink .to-cyan-400,
-html.theme-pink .to-cyan-500,
-html.theme-pink .to-sky-400,
-html.theme-pink .to-sky-500,
-html.theme-pink .to-\[\#00CFEF\] {
-  --tw-gradient-to: var(--neon-accent) var(--tw-gradient-to-position) !important;
+html.dark.theme-pink :is(
+  .dark\:bg-slate-800,
+  .bg-slate-800,
+  .bg-\[\#151F30\]
+):not(.bento-dark-card):not(.arcade-dark-canvas):not(.arcade-dark-canvas *) {
+  background-color: #271324 !important;
 }
 
-html.theme-pink .via-cyan-400,
-html.theme-pink .via-cyan-500,
-html.theme-pink .via-sky-400,
-html.theme-pink .via-sky-500,
-html.theme-pink .via-blue-500,
-html.theme-pink .via-blue-600 {
-  --tw-gradient-to: rgba(219, 39, 119, 0) var(--tw-gradient-to-position) !important;
-  --tw-gradient-stops: var(--tw-gradient-from), var(--neon-accent-secondary) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+html.dark.theme-pink :is(
+  .dark\:border-slate-800,
+  .dark\:border-slate-700,
+  .border-slate-800,
+  .border-slate-700
+):not(.arcade-dark-canvas):not(.arcade-dark-canvas *) {
+  border-color: rgba(244, 114, 182, 0.24) !important;
 }
 
 /* Additional Sky/Blue Borders & Game Controls in Pink Theme */
