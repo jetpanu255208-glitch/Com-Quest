@@ -369,7 +369,7 @@ html.light :is(
   .text-slate-100,
   .text-slate-200,
   .text-white
-):not(.arcade-dark-canvas):not(.arcade-dark-canvas *):not(.bento-dark-card):not(.bento-dark-card *) {
+):not(.arcade-dark-canvas):not(.arcade-dark-canvas *):not(.bento-dark-card):not(.bento-dark-card *):not(.bento-rail):not(.bento-rail *) {
   color: var(--text-primary) !important;
 }
 
@@ -377,7 +377,7 @@ html.light :is(
   .text-slate-300,
   .text-slate-400,
   .text-slate-500
-):not(.arcade-dark-canvas):not(.arcade-dark-canvas *):not(.bento-dark-card):not(.bento-dark-card *) {
+):not(.arcade-dark-canvas):not(.arcade-dark-canvas *):not(.bento-dark-card):not(.bento-dark-card *):not(.bento-rail):not(.bento-rail *) {
   color: var(--text-secondary) !important;
 }
 
@@ -393,7 +393,7 @@ html.light :is(
   .text-\[\#00CFEF\],
   .text-\[\#00cfef\],
   .text-\[\#00f0ff\]
-):not(.arcade-dark-canvas):not(.arcade-dark-canvas *):not(.bento-dark-card):not(.bento-dark-card *) {
+):not(.arcade-dark-canvas):not(.arcade-dark-canvas *):not(.bento-dark-card):not(.bento-dark-card *):not(.bento-rail):not(.bento-rail *) {
   color: var(--neon-accent) !important;
 }
 
@@ -622,18 +622,25 @@ html.light .bento-dark-card .bento-pill-btn * {
 html.light .bento-rail {
   background-color: #0f172a !important;
   border-color: rgba(30, 41, 59, 0.9) !important;
-  color: #94a3b8 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
 }
 
-html.light .bento-rail .bento-rail-active {
+html.light .bento-rail .bento-rail-active,
+html.light .bento-rail .bento-rail-active svg {
   color: #ffffff !important;
 }
 
-html.light .bento-rail .bento-rail-inactive {
-  color: #94a3b8 !important;
+html.light .bento-rail .bento-rail-inactive,
+html.light .bento-rail .bento-rail-inactive svg,
+html.light .bento-rail button,
+html.light .bento-rail button svg {
+  color: rgba(255, 255, 255, 0.82) !important;
 }
 
-html.light .bento-rail .bento-rail-inactive:hover {
+html.light .bento-rail .bento-rail-inactive:hover,
+html.light .bento-rail .bento-rail-inactive:hover svg,
+html.light .bento-rail button:hover,
+html.light .bento-rail button:hover svg {
   color: #ffffff !important;
 }
 
