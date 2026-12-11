@@ -46,25 +46,27 @@ export default async function QuestPage() {
     profile?.first_name ||
     user.user_metadata?.full_name ||
     user.email?.split('@')[0] ||
-    'Adventurer';
+    'นักเรียน';
+
+  const avatarUrl =
+    user.user_metadata?.avatar_url || user.user_metadata?.picture || null;
 
   return (
-    <main className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-[#050914] select-none">
-      <Suspense
-        fallback={
-          <div className="fixed inset-0 bg-[#050914] flex items-center justify-center text-cyan-300 font-cyber font-bold">
-            LOADING ARCADE HUB...
-          </div>
-        }
-      >
-        <SpecialGamesHub
-          completedLessonsCount={completedCount}
-          totalLessonsCount={8}
-          isTeacher={isTeacher}
-          characterConfig={(profile?.character_config as CharacterConfig) || null}
-          playerName={displayName}
-        />
-      </Suspense>
-    </main>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[var(--bg-dark)] flex items-center justify-center text-[var(--neon-accent)] font-cyber font-bold">
+          LOADING DBT GAME CENTER...
+        </div>
+      }
+    >
+      <SpecialGamesHub
+        completedLessonsCount={completedCount}
+        totalLessonsCount={8}
+        isTeacher={isTeacher}
+        characterConfig={(profile?.character_config as CharacterConfig) || null}
+        playerName={displayName}
+        avatarUrl={avatarUrl}
+      />
+    </Suspense>
   );
 }

@@ -941,16 +941,25 @@ html.theme-pink .via-blue-600 {
   --tw-gradient-stops: var(--tw-gradient-from), var(--neon-accent-secondary) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
 }
 
-/* Additional Sky/Blue Borders in Pink Theme */
+/* Additional Sky/Blue Borders & Game Controls in Pink Theme */
 html.theme-pink .border-sky-100,
 html.theme-pink .border-sky-200,
 html.theme-pink .border-sky-200\/60,
 html.theme-pink .border-sky-200\/70,
 html.theme-pink .border-sky-200\/80,
+html.theme-pink .border-cyan-200,
 html.theme-pink .border-blue-200,
 html.theme-pink .border-blue-500,
 html.theme-pink .border-indigo-200\/60 {
   border-color: var(--border-color) !important;
+}
+
+html.theme-pink .border-r-cyan-400 {
+  border-right-color: var(--neon-accent) !important;
+}
+
+html.theme-pink .border-l-cyan-400 {
+  border-left-color: var(--neon-accent) !important;
 }
 
 /* 7. FORM INPUTS & SELECTION */

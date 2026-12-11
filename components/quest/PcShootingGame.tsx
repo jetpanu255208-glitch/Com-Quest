@@ -71,11 +71,13 @@ const BASE_WIDTH = 115;
 const BASE_HEIGHT = 200;
 const BASE_CRASH_LINE = 140;
 
-// Ammo & Weapon Specs
-const MAX_AMMO = 35;
-const SHOOT_COOLDOWN_MS = 190;
+// Ammo & Weapon Specs (Balanced for smooth Desktop & Mobile play)
+const MAX_AMMO = 45;
+const SHOOT_COOLDOWN_MS = 145;
 const BASE_SHIELD_DURATION_SEC = 5.0;
-const BASE_SHIELD_COOLDOWN_SEC = 15.0;
+const BASE_SHIELD_COOLDOWN_SEC = 12.0;
+const BOSS_MAX_HP = 1000;
+const BOSS_MAX_SHIELD = 1000;
 
 export type MonsterType = 'white' | 'green' | 'red' | 'boss';
 
@@ -137,29 +139,27 @@ interface WaveConfig {
 
 const STAGE_WAVES: Record<number, WaveConfig[]> = {
   1: [
-    { white: 5, green: 0, red: 0, spawnIntervalMs: 1200 },
-    { white: 8, green: 0, red: 0, spawnIntervalMs: 1000 },
-    { white: 6, green: 3, red: 0, spawnIntervalMs: 850 },
+    { white: 4, green: 0, red: 0, spawnIntervalMs: 1300 },
+    { white: 6, green: 0, red: 0, spawnIntervalMs: 1150 },
+    { white: 5, green: 2, red: 0, spawnIntervalMs: 1000 },
   ],
   2: [
-    { white: 7, green: 4, red: 0, spawnIntervalMs: 900 },
-    { white: 8, green: 5, red: 0, spawnIntervalMs: 800 },
-    { white: 9, green: 6, red: 1, spawnIntervalMs: 700 },
+    { white: 5, green: 3, red: 0, spawnIntervalMs: 1050 },
+    { white: 6, green: 4, red: 0, spawnIntervalMs: 950 },
+    { white: 6, green: 4, red: 1, spawnIntervalMs: 900 },
   ],
   3: [
-    // Later stage: Monsters spawn in rapid swarms / clusters!
-    { white: 10, green: 6, red: 1, spawnIntervalMs: 650 },
-    { white: 12, green: 8, red: 2, spawnIntervalMs: 550 },
-    { white: 14, green: 10, red: 3, spawnIntervalMs: 480 },
+    { white: 6, green: 4, red: 1, spawnIntervalMs: 880 },
+    { white: 7, green: 5, red: 1, spawnIntervalMs: 820 },
+    { white: 8, green: 5, red: 2, spawnIntervalMs: 760 },
   ],
   4: [
-    // Heavy horde clusters!
-    { white: 12, green: 10, red: 3, spawnIntervalMs: 450 },
-    { white: 14, green: 12, red: 4, spawnIntervalMs: 400 },
-    { white: 16, green: 14, red: 5, spawnIntervalMs: 350 },
+    { white: 7, green: 5, red: 2, spawnIntervalMs: 760 },
+    { white: 8, green: 6, red: 2, spawnIntervalMs: 700 },
+    { white: 9, green: 6, red: 3, spawnIntervalMs: 660 },
   ],
   5: [
-    // Golden Virus Lord: 1500 HP & instant base destroy
+    // Golden Virus Lord: 1000 Shield + 1000 Core HP (balanced for mobile & desktop)
     { white: 0, green: 0, red: 0, hasBoss: true, spawnIntervalMs: 1000 },
   ],
 };
@@ -240,11 +240,11 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
   const [isMobileDevice, setIsMobileDevice] = useState<boolean>(false);
   const [isPortrait, setIsPortrait] = useState<boolean>(false);
 
-  // Persistent Game State: Player Damage starts at 20 per hit!
+  // Persistent Game State: Player Damage starts at 25 per hit (balanced for mobile & desktop)
   const [currentStage, setCurrentStage] = useState<number>(1);
   const [currentWave, setCurrentWave] = useState<number>(1);
   const [score, setScore] = useState<number>(0);
-  const [weaponDamage, setWeaponDamage] = useState<number>(20);
+  const [weaponDamage, setWeaponDamage] = useState<number>(25);
   const [baseCurrentHp, setBaseCurrentHp] = useState<number>(200);
   const [baseMaxHp, setBaseMaxHp] = useState<number>(200);
 
@@ -273,9 +273,9 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
   >(null);
 
   const [waveBanner, setWaveBanner] = useState<string | null>('STAGE 1 • WAVE 1');
-  // Golden Boss Max HP is 1500 & Special Shield is 2000 (Updated per user specification!)
-  const [bossHp, setBossHp] = useState<number>(1500);
-  const [bossShield, setBossShield] = useState<number>(2000);
+  // Golden Boss Max HP is 1000 & Special Shield is 1000
+  const [bossHp, setBossHp] = useState<number>(BOSS_MAX_HP);
+  const [bossShield, setBossShield] = useState<number>(BOSS_MAX_SHIELD);
   // Ammo System: 35 bullets, reloaded at base with [R]
   const [ammo, setAmmo] = useState<number>(MAX_AMMO);
   const [isNearBase, setIsNearBase] = useState<boolean>(true);
@@ -502,8 +502,8 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
     }
 
     if (waveCfg.hasBoss) {
-      setBossHp(1500);
-      setBossShield(2000);
+      setBossHp(BOSS_MAX_HP);
+      setBossShield(BOSS_MAX_SHIELD);
       setWaveBanner('STAGE 5 • FINAL BOSS: GOLDEN VIRUS LORD!');
       setGameModal('boss-intro');
       playBossAlertSound();
@@ -569,7 +569,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
       x: s.playerX + 35,
       y: playerY - 26,
       radius: 14,
-      damage: 90, // Boosted to 90 DMG per user specification!
+      damage: 150, // Explosive AOE 150 DMG
       isExplosive: true,
       vx: 11,
     });
@@ -587,7 +587,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
         id: s.nextEntityId++,
         x: s.playerX,
         y: (s.playerY || 440) - 55,
-        text: 'RELOADED! 35/35',
+        text: `RELOADED! ${MAX_AMMO}/${MAX_AMMO}`,
         color: '#10b981',
         alpha: 1,
         vy: -1.6,
@@ -736,31 +736,29 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
     if (type === 'white') {
       width = 68;
       height = 66;
-      hp = 100; // White Virus HP: 100
-      speed = 1.35;
+      hp = 80;
+      speed = 1.10;
       baseDamage = 10;
     } else if (type === 'green') {
       width = 76;
       height = 64;
-      hp = 100; // Green Virus HP: 100
-      speed = 2.45;
+      hp = 85;
+      speed = 1.85;
       baseDamage = 15;
     } else if (type === 'red') {
-      // User request: ตัวแดง ให้ตัวใหญ่ขึ้นอีกนิด และให้มีเลือดสัก 500
       width = 118;
       height = 108;
-      hp = 500;
-      speed = 0.70;
-      baseDamage = 50;
+      hp = 280;
+      speed = 0.55;
+      baseDamage = 35;
     } else if (type === 'boss') {
-      // User request: บอสเหลืองมีหลอดพิเศษ โล่ 2000 หน่วย + เลือดจริง 1500 ชนฐานทีเดียวแตก
       width = 150;
       height = 160;
-      hp = 1500;
-      speed = 0.55;
+      hp = BOSS_MAX_HP;
+      speed = 0.38;
       baseDamage = 9999;
-      shield = 2000;
-      maxShield = 2000;
+      shield = BOSS_MAX_SHIELD;
+      maxShield = BOSS_MAX_SHIELD;
     }
 
     s.monsters.push({
@@ -1274,7 +1272,8 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
         drawShieldEffect(ctx, baseCrashLine, groundY, scale);
       }
 
-      // 4. BULLETS
+      // 4. BULLETS (Theme-aware Pink/Cyan)
+      const isPinkTheme = typeof document !== 'undefined' && document.documentElement.classList.contains('theme-pink');
       s.bullets.forEach((b) => {
         if (b.isExplosive) {
           ctx.fillStyle = '#f97316';
@@ -1284,7 +1283,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
           ctx.fillStyle = '#fde047';
           ctx.fillRect(b.x - 18, b.y - 4, 6, 8);
         } else {
-          ctx.fillStyle = '#38bdf8';
+          ctx.fillStyle = isPinkTheme ? '#f472b6' : '#38bdf8';
           ctx.fillRect(b.x - 8, b.y - 3, 16, 6);
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(b.x - 4, b.y - 1.5, 10, 3);
@@ -1343,7 +1342,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
     playAutoRiseSound();
     setStage1UpgradeChoice(choice);
     if (choice === 'damage') {
-      setWeaponDamage(30); // 20 -> 30
+      setWeaponDamage(35); // 25 -> 35
     } else {
       setBaseMaxHp(250);
       setBaseCurrentHp((prev) => Math.min(250, prev + 50));
@@ -1360,7 +1359,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
     playAutoRiseSound();
     if (stage1UpgradeChoice === 'damage') {
       if (type === 'damage') {
-        setWeaponDamage(40); // 30 -> 40
+        setWeaponDamage(50); // 35 -> 50
       } else {
         setBaseMaxHp(250);
         setBaseCurrentHp((prev) => Math.min(250, prev + 50));
@@ -1368,7 +1367,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
     } else {
       // Stage 1 was Base HP
       if (type === 'damage') {
-        setWeaponDamage(30); // 20 -> 30
+        setWeaponDamage(35); // 25 -> 35
       } else {
         setBaseMaxHp(270);
         setBaseCurrentHp((prev) => Math.min(270, prev + 20));
@@ -1417,9 +1416,9 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
     setCurrentStage(1);
     setCurrentWave(1);
     setScore(0);
-    setBossHp(1500);
-    setBossShield(2000);
-    setWeaponDamage(20);
+    setBossHp(BOSS_MAX_HP);
+    setBossShield(BOSS_MAX_SHIELD);
+    setWeaponDamage(25);
     setBaseCurrentHp(200);
     setBaseMaxHp(200);
     setUnlockedBaseShield(false);
@@ -2421,39 +2420,41 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
     const animOffset = Math.sin(m.animFrame) * 3;
     const barWidth = Math.max(42, m.width);
 
-    // If Monster has an active Shield (Golden Boss: 2000 Shield)
+    // If Monster has an active Shield (Golden Boss)
     if (m.shield !== undefined && m.shield > 0) {
-      // 1. Cyber Hexagonal / Pulsing Barrier Aura around Boss
-      const shieldRatio = m.shield / (m.maxShield || 2000);
+      const isPinkTheme = typeof document !== 'undefined' && document.documentElement.classList.contains('theme-pink');
+      const shieldRatio = m.shield / (m.maxShield || BOSS_MAX_SHIELD);
       const pulse = 0.85 + Math.sin(m.animFrame * 1.5) * 0.15;
       ctx.save();
-      ctx.strokeStyle = `rgba(56, 189, 248, ${0.45 * pulse * shieldRatio})`;
+      ctx.strokeStyle = isPinkTheme
+        ? `rgba(244, 114, 182, ${0.45 * pulse * shieldRatio})`
+        : `rgba(56, 189, 248, ${0.45 * pulse * shieldRatio})`;
       ctx.lineWidth = 3;
-      ctx.shadowColor = '#00CFEF';
+      ctx.shadowColor = isPinkTheme ? '#ec4899' : '#00CFEF';
       ctx.shadowBlur = 12 * pulse;
       ctx.beginPath();
       ctx.ellipse(0, -m.height / 2 + animOffset, m.width * 0.62, m.height * 0.58, 0, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Rotating dashed energy ring
       ctx.setLineDash([8, 6]);
       ctx.lineDashOffset = -m.animFrame * 4;
-      ctx.strokeStyle = `rgba(125, 211, 252, ${0.7 * pulse * shieldRatio})`;
+      ctx.strokeStyle = isPinkTheme
+        ? `rgba(249, 168, 212, ${0.7 * pulse * shieldRatio})`
+        : `rgba(125, 211, 252, ${0.7 * pulse * shieldRatio})`;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.ellipse(0, -m.height / 2 + animOffset, m.width * 0.58, m.height * 0.54, 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
-      // 2. Overhead Shield Bar (Cyan)
-      const shieldPct = Math.max(0, m.shield / (m.maxShield || 2000));
+      const shieldPct = Math.max(0, m.shield / (m.maxShield || BOSS_MAX_SHIELD));
       ctx.fillStyle = '#000000';
       ctx.fillRect(-barWidth / 2, -m.height - 28 + animOffset, barWidth, 5);
-      ctx.fillStyle = '#00CFEF';
+      ctx.fillStyle = isPinkTheme ? '#ec4899' : '#00CFEF';
       ctx.fillRect(-barWidth / 2 + 1, -m.height - 27 + animOffset, (barWidth - 2) * shieldPct, 3);
 
       ctx.font = 'bold 9px monospace';
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = isPinkTheme ? '#f9a8d4' : '#38bdf8';
       ctx.textAlign = 'center';
       ctx.fillText(`🛡️ ${m.shield}`, 0, -m.height - 31 + animOffset);
     }
@@ -2685,7 +2686,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                 {bossShield > 0 ? (
                   <span className="text-cyan-300 font-bold flex items-center gap-1">
                     <Shield className="w-3 h-3 text-cyan-400" />
-                    <span>{bossShield}/2000 SHIELD</span>
+                    <span>{bossShield}/{BOSS_MAX_SHIELD} SHIELD</span>
                   </span>
                 ) : (
                   <span className="text-rose-400 font-bold flex items-center gap-1">
@@ -2693,11 +2694,11 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                     <span>SHIELD BROKEN</span>
                   </span>
                 )}
-                <span className="text-amber-300 font-bold">({bossHp}/1500 HP)</span>
+                <span className="text-amber-300 font-bold">({bossHp}/{BOSS_MAX_HP} HP)</span>
               </div>
             </div>
 
-            {/* Special Shield Bar (2000 Max) */}
+            {/* Special Shield Bar */}
             <div className="w-full h-2.5 rounded-full bg-slate-900 border border-cyan-400/70 overflow-hidden shadow-[0_0_12px_rgba(0,207,239,0.35)]">
               <div
                 className={`h-full transition-all duration-100 ${
@@ -2705,15 +2706,15 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                     ? 'bg-gradient-to-r from-cyan-500 via-sky-300 to-blue-500 shadow-[0_0_10px_rgba(56,189,248,0.7)]'
                     : 'bg-transparent'
                 }`}
-                style={{ width: `${Math.max(0, (bossShield / 2000) * 100)}%` }}
+                style={{ width: `${Math.max(0, (bossShield / BOSS_MAX_SHIELD) * 100)}%` }}
               />
             </div>
 
-            {/* Core Boss HP Bar (1500 Max) */}
+            {/* Core Boss HP Bar */}
             <div className="w-full h-2 rounded-full bg-slate-900 border border-amber-400/70 overflow-hidden shadow-[0_0_10px_rgba(245,158,11,0.3)]">
               <div
                 className="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-500 transition-all duration-150"
-                style={{ width: `${Math.max(0, (bossHp / 1500) * 100)}%` }}
+                style={{ width: `${Math.max(0, (bossHp / BOSS_MAX_HP) * 100)}%` }}
               />
             </div>
           </div>
@@ -2908,7 +2909,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                   <div className="text-center">
                     <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">WEAPON DAMAGE</h4>
                     <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-cyan-400/20 text-cyan-300 font-mono font-extrabold text-[11px] sm:text-xs">
-                      20 → 30 DMG
+                      25 → 35 DMG
                     </div>
                   </div>
 
@@ -3006,7 +3007,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                       <div className="text-center">
                         <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">SUPER DAMAGE</h4>
                         <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-cyan-400/20 text-cyan-300 font-mono font-extrabold text-[11px] sm:text-xs">
-                          30 → 40 DMG
+                          35 → 50 DMG
                         </div>
                       </div>
 
@@ -3082,7 +3083,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                       <div className="text-center">
                         <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">WEAPON DAMAGE</h4>
                         <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-cyan-400/20 text-cyan-300 font-mono font-extrabold text-[11px] sm:text-xs">
-                          20 → 30 DMG
+                          25 → 35 DMG
                         </div>
                       </div>
 
@@ -3221,7 +3222,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                   <div className="text-center">
                     <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">EX-BOMB MISSILE</h4>
                     <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 font-mono font-extrabold text-[11px] sm:text-xs">
-                      90 AOE DAMAGE
+                      150 AOE DAMAGE
                     </div>
                   </div>
 
