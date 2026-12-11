@@ -35,16 +35,15 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
 
   const baseClasses = `
     relative inline-flex items-center justify-center gap-2
-    font-cyber uppercase transition-all duration-200 cursor-pointer
-    select-none overflow-hidden whitespace-nowrap
-    bg-gradient-to-r from-cyan-400 via-sky-400 to-cyan-500
-    text-slate-950 font-bold
-    shadow-[0_0_20px_rgba(0,240,255,0.4)]
-    hover:shadow-[0_0_30px_rgba(0,240,255,0.7)]
-    hover:brightness-110 active:scale-[0.98]
+    font-thai font-bold transition-all duration-200 cursor-pointer
+    select-none overflow-hidden whitespace-nowrap rounded-xl
+    bg-gradient-to-r from-sky-500 to-blue-600
+    text-white
+    shadow-md shadow-sky-500/25
+    hover:shadow-lg hover:shadow-blue-500/35
+    hover:brightness-105 active:scale-[0.98]
     disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none
-    pixel-corners-sm
-    border border-cyan-200/60
+    border border-sky-400/40
     ${fullWidth ? 'w-full' : ''}
     ${sizeClasses[size]}
     ${className}
@@ -52,16 +51,12 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
 
   const content = (
     <>
-      {/* Corner pixel highlights */}
-      <span className="absolute top-0 left-0 w-1.5 h-1.5 bg-white opacity-80" />
-      <span className="absolute bottom-0 right-0 w-1.5 h-1.5 bg-slate-950 opacity-40" />
-      
       {loading ? (
-        <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+        <Loader2 className="w-4 h-4 animate-spin text-white" />
       ) : (
-        icon && <span className="inline-flex shrink-0">{icon}</span>
+        icon && <span className="inline-flex shrink-0 text-white">{icon}</span>
       )}
-      <span className="relative z-10 drop-shadow-sm">{children}</span>
+      <span className="relative z-10 text-white">{children}</span>
     </>
   );
 

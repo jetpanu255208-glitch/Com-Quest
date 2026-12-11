@@ -392,7 +392,7 @@ export default function RegisterPage() {
       <main className="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8 relative z-10">
         <AuthCard
           title="สร้างบัญชีนักเรียน"
-          subtitle="ลงทะเบียนเพื่อเริ่มสะสม EXP ปลดล็อกบทเรียน และสร้างตัวละคร Com Quest"
+          subtitle="ลงทะเบียนเพื่อเข้าเรียนหลากหลายวิชา สะสม EXP และสร้างโปรไฟล์ DBT Center"
           badge="STUDENT REGISTRATION"
           variant="student"
           className="max-w-xl"

@@ -32,19 +32,19 @@ export const AuthCard: React.FC<AuthCardProps> = ({
 
   const accentGradient = isTeacher
     ? 'from-amber-400 via-orange-400 to-amber-500'
-    : 'from-cyan-400 via-sky-400 to-blue-500';
+    : 'from-sky-400 via-blue-500 to-blue-600';
 
   return (
     <ScrollReveal className={`w-full max-w-md mx-auto ${className}`}>
       <div
         className={`
-          relative rounded-xl bg-slate-950/85 backdrop-blur-xl border
-          ${glowColor} transition-all duration-300
+          relative rounded-2xl bg-[var(--bg-card)] backdrop-blur-xl border
+          ${glowColor} transition-all duration-300 shadow-xl
           overflow-hidden
         `}
       >
         {/* Top Accent Strip */}
-        <div className={`h-1 w-full bg-gradient-to-r ${accentGradient}`} />
+        <div className={`h-1.5 w-full bg-gradient-to-r ${accentGradient}`} />
 
         {/* Decorative Circuit/Scanline Lines */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none" />

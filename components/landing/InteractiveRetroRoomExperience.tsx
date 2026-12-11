@@ -304,10 +304,10 @@ export const InteractiveRetroRoomExperience: React.FC = () => {
                       </div>
                       <div>
                         <h3 className="font-pixel text-base sm:text-lg text-slate-100 tracking-wider">
-                          Com Quest
+                          DBT Center
                         </h3>
                         <p className="text-[10px] font-mono text-slate-400 tracking-wider mt-0.5">
-                          HTML ADVENTURE
+                          MULTI-SUBJECT HUB
                         </p>
                       </div>
                     </div>
@@ -554,7 +554,7 @@ export const InteractiveRetroRoomExperience: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#00CFEF]" />
                 <span className="font-pixel text-xs sm:text-sm text-slate-100 tracking-wider">
-                  Com Quest
+                  DBT Center
                 </span>
                 <span className="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-[#151F30] border border-[#263449]">
                   LOGIN MENU
@@ -585,11 +585,11 @@ export const InteractiveRetroRoomExperience: React.FC = () => {
               
               {/* Header Title */}
               <div className="space-y-1">
-                <h2 className="font-pixel text-xl sm:text-2xl text-slate-100 tracking-wider">
-                  Com Quest
+                <h2 className="font-cyber text-xl sm:text-2xl font-bold text-slate-100 tracking-wide">
+                  DBT Center
                 </h2>
                 <p className="text-xs sm:text-sm font-thai text-slate-400 max-w-md mx-auto">
-                  ยินดีต้อนรับสู่โลกแห่งการเรียนรู้ภาษา HTML เลือกบทบาทเพื่อเข้าสู่ระบบ
+                  ยินดีต้อนรับสู่ DBT Center ศูนย์การเรียนรู้หลากหลายวิชา เลือกบทบาทเพื่อเข้าสู่ระบบ
                 </p>
               </div>
 

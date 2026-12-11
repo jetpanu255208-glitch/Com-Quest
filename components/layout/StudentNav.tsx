@@ -172,15 +172,15 @@ export const StudentNav: React.FC<StudentNavProps> = ({
           <Link
             href="/profile"
             className="flex items-center gap-2 group focus:outline-none shrink-0"
-            aria-label="Com Quest"
+            aria-label="DBT Center"
           >
-            <div className="w-7 h-7 rounded-lg bg-[var(--accent-badge-bg)] border border-[var(--border-color)] flex items-center justify-center">
-              <span className="font-pixel text-[var(--neon-accent)] text-xs font-bold">
-                C
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-sm">
+              <span className="font-cyber text-white text-xs font-extrabold">
+                D
               </span>
             </div>
-            <span className="font-pixel text-xs text-[var(--text-primary)] tracking-wider">
-              Com Quest
+            <span className="font-cyber text-sm font-bold text-[var(--text-primary)] tracking-wide">
+              DBT Center
             </span>
           </Link>
 
@@ -224,19 +224,19 @@ export const StudentNav: React.FC<StudentNavProps> = ({
           <Link
             href="/profile"
             className="flex items-center gap-2.5 group focus:outline-none shrink-0"
-            aria-label="COM QUEST หน้าโปรไฟล์"
+            aria-label="DBT Center หน้าโปรไฟล์"
           >
-            <div className="w-8 h-8 rounded-lg bg-[var(--accent-badge-bg)] border border-[var(--border-color)] flex items-center justify-center group-hover:border-[var(--neon-accent)] transition-colors">
-              <span className="font-pixel text-[var(--neon-accent)] text-sm font-bold">
-                C
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all">
+              <span className="font-cyber text-white text-base font-extrabold">
+                D
               </span>
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="font-pixel text-xs sm:text-sm text-[var(--text-primary)] tracking-wider group-hover:text-[var(--neon-accent)] transition-colors">
-                Com Quest
+              <span className="font-cyber text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-wide group-hover:text-[var(--neon-accent)] transition-colors">
+                DBT Center
               </span>
               <span className="text-[10px] font-mono font-bold tracking-widest text-[var(--neon-accent)]">
-                STUDENT
+                LEARNING HUB
               </span>
             </div>
           </Link>

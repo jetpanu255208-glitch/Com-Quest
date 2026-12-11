@@ -37,30 +37,28 @@ export const SecondaryButton: React.FC<SecondaryButtonProps> = ({
 
   const variantClasses = {
     outline: `
-      bg-slate-900/70 hover:bg-slate-800/90
-      text-cyan-300 hover:text-cyan-200
-      border border-cyan-500/30 hover:border-cyan-400/70
-      hover:shadow-[0_0_15px_rgba(0,240,255,0.25)]
+      bg-[var(--bg-surface)] hover:bg-[var(--accent-badge-bg)]
+      text-[var(--neon-accent)]
+      border border-[var(--border-color)] hover:border-[var(--neon-accent)]
+      shadow-sm
     `,
     ghost: `
-      bg-transparent hover:bg-slate-800/50
-      text-slate-300 hover:text-white
-      border border-transparent hover:border-slate-700
+      bg-transparent hover:bg-[var(--accent-badge-bg)]
+      text-[var(--text-secondary)] hover:text-[var(--text-primary)]
+      border border-transparent hover:border-[var(--border-color)]
     `,
     teacher: `
-      bg-amber-950/30 hover:bg-amber-900/40
-      text-amber-300 hover:text-amber-200
-      border border-amber-500/40 hover:border-amber-400/70
-      hover:shadow-[0_0_15px_rgba(245,158,11,0.25)]
+      bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40
+      text-amber-700 dark:text-amber-300
+      border border-amber-300 dark:border-amber-500/40 hover:border-amber-400
     `,
   };
 
   const baseClasses = `
     relative inline-flex items-center justify-center gap-2
-    font-cyber uppercase transition-all duration-200 cursor-pointer
-    select-none backdrop-blur-md active:scale-[0.98] whitespace-nowrap
+    font-thai font-semibold transition-all duration-200 cursor-pointer
+    select-none backdrop-blur-md active:scale-[0.98] whitespace-nowrap rounded-xl
     disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none
-    pixel-corners-sm
     ${fullWidth ? 'w-full' : ''}
     ${sizeClasses[size]}
     ${variantClasses[variant]}

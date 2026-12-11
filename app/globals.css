@@ -11,7 +11,6 @@
      ============================================================================== */
 
   /* 1. DARK + CYAN (ฟ้าดำ) */
-  :root,
   html.dark,
   html.dark.theme-cyan {
     --bg-dark: #080d1a;
@@ -31,24 +30,25 @@
     --grid-line-color: rgba(255, 255, 255, 0.015);
   }
 
-  /* 2. LIGHT + CYAN (ฟ้าขาว ทั่วทั้งเว็บ) */
+  /* 2. LIGHT + BLUE (ขาวฟ้า ทั่วทั้งเว็บ - Default DBT Center Theme) */
+  :root,
   html.light,
   html.light.theme-cyan {
-    --bg-dark: #f0f7ff;
+    --bg-dark: #f4f8ff;
     --bg-surface: #ffffff;
-    --bg-card: rgba(255, 255, 255, 0.95);
-    --border-color: rgba(2, 132, 199, 0.25);
-    --border-glow: rgba(14, 165, 233, 0.4);
+    --bg-card: rgba(255, 255, 255, 0.96);
+    --border-color: rgba(14, 165, 233, 0.22);
+    --border-glow: rgba(37, 99, 235, 0.24);
     --neon-accent: #0284c7;
-    --neon-accent-secondary: #0ea5e9;
-    --accent-badge-bg: rgba(224, 242, 254, 0.9);
-    --accent-badge-border: rgba(2, 132, 199, 0.35);
-    --accent-badge-text: #0369a1;
+    --neon-accent-secondary: #2563eb;
+    --accent-badge-bg: #eff6ff;
+    --accent-badge-border: rgba(37, 99, 235, 0.2);
+    --accent-badge-text: #1d4ed8;
     --text-primary: #0f172a;
-    --text-secondary: #334155;
+    --text-secondary: #475569;
     --text-muted: #64748b;
-    --shadow-color: rgba(2, 132, 199, 0.12);
-    --grid-line-color: rgba(2, 132, 199, 0.06);
+    --shadow-color: rgba(37, 99, 235, 0.08);
+    --grid-line-color: rgba(37, 99, 235, 0.045);
   }
 
   /* 3. DARK + PINK (ชมพูดำ) */
@@ -115,9 +115,9 @@
   html.light body,
   html.light.theme-cyan body {
     background-image: 
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(2, 132, 199, 0.10), transparent),
-      radial-gradient(circle at 100% 100%, rgba(14, 165, 233, 0.06), transparent 40%),
-      linear-gradient(to bottom, #f0f7ff, #ffffff);
+      radial-gradient(ellipse 80% 45% at 50% -15%, rgba(56, 189, 248, 0.14), transparent),
+      radial-gradient(circle at 100% 100%, rgba(37, 99, 235, 0.07), transparent 45%),
+      linear-gradient(to bottom, #f4f8ff, #ffffff);
   }
 
   html.dark.theme-pink body {
@@ -453,6 +453,7 @@ html.light :is(
   .bg-\[var\(--neon-accent\)\],
   .bg-sky-500,
   .bg-sky-600,
+  .bg-blue-500,
   .bg-blue-600,
   .bg-indigo-600,
   .bg-violet-600,
@@ -464,18 +465,23 @@ html.light :is(
   .bg-red-600,
   .bg-pink-500,
   .bg-pink-600,
-  .from-sky-600
+  .from-sky-500,
+  .from-sky-600,
+  .from-blue-600
 ),
 html.light :is(
   .bg-\[var\(--neon-accent\)\] *,
   .bg-sky-500.text-white *,
   .bg-sky-600.text-white *,
+  .bg-blue-600.text-white *,
   .bg-violet-600.text-white *,
   .bg-emerald-600.text-white *,
   .bg-rose-600.text-white *,
   .bg-pink-500.text-white *,
-  .from-sky-600.text-white *
-):not(input):not(select):not(textarea):not(.bg-amber-300):not(.bg-amber-400):not(.bg-white):not(.bg-white\/90) {
+  .from-sky-500.text-white *,
+  .from-sky-600.text-white *,
+  .from-blue-600.text-white *
+):not(input):not(select):not(textarea):not(.bg-amber-300):not(.bg-amber-400):not(.bg-white):not(.bg-white *):not(.bg-white\/90) {
   color: #ffffff !important;
 }
 

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Gamepad2, ShieldAlert, LogIn, UserPlus, Menu, X, LogOut, User, ShieldCheck } from 'lucide-react';
+import { GraduationCap, ShieldAlert, LogIn, UserPlus, Menu, X, LogOut, User, ShieldCheck, BookOpen } from 'lucide-react';
 import { PrimaryButton } from '../ui/PrimaryButton';
 import { SecondaryButton } from '../ui/SecondaryButton';
 import { createClient } from '@/lib/supabase/client';
@@ -99,25 +99,23 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-cyan-500/20 bg-[#060913]/85 backdrop-blur-md">
-      <div className="w-full px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
+    <header className="sticky top-0 z-40 w-full border-b border-[var(--border-color)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-sm transition-colors">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-18 flex items-center justify-between">
         {/* Brand Logo */}
         <Link
           href="/"
           className="flex items-center gap-3 group focus:outline-none"
-          aria-label="COM QUEST หน้าแรก"
+          aria-label="DBT Center หน้าแรก"
         >
-          <div className="relative flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 p-0.5 shadow-[0_0_15px_rgba(0,240,255,0.4)] group-hover:shadow-[0_0_25px_rgba(0,240,255,0.7)] transition-all">
-            <div className="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
-              <Gamepad2 className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform" />
-            </div>
+          <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 shadow-md shadow-sky-500/25 group-hover:shadow-lg group-hover:shadow-sky-500/35 transition-all">
+            <GraduationCap className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
           </div>
-          <div className="flex flex-col">
-            <span className="font-pixel text-base sm:text-lg tracking-wider text-white group-hover:text-cyan-300 transition-colors drop-shadow-sm">
-              COM QUEST
+          <div className="flex flex-col leading-tight">
+            <span className="font-cyber text-base sm:text-lg font-extrabold tracking-wide text-[var(--text-primary)] group-hover:text-[var(--neon-accent)] transition-colors">
+              DBT Center
             </span>
-            <span className="text-[10px] font-mono text-cyan-400/80 tracking-widest uppercase">
-              LEVEL 1: HTML & COMPUTING
+            <span className="text-[10px] font-mono font-semibold text-[var(--neon-accent)] tracking-widest uppercase">
+              LEARNING HUB
             </span>
           </div>
         </Link>
@@ -126,19 +124,30 @@ export const Navbar: React.FC = () => {
         <nav className="hidden md:flex items-center gap-6">
           <Link
             href="/"
-            className={`text-xs font-cyber tracking-wider transition-colors ${
+            className={`text-sm font-thai font-medium transition-colors ${
               pathname === '/'
-                ? 'text-cyan-400 font-bold'
-                : 'text-slate-300 hover:text-white'
+                ? 'text-[var(--neon-accent)] font-bold'
+                : 'text-[var(--text-secondary)] hover:text-[var(--neon-accent)]'
             }`}
           >
             หน้าแรก
           </Link>
+          <Link
+            href="/subjects"
+            className={`text-sm font-thai font-medium inline-flex items-center gap-1.5 transition-colors ${
+              pathname === '/subjects'
+                ? 'text-[var(--neon-accent)] font-bold'
+                : 'text-[var(--text-secondary)] hover:text-[var(--neon-accent)]'
+            }`}
+          >
+            <BookOpen className="w-4 h-4" />
+            <span>รายวิชาทั้งหมด</span>
+          </Link>
 
           {/* Quick status pill */}
-          <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>SYSTEM ONLINE</span>
+          <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-500/30 text-[11px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>ONLINE</span>
           </div>
         </nav>
 

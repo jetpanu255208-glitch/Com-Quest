@@ -49,14 +49,14 @@ export const MobileLoginView: React.FC<MobileLoginViewProps> = ({
       {/* Top Header */}
       <header className="relative z-10 flex items-center justify-between">
         <Link href="/login" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-[#151F30] border border-[#263449] flex items-center justify-center">
-            <span className="font-pixel text-[#00CFEF] text-sm font-bold">C</span>
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-sm">
+            <span className="font-cyber text-white text-sm font-extrabold">D</span>
           </div>
-          <span className="font-pixel text-xs text-slate-100 tracking-wider">
-            Com Quest
+          <span className="font-cyber font-bold text-sm text-slate-100 tracking-wide">
+            DBT Center
           </span>
         </Link>
-        <span className="px-2 py-0.5 rounded-full bg-[#101827] border border-[#263449] text-[10px] font-mono text-[#00CFEF]">
+        <span className="px-2.5 py-0.5 rounded-full bg-[#101827] border border-[#263449] text-[10px] font-mono text-[#00CFEF]">
           LOGIN
         </span>
       </header>
@@ -65,14 +65,14 @@ export const MobileLoginView: React.FC<MobileLoginViewProps> = ({
       <div className="relative z-10 my-auto py-4 w-full max-w-sm mx-auto space-y-4">
         {/* Brand Hero inside card */}
         <div className="text-center space-y-1">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-[#151F30] border border-[#263449] flex items-center justify-center text-[#00CFEF] shadow-[0_0_20px_rgba(0,207,239,0.25)]">
-            <Gamepad2 className="w-6 h-6" />
+          <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md">
+            <GraduationCap className="w-6 h-6 text-white" />
           </div>
-          <h1 className="font-pixel text-xl text-slate-100 tracking-wider pt-1">
-            COM QUEST
+          <h1 className="font-cyber font-bold text-2xl text-slate-100 tracking-wide pt-1">
+            DBT Center
           </h1>
           <p className="font-thai text-xs text-slate-300">
-            ยินดีต้อนรับสู่ระบบการเรียนรู้ Com Quest
+            ยินดีต้อนรับสู่ศูนย์การเรียนรู้หลากหลายวิชา DBT Center
           </p>
         </div>
 
@@ -184,7 +184,7 @@ export const MobileLoginView: React.FC<MobileLoginViewProps> = ({
 
       {/* Footer */}
       <footer className="relative z-10 text-center text-[10px] font-mono text-slate-500">
-        COM QUEST &bull; STUDENT RPG LOGIN
+        DBT CENTER &bull; STUDENT LEARNING HUB
       </footer>
     </div>
   );

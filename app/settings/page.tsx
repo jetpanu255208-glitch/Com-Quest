@@ -40,17 +40,17 @@ function subscribe(callback: () => void) {
 }
 
 function getThemeSnapshot(): 'dark' | 'light' {
-  if (typeof window === 'undefined') return 'dark';
-  const saved = localStorage.getItem('com_quest_theme');
-  if (saved === 'light' || (!saved && document.documentElement.classList.contains('light'))) {
-    return 'light';
+  if (typeof window === 'undefined') return 'light';
+  const saved = localStorage.getItem('dbt_center_theme');
+  if (saved === 'dark' || (!saved && document.documentElement.classList.contains('dark'))) {
+    return 'dark';
   }
-  return 'dark';
+  return 'light';
 }
 
 function getAccentSnapshot(): 'cyan' | 'pink' {
   if (typeof window === 'undefined') return 'cyan';
-  const saved = localStorage.getItem('com_quest_accent');
+  const saved = localStorage.getItem('dbt_center_accent');
   if (saved === 'pink' || (!saved && document.documentElement.classList.contains('theme-pink'))) {
     return 'pink';
   }
@@ -58,7 +58,7 @@ function getAccentSnapshot(): 'cyan' | 'pink' {
 }
 
 function getServerSnapshot(): 'dark' | 'light' {
-  return 'dark';
+  return 'light';
 }
 
 function getServerAccentSnapshot(): 'cyan' | 'pink' {
@@ -136,7 +136,7 @@ export default function SettingsPage() {
   };
 
   const handleSelectTheme = (newTheme: 'dark' | 'light') => {
-    localStorage.setItem('com_quest_theme', newTheme);
+    localStorage.setItem('dbt_center_theme', newTheme);
 
     if (newTheme === 'light') {
       document.documentElement.classList.remove('dark');
@@ -152,7 +152,7 @@ export default function SettingsPage() {
   };
 
   const handleSelectAccent = (newAccent: 'cyan' | 'pink') => {
-    localStorage.setItem('com_quest_accent', newAccent);
+    localStorage.setItem('dbt_center_accent', newAccent);
 
     if (newAccent === 'pink') {
       document.documentElement.classList.remove('theme-cyan');
@@ -211,7 +211,7 @@ export default function SettingsPage() {
             ตั้งค่าระบบ (Settings)
           </h1>
           <p className="text-xs sm:text-sm font-thai text-slate-400 mt-0.5">
-            ปรับแต่งธีมสว่าง/มืด และคู่สีประจำตัว (ฟ้า/ชมพู) ของ Com Quest
+            ปรับแต่งธีมสว่าง/มืด และคู่สีประจำตัว (ฟ้า/ชมพู) ของ DBT Center
           </p>
         </ScrollReveal>
 

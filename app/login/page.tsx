@@ -266,7 +266,7 @@ export default function LoginPage() {
       <main className="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8 relative z-10">
         <AuthCard
           title="เข้าสู่ระบบนักเรียน"
-          subtitle="เข้าสู่ Com Quest เพื่อทำเควสต์การเรียนรู้และอัปเลเวล"
+          subtitle="เข้าสู่ DBT Center เพื่อเรียนรู้หลากหลายวิชา สะสม EXP และอัปเลเวล"
           badge="STUDENT LOGIN"
           variant="student"
           footer={

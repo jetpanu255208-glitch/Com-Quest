@@ -57,22 +57,22 @@ export const MobileSettingsView: React.FC<MobileSettingsViewProps> = ({
     accentPreview: string;
   }> = [
     {
+      id: 'light-cyan',
+      t: 'light',
+      a: 'cyan',
+      title: 'ขาวฟ้า (Light Blue)',
+      desc: 'ธีมเริ่มต้น DBT Center สะอาดตา โมเดิร์น อ่านง่าย',
+      bgPreview: '#F4F8FF',
+      accentPreview: '#0284C7',
+    },
+    {
       id: 'dark-cyan',
       t: 'dark',
       a: 'cyan',
       title: 'ฟ้าดำ (Dark Cyan)',
-      desc: 'ธีมมืดเริ่มต้น คมชัด สไตล์ Cyberpunk',
+      desc: 'ธีมมืด คมชัด สบายตาในที่แสงน้อย',
       bgPreview: '#080D1A',
       accentPreview: '#00CFEF',
-    },
-    {
-      id: 'light-cyan',
-      t: 'light',
-      a: 'cyan',
-      title: 'ฟ้าขาว (Light Cyan)',
-      desc: 'ธีมสว่าง สะอาดตา สบายตาสำหรับการอ่าน',
-      bgPreview: '#F0F7FF',
-      accentPreview: '#0284C7',
     },
     {
       id: 'dark-pink',

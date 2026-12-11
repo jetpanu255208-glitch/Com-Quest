@@ -53,13 +53,13 @@ export function MobileStartScreen() {
       {/* Top Header Tag */}
       <header className="relative z-10 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[#151F30] border border-[#263449] flex items-center justify-center">
-            <span className="font-pixel text-[#00CFEF] text-xs font-bold">C</span>
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center">
+            <span className="font-cyber text-white text-xs font-extrabold">D</span>
           </div>
-          <span className="font-pixel text-xs text-slate-200 tracking-wider">COM QUEST</span>
+          <span className="font-cyber font-bold text-xs text-slate-200 tracking-wider">DBT CENTER</span>
         </div>
         <div className="px-2.5 py-0.5 rounded-full bg-[#101827] border border-[#263449] text-[10px] font-mono text-[#00CFEF]">
-          MOBILE RPG
+          LEARNING HUB
         </div>
       </header>
 
@@ -99,11 +99,11 @@ export function MobileStartScreen() {
                     <div className="inline-flex p-2.5 rounded-xl bg-[#151F30] border border-[#263449] text-[#00CFEF] shadow-[0_0_15px_rgba(0,207,239,0.3)]">
                       <Gamepad2 className="w-7 h-7" />
                     </div>
-                    <h2 className="font-pixel text-xl sm:text-2xl text-slate-100 tracking-wider text-glow-cyan leading-tight mt-1">
-                      COM QUEST
+                    <h2 className="font-cyber font-bold text-xl sm:text-2xl text-slate-100 tracking-wide leading-tight mt-1">
+                      DBT CENTER
                     </h2>
                     <p className="text-[11px] font-thai text-slate-300">
-                      ผจญภัยในโลกคอมพิวเตอร์ RPG
+                      ศูนย์การเรียนรู้หลากหลายวิชา
                     </p>
                   </div>
 
@@ -156,7 +156,7 @@ export function MobileStartScreen() {
                 <div className="space-y-2.5 w-full animate-in fade-in zoom-in-95 duration-200">
                   <div className="text-center pb-1">
                     <h3 className="font-thai text-xs font-bold text-slate-100">
-                      ยินดีต้อนรับสู่ Com Quest
+                      ยินดีต้อนรับสู่ DBT Center
                     </h3>
                     <p className="text-[10px] font-thai text-slate-400">
                       เลือกโหมดเพื่อเข้าสู่ระบบ
@@ -219,10 +219,10 @@ export function MobileStartScreen() {
       {/* Footer Info */}
       <footer className="relative z-10 text-center space-y-1">
         <p className="text-[11px] font-thai text-slate-400">
-          หลักสูตรการเขียนภาษา HTML เบื้องต้น 8 เควสต์
+          ศูนย์การเรียนรู้หลากหลายวิชาแบบ Interactive
         </p>
         <p className="text-[9px] font-mono text-slate-400">
-          COM QUEST &bull; MOBILE EXPERIENCE
+          DBT CENTER &bull; MOBILE EXPERIENCE
         </p>
       </footer>
     </section>

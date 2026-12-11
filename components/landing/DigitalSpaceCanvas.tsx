@@ -75,10 +75,14 @@ export const DigitalSpaceCanvas: React.FC<DigitalSpaceCanvasProps> = React.memo(
               Math.min(1, p.opacity + Math.sin(p.twinklePhase) * 0.25)
             );
 
+            const isLight = document.documentElement.classList.contains('light');
+            const rgb = isLight ? '2, 132, 199' : '255, 255, 255';
+            const op = isLight ? currentOpacity * 0.45 : currentOpacity;
+
             // Draw streak tail
             const grad = ctx.createLinearGradient(p.x, p.y + p.streakLength, p.x, p.y);
-            grad.addColorStop(0, `rgba(255, 255, 255, 0)`);
-            grad.addColorStop(1, `rgba(255, 255, 255, ${currentOpacity})`);
+            grad.addColorStop(0, `rgba(${rgb}, 0)`);
+            grad.addColorStop(1, `rgba(${rgb}, ${op})`);
 
             ctx.beginPath();
             ctx.strokeStyle = grad;
@@ -89,7 +93,7 @@ export const DigitalSpaceCanvas: React.FC<DigitalSpaceCanvasProps> = React.memo(
 
             // Draw bright head dot
             ctx.beginPath();
-            ctx.fillStyle = `rgba(255, 255, 255, ${currentOpacity * 1.2})`;
+            ctx.fillStyle = `rgba(${rgb}, ${Math.min(1, op * 1.2)})`;
             ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
             ctx.fill();
           }

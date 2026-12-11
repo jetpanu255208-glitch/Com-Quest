@@ -118,14 +118,18 @@ export default async function SubjectsPage() {
           DESKTOP SUBJECTS VIEW (>= md: Full Retro Cartridge Experience)
           ===================================================================== */}
       <main className="hidden md:block flex-1 w-full px-4 sm:px-6 lg:px-10 pt-4 sm:pt-5 pb-12 sm:pb-6 relative z-10 space-y-4 sm:space-y-5">
-        {/* Course Header (Clean & Minimal) */}
+        {/* Course Header (Clean & Minimal - DBT Center Multi-Subject) */}
         <ScrollReveal className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-1">
-            <h1 className="text-xl sm:text-2xl font-pixel font-bold tracking-wide text-slate-100">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[var(--accent-badge-text)] text-[10px] font-mono font-bold">
+              <Sparkles className="w-3 h-3 text-[var(--neon-accent)]" />
+              <span>DBT CENTER • คลังรายวิชา</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-cyber font-bold tracking-wide text-[var(--text-primary)]">
               วิชาการเขียนภาษา HTML เบื้องต้น
             </h1>
-            <p className="text-xs sm:text-sm font-thai text-slate-400 max-w-2xl leading-relaxed">
-              หลักสูตรสร้างรากฐานการพัฒนาเว็บ 8 บทเรียน (+100 EXP ต่อบท สะสมครบ 8 เหรียญรวมเป็น 1 ถ้วยสำเร็จรายวิชา)
+            <p className="text-xs sm:text-sm font-thai text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+              หลักสูตรสร้างรากฐานการพัฒนาเว็บ 8 บทเรียน (+100 EXP ต่อบท สะสมครบ 8 เหรียญรวมเป็น 1 ถ้วยสำเร็จรายวิชา — รายวิชาเพิ่มเติมกำลังเปิดสอนเร็วๆ นี้)
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs font-mono">

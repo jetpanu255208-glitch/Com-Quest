@@ -118,7 +118,7 @@ export const SpecialGamesHub: React.FC<SpecialGamesHubProps> = ({
               </span>
             </h1>
             <p className="text-[11px] font-thai text-slate-400">
-              ศูนย์รวมมินิเกมพิเศษประจำบทเรียน Com Quest
+              ศูนย์รวมมินิเกมพิเศษประจำบทเรียน DBT Center
             </p>
           </div>
         </div>

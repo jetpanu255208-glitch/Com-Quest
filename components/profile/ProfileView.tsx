@@ -223,7 +223,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const displayName =
     profile.first_name && profile.last_name
       ? `${profile.first_name} ${profile.last_name}`
-      : profile.first_name || profile.username || 'นักเรียน Com Quest';
+      : profile.first_name || profile.username || 'นักเรียน DBT Center';
 
   // Save profile info
   const handleSaveProfileInfo = async (e: React.FormEvent) => {

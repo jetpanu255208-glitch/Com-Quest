@@ -26,17 +26,17 @@ const pressStart2P = Press_Start_2P({
 });
 
 export const metadata: Metadata = {
-  title: 'เว็บไซต์เรียนรู้วิชาภาษา HTML',
+  title: 'DBT Center — ศูนย์การเรียนรู้หลากหลายวิชาแบบ Interactive',
   description:
-    'เว็บไซต์เรียนรู้วิชาภาษา HTML เปลี่ยนการเรียนรู้ให้เป็นการผจญภัย ทำแบบฝึกหัด เก็บ EXP อัปเลเวล และพัฒนาทักษะการเขียนเว็บไปพร้อมกัน',
-  keywords: ['Com Quest', 'เว็บไซต์เรียนรู้วิชาภาษา HTML', 'เรียน HTML', 'วิชาคอมพิวเตอร์', 'Gamification', 'Coding for Students'],
+    'DBT Center แพลตฟอร์มการเรียนรู้สมัยใหม่สำหรับนักเรียน รวมหลากหลายรายวิชา แบบฝึกหัดโต้ตอบ เก็บ EXP อัปเลเวล และมินิเกมเสริมทักษะ',
+  keywords: ['DBT Center', 'แพลตฟอร์มการเรียนรู้', 'เรียนออนไลน์', 'วิชาคอมพิวเตอร์', 'HTML', 'Gamification', 'EdTech'],
   icons: {
     icon: [
-      { url: '/icon.svg?v=2', type: 'image/svg+xml' },
-      { url: '/favicon.ico?v=2', sizes: '32x32' },
+      { url: '/icon.svg?v=3', type: 'image/svg+xml' },
+      { url: '/favicon.ico?v=3', sizes: '32x32' },
     ],
-    shortcut: '/icon.svg?v=2',
-    apple: '/icon.svg?v=2',
+    shortcut: '/icon.svg?v=3',
+    apple: '/icon.svg?v=3',
   },
 };
 
@@ -48,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="th"
-      className={`${promptFont.variable} ${chakraPetch.variable} ${pressStart2P.variable} dark`}
+      className={`${promptFont.variable} ${chakraPetch.variable} ${pressStart2P.variable} light theme-cyan`}
       suppressHydrationWarning
     >
       <head>
@@ -56,15 +56,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                var theme = localStorage.getItem('com_quest_theme');
-                var accent = localStorage.getItem('com_quest_accent');
+                var theme = localStorage.getItem('dbt_center_theme');
+                var accent = localStorage.getItem('dbt_center_accent');
 
-                if (theme === 'light') {
-                  document.documentElement.classList.remove('dark');
-                  document.documentElement.classList.add('light');
-                } else {
-                  document.documentElement.classList.add('dark');
+                if (theme === 'dark') {
                   document.documentElement.classList.remove('light');
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.add('light');
+                  document.documentElement.classList.remove('dark');
                 }
 
                 if (accent === 'pink') {
@@ -79,7 +79,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-black relative">
+      <body className="min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white relative">
         <AmbientCyberBackground />
         <SmartLoadingGuard />
         <div className="relative z-10 flex-1 flex flex-col min-h-screen">

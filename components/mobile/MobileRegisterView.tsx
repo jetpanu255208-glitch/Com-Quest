@@ -55,14 +55,14 @@ export const MobileRegisterView: React.FC<MobileRegisterViewProps> = ({
       {/* Top Header */}
       <header className="relative z-10 flex items-center justify-between">
         <Link href="/login" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-[#151F30] border border-[#263449] flex items-center justify-center">
-            <span className="font-pixel text-[#00CFEF] text-sm font-bold">C</span>
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-sm">
+            <span className="font-cyber text-white text-sm font-extrabold">D</span>
           </div>
-          <span className="font-pixel text-xs text-slate-100 tracking-wider">
-            Com Quest
+          <span className="font-cyber font-bold text-sm text-slate-100 tracking-wide">
+            DBT Center
           </span>
         </Link>
-        <span className="px-2 py-0.5 rounded-full bg-[#101827] border border-[#263449] text-[10px] font-mono text-[#00CFEF]">
+        <span className="px-2.5 py-0.5 rounded-full bg-[#101827] border border-[#263449] text-[10px] font-mono text-[#00CFEF]">
           REGISTER
         </span>
       </header>
@@ -220,7 +220,7 @@ export const MobileRegisterView: React.FC<MobileRegisterViewProps> = ({
 
       {/* Footer */}
       <footer className="relative z-10 text-center text-[10px] font-mono text-slate-500">
-        COM QUEST &bull; CREATE CHARACTER
+        DBT CENTER &bull; STUDENT REGISTRATION
       </footer>
     </div>
   );
