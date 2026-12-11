@@ -61,44 +61,44 @@ export default async function TeacherLessonsListPage() {
   });
 
   return (
-    <div className="flex flex-col min-h-screen cyber-grid relative transition-colors duration-200">
+    <div className="flex flex-col min-h-screen bg-[var(--bg-dark)] text-[var(--text-primary)] relative transition-colors duration-200">
       <Navbar />
 
-      <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-6 sm:py-8 relative z-10">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 relative z-10">
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <Link
             href="/teacher"
-            className="inline-flex items-center gap-2 text-xs font-cyber text-slate-400 hover:text-cyan-400 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-thai font-semibold text-[var(--text-secondary)] hover:text-[var(--neon-accent)] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>กลับหน้าแดชบอร์ดครูผู้สอน</span>
           </Link>
 
-          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase tracking-wider bg-amber-950 border border-amber-500/50 text-amber-300 flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-            TEACHER LESSON MANAGEMENT
+          <span className="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[var(--accent-badge-text)] flex items-center gap-1.5 font-bold">
+            <ShieldCheck className="w-3.5 h-3.5 text-[var(--neon-accent)]" />
+            DBT CENTER • TEACHER LESSON MANAGEMENT
           </span>
         </div>
 
         {/* Header */}
         <ScrollReveal>
-          <div className="glass-panel rounded-2xl p-6 sm:p-8 border border-cyan-500/30 mb-8 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="rounded-3xl p-6 sm:p-8 bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm mb-8 relative overflow-hidden">
+            <div className="h-1.5 absolute top-0 inset-x-0 bg-gradient-to-r from-sky-500 to-blue-600" />
 
             <div className="space-y-2 relative z-10">
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded text-[11px] font-mono bg-cyan-950 border border-cyan-500/50 text-cyan-300 font-bold">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-3 py-0.5 rounded-full text-[11px] font-thai bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[var(--accent-badge-text)] font-bold">
                   วิชา: การเขียนภาษา HTML เบื้องต้น
                 </span>
-                <span className="text-xs font-mono text-slate-400">8 เควสต์บทเรียน</span>
+                <span className="text-xs font-mono text-[var(--text-secondary)]">8 บทเรียน</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-cyber font-bold text-white text-glow-cyan">
-                ระบบจัดการบทเรียนและสิทธิ์การเรียนรู้ (Lesson Management)
+              <h1 className="text-2xl sm:text-3xl font-cyber font-extrabold text-[var(--text-primary)]">
+                ระบบจัดการบทเรียนและสิทธิ์การเรียนรู้
               </h1>
-              <p className="text-sm font-thai text-slate-300 max-w-3xl">
-                จัดการลิงก์สไลด์ Google Slides & Canva, ควบคุมการเปิด/ปิดให้นักเรียนเข้าเรียน, และเปิด/ปิดแบบทดสอบประจำบท
-                เปิดให้ตั้งค่าและใช้งานจริงครบทั้ง <strong className="text-cyan-400">บทเรียนที่ 1 ถึง 8</strong> ในระบบ Com Quest
+              <p className="text-sm font-thai text-[var(--text-secondary)] max-w-3xl">
+                จัดการลิงก์สไลด์ Google Slides &amp; Canva, ควบคุมการเปิด/ปิดให้นักเรียนเข้าเรียน, และเปิด/ปิดแบบทดสอบประจำบท
+                ครบทั้ง <strong className="text-[var(--neon-accent)]">บทเรียนที่ 1 ถึง 8</strong> ในระบบ DBT Center
               </p>
             </div>
           </div>

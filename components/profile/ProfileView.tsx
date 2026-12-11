@@ -314,22 +314,19 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       />
 
       {/* =========================================================================
-          DESKTOP PROFILE VIEW (>= md: Redesigned Gamified Cyberpunk RPG HUD)
+          DESKTOP PROFILE VIEW (>= md: Compact, Airy Single-Viewport Bento UI)
           ========================================================================= */}
-      <div className="hidden md:block space-y-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* -----------------------------------------------------------------------
-              LEFT COLUMN: PLAYER IDENTITY & HOLOGRAPHIC AVATAR STAGE (lg:col-span-4)
-              ----------------------------------------------------------------------- */}
-          <div className="lg:col-span-4 flex flex-col justify-between bg-[#101827]/95 border border-cyan-500/30 rounded-2xl overflow-hidden shadow-[0_10px_35px_-5px_rgba(0,0,0,0.45),0_0_25px_rgba(0,207,239,0.08)] relative">
-            {/* Decorative Top Neon Accent Line */}
-            <div className="h-1 w-full bg-gradient-to-r from-cyan-500 via-sky-400 to-blue-600" />
+      <div className="hidden md:block">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          {/* LEFT COLUMN: PLAYER IDENTITY & COMPACT AVATAR CARD (lg:col-span-4) */}
+          <div className="lg:col-span-4 flex flex-col justify-between bg-[var(--bg-card)] border border-[var(--border-color)] rounded-3xl overflow-hidden shadow-sm">
+            <div className="h-1.5 w-full bg-gradient-to-r from-sky-500 to-blue-600" />
 
-            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
-              {/* Top Card Header Badge + Role */}
+            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
+              {/* Role & Quick Edit */}
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#151F30] border border-cyan-500/30 text-[#00CFEF] text-xs font-thai font-semibold shadow-sm">
-                  <GraduationCap className="w-3.5 h-3.5 text-[#00CFEF]" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[var(--accent-badge-text)] text-xs font-thai font-semibold">
+                  <GraduationCap className="w-3.5 h-3.5 text-[var(--neon-accent)]" />
                   <span>{profile.role === 'admin' ? 'คุณครูผู้สอน' : 'นักเรียน'}</span>
                 </span>
 
@@ -337,85 +334,63 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   type="button"
                   onClick={() => setEditingProfile(true)}
                   title="แก้ไขข้อมูลส่วนตัว"
-                  className="px-2.5 py-1 rounded-lg bg-[#151F30] hover:bg-cyan-950/60 border border-[#263449] hover:border-cyan-400/50 text-slate-300 hover:text-cyan-300 text-xs font-thai flex items-center gap-1.5 cursor-pointer transition-all"
+                  className="px-3 py-1 rounded-full bg-[var(--accent-badge-bg)] hover:brightness-95 border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--neon-accent)] text-xs font-thai font-medium inline-flex items-center gap-1.5 cursor-pointer transition-all"
                 >
                   <Edit2 className="w-3 h-3" />
                   <span>แก้ไข</span>
                 </button>
               </div>
 
-              {/* Holographic Character Showcase Stage */}
-              <div className="relative w-full rounded-2xl bg-gradient-to-b from-[#151F30] via-[#0f172a] to-[#090d16] border border-cyan-500/30 p-5 flex flex-col items-center justify-between overflow-hidden group shadow-inner">
-                {/* Cyber Grid & Spotlight inside Stage */}
-                <div className="absolute inset-0 cyber-grid-dense opacity-40 pointer-events-none" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 bg-cyan-500/15 rounded-full blur-2xl pointer-events-none group-hover:bg-cyan-400/25 transition-all duration-500" />
-
-                {/* Corner HUD Brackets */}
-                <div className="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-cyan-400/60 pointer-events-none" />
-                <div className="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-cyan-400/60 pointer-events-none" />
-                <div className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-cyan-400/60 pointer-events-none" />
-                <div className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-cyan-400/60 pointer-events-none" />
-
-                {/* Character Sprite + Glowing Pedestal Ring */}
-                <div className="relative z-10 py-2 flex flex-col items-center">
-                  <PixelCharacter config={characterConfig} size={148} animate={true} />
-                  {/* Hologram Pedestal Ring */}
-                  <div className="w-28 h-3.5 -mt-2 rounded-full bg-cyan-400/25 border border-cyan-400/50 shadow-[0_0_15px_rgba(0,207,239,0.5)]" />
+              {/* Compact Avatar Stage */}
+              <div className="relative w-full rounded-2xl bg-[#EBF4FF] dark:bg-slate-900/90 border border-sky-200/70 dark:border-slate-800 px-4 py-3.5 flex flex-col items-center justify-center gap-2">
+                <div className="relative z-10 flex flex-col items-center">
+                  <PixelCharacter config={characterConfig} size={112} animate={true} />
+                  <div className="w-24 h-2.5 -mt-1.5 rounded-full bg-sky-400/25 border border-sky-400/40" />
                 </div>
 
-                {/* Customize Character Action Pill */}
                 <Link
                   href="/character"
-                  className="relative z-10 mt-3 w-full py-2 px-4 text-center rounded-xl bg-gradient-to-r from-[#101827] via-[#162238] to-[#101827] hover:from-cyan-500 hover:to-sky-500 border border-cyan-500/40 text-xs font-thai font-bold text-cyan-300 hover:text-slate-950 transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,207,239,0.15)]"
+                  className="w-full py-2 px-4 text-center rounded-full bg-[var(--bg-surface)] hover:bg-gradient-to-r hover:from-sky-500 hover:to-blue-600 border border-[var(--border-color)] text-xs font-thai font-bold text-[var(--neon-accent)] hover:text-white transition-all flex items-center justify-center gap-1.5 shadow-sm"
                 >
-                  <Shirt className="w-4 h-4" />
+                  <Shirt className="w-3.5 h-3.5" />
                   <span>แต่งตัวละคร</span>
                 </Link>
               </div>
 
-              {/* Player Identity & Structured Info Cards */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-center gap-2.5">
+              {/* Identity Info */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-center gap-2">
                   {avatarUrl && (
                     <img
                       src={avatarUrl}
-                      alt={profile.username || 'Google Avatar'}
+                      alt={profile.username || 'Avatar'}
                       referrerPolicy="no-referrer"
-                      className="w-8 h-8 rounded-full object-cover border-2 border-[#00CFEF] shadow-[0_0_10px_rgba(0,207,239,0.35)] shrink-0"
+                      className="w-7 h-7 rounded-full object-cover border-2 border-sky-400 shrink-0"
                     />
                   )}
-                  <h1 className="font-pixel text-2xl sm:text-3xl text-slate-100 tracking-wider drop-shadow-[0_2px_10px_rgba(0,207,239,0.2)]">
+                  <h1 className="font-cyber font-extrabold text-xl text-[var(--text-primary)] tracking-tight truncate">
                     {profile.username || 'adventurer'}
                   </h1>
-                  <button
-                    type="button"
-                    onClick={() => setEditingProfile(true)}
-                    title="เปลี่ยนชื่อเล่น"
-                    className="p-1.5 rounded-lg bg-[#151F30] hover:bg-cyan-950/70 border border-[#263449] hover:border-cyan-400/60 text-slate-400 hover:text-cyan-300 transition-all cursor-pointer"
-                  >
-                    <Edit2 className="w-3.5 h-3.5" />
-                  </button>
                 </div>
 
-                {/* Structured Identity Badges */}
-                <div className="space-y-2 bg-[#151F30]/80 border border-[#263449] rounded-xl p-3.5">
-                  <div className="flex items-center justify-between text-xs sm:text-sm font-thai">
-                    <span className="text-slate-400 flex items-center gap-1.5">
-                      <IdCard className="w-4 h-4 text-cyan-400" />
-                      <span>รหัสนักเรียน:</span>
+                <div className="space-y-1.5 bg-[var(--accent-badge-bg)]/60 border border-[var(--border-color)] rounded-2xl p-3 text-xs font-thai">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-secondary)] flex items-center gap-1.5">
+                      <IdCard className="w-3.5 h-3.5 text-[var(--neon-accent)]" />
+                      <span>รหัสนักเรียน</span>
                     </span>
-                    <span className="font-mono text-[#00CFEF] font-bold px-2.5 py-0.5 rounded-md bg-[#101827] border border-cyan-500/30">
+                    <span className="font-mono text-[var(--accent-badge-text)] font-bold">
                       {profile.student_id ? profile.student_id : 'ยังไม่ระบุ'}
                     </span>
                   </div>
 
                   {(profile.first_name || profile.last_name) && (
-                    <div className="flex items-center justify-between text-xs sm:text-sm font-thai pt-2 border-t border-[#263449]/80">
-                      <span className="text-slate-400 flex items-center gap-1.5">
-                        <User className="w-4 h-4 text-cyan-400" />
-                        <span>ชื่อ-นามสกุล:</span>
+                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[var(--border-color)]">
+                      <span className="text-[var(--text-secondary)] flex items-center gap-1.5">
+                        <User className="w-3.5 h-3.5 text-[var(--neon-accent)]" />
+                        <span>ชื่อ-นามสกุล</span>
                       </span>
-                      <span className="text-slate-100 font-semibold truncate max-w-[180px]">
+                      <span className="text-[var(--text-primary)] font-semibold truncate max-w-[165px]">
                         {displayName}
                       </span>
                     </div>
@@ -424,406 +399,235 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </div>
 
               {/* Account Settings Button */}
-              <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={() => setEditingProfile(true)}
-                  className="w-full py-3 px-4 rounded-xl bg-[#151F30] hover:bg-[#1c2a42] border border-[#263449] hover:border-cyan-500/50 text-slate-200 font-thai font-semibold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all group"
-                >
-                  <span className="flex items-center gap-2">
-                    <Settings className="w-4 h-4 text-cyan-400 group-hover:rotate-45 transition-transform" />
-                    <span>ตั้งค่าข้อมูลบัญชี</span>
-                  </span>
-                  <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
-                </button>
-
-                <div className="md:hidden">
-                  <LogoutButton variant="red" className="w-full justify-center py-2.5" />
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={() => setEditingProfile(true)}
+                className="w-full py-2.5 px-4 rounded-2xl bg-[var(--accent-badge-bg)] hover:brightness-95 border border-[var(--border-color)] text-[var(--text-primary)] font-thai font-semibold text-xs flex items-center justify-between cursor-pointer transition-all group"
+              >
+                <span className="flex items-center gap-2">
+                  <Settings className="w-4 h-4 text-[var(--neon-accent)] group-hover:rotate-45 transition-transform" />
+                  <span>ตั้งค่าข้อมูลบัญชี</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-[var(--text-muted)] group-hover:translate-x-1 transition-transform" />
+              </button>
             </div>
           </div>
 
-          {/* -----------------------------------------------------------------------
-              RIGHT COLUMN: LEVEL, STATS & 8-LESSON ROADMAP (lg:col-span-8)
-              ----------------------------------------------------------------------- */}
-          <div className="lg:col-span-8 flex flex-col justify-between space-y-5">
-            {/* UPPER RIGHT CARD: LEVEL, EXP & 3 STATISTICS */}
-            <div className="bg-[#101827]/95 border border-cyan-500/30 rounded-2xl p-5 sm:p-6 space-y-5 shadow-[0_10px_35px_-5px_rgba(0,0,0,0.4)] relative overflow-hidden">
-              <div className="absolute -top-24 -right-24 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-
-              {/* Level & EXP Progress Box */}
-              <div className="p-4 rounded-xl bg-[#151F30]/90 border border-[#263449] space-y-3">
+          {/* RIGHT COLUMN: LEVEL, STATS & 8-LESSON ROADMAP (lg:col-span-8) */}
+          <div className="lg:col-span-8 flex flex-col gap-4">
+            {/* UPPER RIGHT BENTO CARD: LEVEL, EXP BAR & 3 COMPACT STATS */}
+            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-3xl p-4 sm:p-5 space-y-4 shadow-sm">
+              {/* Level & EXP Header */}
+              <div className="p-3.5 rounded-2xl bg-[#EBF4FF] dark:bg-slate-900/90 border border-sky-200/70 dark:border-slate-800 space-y-2.5">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="px-3.5 py-1.5 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/50 shadow-[0_0_15px_rgba(0,207,239,0.2)]">
-                      <span className="font-pixel text-2xl sm:text-3xl text-slate-100 tracking-wider">
+                    <div className="px-3 py-1 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-sm">
+                      <span className="font-cyber font-extrabold text-xl tracking-wide text-white">
                         LV.{currentLevelNumber < 10 ? `0${currentLevelNumber}` : currentLevelNumber}
                       </span>
                     </div>
-                    <div className="space-y-0.5">
-                      <span className="inline-block text-[10px] font-mono font-bold text-[#00CFEF] px-2 py-0.5 rounded bg-[#101827] border border-cyan-500/30 uppercase tracking-widest">
+                    <div>
+                      <div className="text-[10px] font-mono font-bold text-[var(--neon-accent)] uppercase tracking-widest">
                         RANK
-                      </span>
-                      <div className="text-xs font-thai text-slate-300 font-medium">
+                      </div>
+                      <div className="text-xs sm:text-sm font-thai text-[var(--text-primary)] font-bold">
                         {completedCoinsCount >= 8
                           ? 'ปรมาจารย์ HTML5 (Master)'
                           : completedCoinsCount >= 4
                           ? 'นักพัฒนาเว็บระดับกลาง'
-                          : 'นักผจญภัยฝึกหัด'}
+                          : 'ผู้เรียนเริ่มต้น'}
                       </div>
                     </div>
                   </div>
 
                   <div className="text-right">
-                    <div className="font-mono text-[#00CFEF] font-extrabold text-base sm:text-lg">
+                    <div className="font-mono text-[var(--neon-accent)] font-extrabold text-sm sm:text-base">
                       {playerLevel} / {maxExp} EXP
                     </div>
-                    <div className="text-[11px] font-mono text-slate-400">
+                    <div className="text-[11px] font-mono text-[var(--text-secondary)]">
                       ความสำเร็จ {Math.round(expProgressPercent)}%
                     </div>
                   </div>
                 </div>
 
-                {/* Segmented RPG EXP Bar */}
-                <div className="relative w-full h-3.5 bg-[#0b111e] rounded-full overflow-hidden border border-[#263449] p-0.5">
+                {/* Clean Progress Bar */}
+                <div className="relative w-full h-2.5 bg-white dark:bg-slate-950 rounded-full overflow-hidden border border-sky-200/70 dark:border-slate-800">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 shadow-[0_0_12px_rgba(0,207,239,0.6)] transition-all duration-700 ease-out"
-                    style={{ width: `${expProgressPercent}%` }}
+                    className="h-full rounded-full bg-gradient-to-r from-sky-500 to-blue-600 transition-all duration-700 ease-out"
+                    style={{ width: `${Math.max(3, expProgressPercent)}%` }}
                   />
-                  {/* 8 Segment Dividers */}
-                  <div className="absolute inset-0 grid grid-cols-8 pointer-events-none">
-                    {Array.from({ length: 8 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className="border-r border-[#101827]/70 last:border-r-0 h-full"
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex justify-between items-center text-[11px] font-mono text-slate-400">
-                  <span>START (0 EXP)</span>
-                  <span className="text-[#00CFEF] font-semibold">
-                    {completedCoinsCount >= 8 ? '★ MAX LEVEL REACHED' : '+100 EXP ต่อบทเรียน'}
-                  </span>
-                  <span>MAX (800 EXP)</span>
                 </div>
               </div>
 
-              {/* Player Statistics Section */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-slate-100 font-thai font-bold text-sm">
-                  <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                  <span>สถิติการเรียนรู้ (Player Statistics)</span>
+              {/* 3 Compact Pastel Stat Cards */}
+              <div className="grid grid-cols-3 gap-3">
+                <div className="p-3 rounded-2xl bg-[#E8F4FD] dark:bg-slate-900/80 border border-sky-200/70 dark:border-slate-800 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 flex items-center justify-center text-sky-600 shadow-sm shrink-0">
+                    <BookOpen className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-cyber font-extrabold text-lg text-[var(--text-primary)] leading-tight">
+                      {completedCoinsCount} / 8
+                    </div>
+                    <div className="text-[11px] font-thai text-[var(--text-secondary)] truncate">
+                      บทเรียนที่ผ่าน
+                    </div>
+                  </div>
                 </div>
 
-                {/* 3 Styled RPG Stat Cards */}
-                <div className="grid grid-cols-3 gap-3.5">
-                  {/* 1. LESSONS */}
-                  <div className="p-4 rounded-xl bg-gradient-to-b from-[#151F30] to-[#101827] border border-cyan-500/30 hover:border-cyan-400/60 transition-all flex items-center gap-3.5 shadow-sm">
-                    <div className="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-[#00CFEF] shrink-0 shadow-[0_0_15px_rgba(0,207,239,0.2)]">
-                      <BookOpen className="w-6 h-6 text-[#00CFEF]" />
+                <div className="p-3 rounded-2xl bg-[#FEF9E7] dark:bg-slate-900/80 border border-amber-200/70 dark:border-slate-800 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 flex items-center justify-center text-amber-500 shadow-sm shrink-0">
+                    <Star className="w-5 h-5 fill-amber-400 text-amber-500" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-cyber font-extrabold text-lg text-[var(--text-primary)] leading-tight">
+                      {completedCoinsCount}
                     </div>
-                    <div>
-                      <div className="font-pixel text-xl sm:text-2xl text-slate-100">
-                        {completedCoinsCount} / 8
-                      </div>
-                      <div className="text-xs font-thai text-slate-400 font-medium">
-                        บทเรียนที่ผ่าน
-                      </div>
+                    <div className="text-[11px] font-thai text-[var(--text-secondary)] truncate">
+                      เหรียญที่ได้รับ
                     </div>
                   </div>
+                </div>
 
-                  {/* 2. COINS */}
-                  <div className="p-4 rounded-xl bg-gradient-to-b from-[#151F30] to-[#101827] border border-amber-500/30 hover:border-amber-400/60 transition-all flex items-center gap-3.5 shadow-sm">
-                    <div className="w-12 h-12 rounded-xl bg-amber-950/60 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-                      <svg viewBox="0 0 24 24" className="w-6 h-6 fill-amber-400" aria-hidden="true">
-                        <circle
-                          cx="12"
-                          cy="12"
-                          r="9"
-                          fill="#f59e0b"
-                          stroke="#fef08a"
-                          strokeWidth="1.5"
-                        />
-                        <circle cx="12" cy="12" r="6" fill="#fbbf24" />
-                        <text
-                          x="12"
-                          y="15"
-                          textAnchor="middle"
-                          fontSize="9"
-                          fontWeight="bold"
-                          fill="#78350f"
-                          fontFamily="sans-serif"
-                        >
-                          S
-                        </text>
-                      </svg>
-                    </div>
-                    <div>
-                      <div className="font-pixel text-xl sm:text-2xl text-amber-300">
-                        {completedCoinsCount}
-                      </div>
-                      <div className="text-xs font-thai text-slate-400 font-medium">
-                        เหรียญที่ได้รับ
-                      </div>
-                    </div>
+                <div className="p-3 rounded-2xl bg-[#E7F8EE] dark:bg-slate-900/80 border border-emerald-200/70 dark:border-slate-800 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 flex items-center justify-center text-emerald-600 shadow-sm shrink-0">
+                    <Trophy className="w-5 h-5" />
                   </div>
-
-                  {/* 3. TROPHIES */}
-                  <div className="p-4 rounded-xl bg-gradient-to-b from-[#151F30] to-[#101827] border border-yellow-500/30 hover:border-yellow-400/60 transition-all flex items-center gap-3.5 shadow-sm">
-                    <div className="w-12 h-12 rounded-xl bg-yellow-950/50 border border-yellow-500/40 flex items-center justify-center text-yellow-300 shrink-0 shadow-[0_0_15px_rgba(250,204,21,0.2)]">
-                      <Trophy className="w-6 h-6 text-yellow-300 fill-yellow-400" />
+                  <div className="min-w-0">
+                    <div className="font-cyber font-extrabold text-lg text-[var(--text-primary)] leading-tight">
+                      {trophiesCount}
                     </div>
-                    <div>
-                      <div className="font-pixel text-xl sm:text-2xl text-yellow-300">
-                        {trophiesCount}
-                      </div>
-                      <div className="text-xs font-thai text-slate-400 font-medium">
-                        ถ้วยรางวัล
-                      </div>
+                    <div className="text-[11px] font-thai text-[var(--text-secondary)] truncate">
+                      ถ้วยรางวัล
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* LOWER RIGHT CARD: LEARNING PROGRESS & 8-LESSON QUEST ROADMAP */}
-            <div className="flex-1 bg-[#101827]/95 border border-cyan-500/30 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4 shadow-[0_10px_35px_-5px_rgba(0,0,0,0.4)]">
+            {/* LOWER RIGHT BENTO CARD: 8-LESSON PROGRESS + SELECTED LESSON + SPECIAL GAMES */}
+            <div className="flex-1 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-sm">
               {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-slate-100 font-thai font-bold text-sm">
-                  <Flag className="w-4 h-4 text-amber-400 fill-amber-400" />
-                  <span>ความก้าวหน้าบทเรียน (Lesson Progress)</span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-[var(--text-primary)] font-thai font-bold text-sm">
+                  <Flag className="w-4 h-4 text-[var(--neon-accent)]" />
+                  <span>ความก้าวหน้าบทเรียน (HTML5)</span>
                 </div>
-                <div className="text-xs font-mono font-bold text-[#00CFEF] px-3 py-1 rounded-lg bg-[#151F30] border border-cyan-500/30 w-fit">
-                  HTML5 • {completedCoinsCount}/8 บท
-                </div>
+                <span className="text-xs font-mono font-bold text-[var(--accent-badge-text)] px-3 py-0.5 rounded-full bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)]">
+                  {completedCoinsCount}/8 บท
+                </span>
               </div>
 
-              {/* 8-Stage Interactive Quest Roadmap */}
-              <div className="relative py-3 px-1">
-                {/* 8 Nodes Grid with Non-Overlapping Gap Connectors */}
-                <div className="relative z-10 grid grid-cols-4 sm:grid-cols-8 gap-3 sm:gap-4 text-center">
-                  {initialLessons.slice(0, 8).map((lesson, idx, arr) => {
-                    const isCompleted = lessonProgressList.some(
-                      (p) => p.lesson_id === lesson.id && p.completed
-                    );
-                    const nextLesson = arr[idx + 1];
-                    const isNextCompleted = nextLesson
-                      ? lessonProgressList.some(
-                          (p) => p.lesson_id === nextLesson.id && p.completed
-                        )
-                      : false;
-                    const isNextSelected = nextLesson
-                      ? activeLesson?.id === nextLesson.id
-                      : false;
-                    const lessonNum = lesson.lesson_number || idx + 1;
-                    const isSelected = activeLesson?.id === lesson.id;
+              {/* Compact 8-Lesson Nodes */}
+              <div className="grid grid-cols-4 sm:grid-cols-8 gap-2 text-center">
+                {initialLessons.slice(0, 8).map((lesson, idx) => {
+                  const isCompleted = lessonProgressList.some(
+                    (p) => p.lesson_id === lesson.id && p.completed
+                  );
+                  const lessonNum = lesson.lesson_number || idx + 1;
+                  const isSelected = activeLesson?.id === lesson.id;
 
-                    return (
-                      <div key={lesson.id} className="relative flex items-center">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedLessonNode(lesson)}
-                          className={`w-full flex flex-col items-center p-2 rounded-xl border transition-all cursor-pointer group ${
-                            isSelected
-                              ? 'bg-[#151F30] border-[#00CFEF] shadow-[0_0_15px_rgba(0,207,239,0.25)] -translate-y-0.5'
-                              : isCompleted
-                              ? 'bg-[#1a1917] border-amber-500/45 hover:border-amber-400'
-                              : 'bg-[#131c2e] border-[#263449] hover:border-slate-500'
-                          }`}
-                        >
-                          <div
-                            className={`relative w-11 h-11 rounded-full flex items-center justify-center transition-all ${
-                              isCompleted
-                                ? 'bg-gradient-to-b from-amber-500/25 to-amber-600/20 border-2 border-amber-400 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.35)]'
-                                : isSelected
-                                ? 'bg-cyan-950 border-2 border-[#00CFEF] text-[#00CFEF]'
-                                : 'bg-[#101827] border border-[#263449] text-slate-400 group-hover:border-slate-400'
-                            }`}
-                          >
-                            <BookOpen
-                              className={`w-5 h-5 ${
-                                isCompleted
-                                  ? 'text-amber-300 fill-amber-300/30'
-                                  : isSelected
-                                  ? 'text-[#00CFEF]'
-                                  : 'text-slate-400'
-                              }`}
-                            />
-                            {isCompleted && (
-                              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center shadow">
-                                <CheckCircle2 className="w-3 h-3 stroke-[3]" />
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Label: บทที่ X */}
-                          <span
-                            className={`mt-1.5 text-xs font-thai font-semibold ${
-                              isCompleted
-                                ? 'text-amber-300'
-                                : isSelected
-                                ? 'text-[#00CFEF]'
-                                : 'text-slate-400'
-                            }`}
-                          >
-                            บทที่ {lessonNum}
-                          </span>
-                        </button>
-
-                        {/* Connector segment strictly inside the gap between cards (no overlap) */}
-                        {idx < arr.length - 1 && (
-                          <div
-                            aria-hidden="true"
-                            className={`${
-                              idx === 3 ? 'hidden sm:flex' : 'flex'
-                            } items-center justify-center absolute left-full top-[30px] -translate-y-1/2 w-3 sm:w-4 px-0.5 sm:px-1 pointer-events-none z-0`}
-                          >
-                            <div
-                              className={`w-full h-1 rounded-full transition-all duration-500 ${
-                                isCompleted && isNextCompleted
-                                  ? 'bg-gradient-to-r from-amber-400 to-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.55)]'
-                                  : isCompleted && (isNextSelected || !isNextCompleted)
-                                  ? 'bg-gradient-to-r from-amber-400 to-[#00CFEF] shadow-[0_0_8px_rgba(0,207,239,0.5)]'
-                                  : 'bg-[#263449]'
-                              }`}
-                            />
-                          </div>
+                  return (
+                    <button
+                      key={lesson.id}
+                      type="button"
+                      onClick={() => setSelectedLessonNode(lesson)}
+                      className={`flex flex-col items-center py-2 px-1 rounded-2xl border transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-[var(--accent-badge-bg)] border-[var(--neon-accent)] shadow-sm -translate-y-0.5'
+                          : isCompleted
+                          ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-500/40'
+                          : 'bg-[var(--bg-surface)] border-[var(--border-color)] hover:border-[var(--neon-accent)]'
+                      }`}
+                    >
+                      <div
+                        className={`relative w-8 h-8 rounded-full flex items-center justify-center ${
+                          isCompleted
+                            ? 'bg-emerald-500 text-white'
+                            : isSelected
+                            ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white'
+                            : 'bg-[var(--accent-badge-bg)] text-[var(--text-muted)]'
+                        }`}
+                      >
+                        {isCompleted ? (
+                          <CheckCircle2 className="w-4 h-4 text-white" />
+                        ) : (
+                          <span className="text-xs font-mono font-bold">{lessonNum}</span>
                         )}
                       </div>
-                    );
-                  })}
-                </div>
+                      <span
+                        className={`mt-1 text-[11px] font-thai font-semibold ${
+                          isSelected
+                            ? 'text-[var(--neon-accent)]'
+                            : isCompleted
+                            ? 'text-emerald-700 dark:text-emerald-300'
+                            : 'text-[var(--text-secondary)]'
+                        }`}
+                      >
+                        บท {lessonNum}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Selected Lesson Interactive Action Banner (Always visible for a complete, rich card) */}
+              {/* Selected Lesson Action Row */}
               {activeLesson && (
-                <div className="p-4 rounded-xl bg-gradient-to-r from-[#151F30] via-[#131d31] to-[#151F30] border border-cyan-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-thai">
-                  <div className="space-y-1 text-center sm:text-left">
-                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                      <span className="font-bold text-slate-100 text-sm">
+                <div className="p-3 rounded-2xl bg-[var(--accent-badge-bg)]/70 border border-[var(--border-color)] flex items-center justify-between gap-3 text-xs font-thai">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-[var(--text-primary)] text-xs sm:text-sm truncate">
                         บทที่ {activeLesson.lesson_number}: {activeLesson.title}
                       </span>
-                      {isActiveLessonCompleted ? (
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/50 text-emerald-300 text-[11px] font-semibold">
-                          ★ ผ่านแล้ว (+100 EXP)
-                        </span>
-                      ) : (
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#101827] border border-cyan-500/40 text-cyan-300 text-[11px]">
-                          พร้อมเข้าเรียน
+                      {isActiveLessonCompleted && (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold shrink-0">
+                          ผ่านแล้ว +100 EXP
                         </span>
                       )}
                     </div>
-                    <p className="text-slate-400 text-xs line-clamp-1">
+                    <p className="text-[var(--text-secondary)] text-[11px] truncate mt-0.5">
                       {activeLesson.description}
                     </p>
                   </div>
 
                   <Link
                     href={`/learn/${activeLesson.id}`}
-                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#00CFEF] to-sky-400 hover:from-cyan-300 hover:to-sky-300 text-[#080D1A] font-bold text-xs flex items-center gap-1.5 shrink-0 shadow-[0_0_15px_rgba(0,207,239,0.35)] transition-all"
+                    className="px-4 py-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-105 text-white font-bold text-xs flex items-center gap-1.5 shrink-0 shadow-sm transition-all"
                   >
-                    <span>{isActiveLessonCompleted ? 'ทบทวนบทเรียน' : 'เข้าสู่บทเรียน'}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span className="text-white">{isActiveLessonCompleted ? 'ทบทวน' : 'เข้าเรียน'}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-white" />
                   </Link>
                 </div>
               )}
 
-              {/* Special Bonus Mario Game Unlock Banner (Appears when all 8 lessons are completed or admin) */}
+              {/* Compact Special Games Banner (Dark Bento Accent Card) */}
               {(completedCoinsCount >= 8 || profile.role === 'admin') && (
-                <div className="p-3.5 rounded-xl bg-gradient-to-r from-amber-950/45 via-[#171d32] to-indigo-950/45 border-2 border-amber-400/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-thai shadow-[0_0_25px_rgba(245,158,11,0.2)]">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400 flex items-center justify-center text-amber-300 shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.3)]">
+                <div className="bento-dark-card p-3.5 rounded-2xl bg-[#0f172a] text-white flex items-center justify-between gap-3 text-xs font-thai shadow-md">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-sky-300 shrink-0">
                       <Gamepad2 className="w-5 h-5" />
                     </div>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-bold text-amber-200 text-xs sm:text-sm">
-                          ปลดล็อกเมนูเกมพิเศษแล้ว: SUPER HTML TAG RUNNER
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[10px] font-mono font-bold inline-flex items-center gap-1">
-                          <Heart className="w-2.5 h-2.5 fill-rose-500 text-rose-500" />
-                          3 ดวง
-                        </span>
+                    <div className="min-w-0">
+                      <div className="bento-dark-title font-bold text-white text-xs sm:text-sm truncate">
+                        ปลดล็อกมินิเกมพิเศษ DBT Center แล้ว!
                       </div>
-                      <p className="text-slate-300 text-[11px] mt-0.5">
-                        ผ่านครบทั้ง 8 บทแล้ว! กดเข้าสู่โหมดเกมเต็มหน้าจอแนวนอนเพื่อตะลุยด่าน Com-Quest HTML Runner ทั้ง 5 ด่านได้เลย
+                      <p className="bento-dark-sub text-slate-300 text-[11px] truncate">
+                        เข้าเล่น Jump Head Quiz และ PC Shooting ได้ทันที
                       </p>
                     </div>
                   </div>
 
                   <Link
                     href="/quest"
-                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-[0_0_20px_rgba(245,158,11,0.4)] transition-all"
+                    className="bento-pill-btn px-4 py-2 rounded-full bg-sky-300 hover:bg-sky-200 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shrink-0 transition-all"
                   >
-                    <Gamepad2 className="w-4 h-4" />
-                    <span>เข้าเล่นเกมพิเศษ (เต็มจอแนวนอน)</span>
+                    <span>เข้าเล่นเกมพิเศษ</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               )}
             </div>
           </div>
-        </div>
-
-        {/* =========================================================================
-            BOTTOM FOOTER BAR: SLEEPING CAT STATUS BAR
-            ========================================================================= */}
-        <div className="px-4 py-2.5 rounded-xl bg-[#101827]/80 border border-[#263449] flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="relative flex items-center justify-center mt-1">
-              <div className="absolute -top-3 -right-1 text-cyan-300 font-pixel text-[9px] font-bold animate-sleep-z1 pointer-events-none">
-                z
-              </div>
-              <div className="absolute -top-6 right-1 text-cyan-200 font-pixel text-[11px] font-bold animate-sleep-z2 pointer-events-none">
-                Z
-              </div>
-              <div className="absolute -top-9 right-3 text-cyan-100 font-pixel text-xs font-bold animate-sleep-z3 pointer-events-none">
-                Z
-              </div>
-
-              <svg
-                viewBox="0 0 36 24"
-                className="w-10 h-6"
-                shapeRendering="crispEdges"
-                aria-label="Sleeping Cat"
-              >
-                <rect x="6" y="8" width="22" height="12" rx="4" fill="#60a5fa" />
-                <rect x="8" y="10" width="18" height="8" fill="#93c5fd" />
-                <circle cx="9" cy="11" r="6" fill="#3b82f6" />
-                <polygon points="5,6 8,1 10,7" fill="#1d4ed8" />
-                <polygon points="9,6 12,2 13,8" fill="#1d4ed8" />
-                <path
-                  d="M 6 11 Q 8 13 10 11"
-                  stroke="#1e3a8a"
-                  strokeWidth="1.5"
-                  fill="none"
-                />
-                <path
-                  d="M 27 16 C 31 16 33 11 31 9"
-                  stroke="#3b82f6"
-                  strokeWidth="3"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-            <span className="text-xs font-thai text-slate-400">
-              ระบบจัดเก็บสถิติเรียลไทม์ พร้อมลุยเควสต์ต่อไป
-            </span>
-          </div>
-
-          <Link
-            href="/subjects"
-            className="text-xs font-thai font-semibold text-[#00CFEF] hover:underline flex items-center gap-1"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>ไปหน้าวิชาเรียนทั้งหมด</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
         </div>
       </div>
 

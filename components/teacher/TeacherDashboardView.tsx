@@ -250,40 +250,36 @@ export function TeacherDashboardView({
   const selectedMetrics = selectedStudentForView ? getStudentMetrics(selectedStudentForView.id) : null;
 
   return (
-    <div className="space-y-8">
-      {/* 1. TOP HEADER & QUICK METRICS */}
+    <div className="space-y-6">
+      {/* 1. TOP HEADER & QUICK METRICS (Unified DBT Center Bento Theme) */}
       <ScrollReveal>
-        <div className="glass-panel rounded-2xl p-6 sm:p-8 border border-amber-500/40 relative overflow-hidden shadow-[0_0_30px_rgba(245,158,11,0.12)]">
-          <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-amber-600" />
-          <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="rounded-3xl p-5 sm:p-7 bg-[var(--bg-card)] border border-[var(--border-color)] relative overflow-hidden shadow-sm">
+          <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-sky-500 to-blue-600" />
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase tracking-wider bg-amber-950 border border-amber-500/50 text-amber-300 flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                  VERIFIED TEACHER / ADMINISTRATOR
-                </span>
-                <span className="text-slate-400 text-xs font-mono">
-                  SECURITY LEVEL: MAX
+                <span className="px-3 py-0.5 rounded-full text-[11px] font-mono uppercase tracking-wider bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[var(--accent-badge-text)] flex items-center gap-1.5 font-bold">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[var(--neon-accent)]" />
+                  DBT CENTER • TEACHER PORTAL
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-cyber font-bold tracking-wide text-white">
+              <h1 className="text-xl sm:text-3xl font-cyber font-extrabold tracking-tight text-[var(--text-primary)]">
                 แดชบอร์ดครูผู้สอน —{' '}
-                <span className="text-amber-400 text-glow-blue">{teacherName}</span>
+                <span className="text-[var(--neon-accent)]">{teacherName}</span>
               </h1>
-              <p className="text-xs sm:text-sm font-thai text-slate-300 max-w-2xl">
+              <p className="text-xs sm:text-sm font-thai text-[var(--text-secondary)] max-w-2xl">
                 ศูนย์ควบคุมการเรียนการสอน ติดตามรายชื่อนักเรียน ตรวจสอบภารกิจและการส่งแบบทดสอบ พร้อมระบบจัดการบัญชีนักเรียนแบบเรียลไทม์
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/teacher/lessons"
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 text-slate-950 font-cyber font-bold text-xs tracking-wider uppercase flex items-center gap-2 shadow-[0_0_15px_rgba(0,240,255,0.4)] transition-all btn-neon-hover"
+                className="min-h-[42px] px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-105 text-white font-thai font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition-all"
               >
-                <Layers className="w-4 h-4" />
-                <span>จัดการบทเรียนและสไลด์</span>
+                <Layers className="w-4 h-4 text-white" />
+                <span className="text-white">จัดการบทเรียนและสไลด์</span>
               </Link>
             </div>
           </div>
@@ -317,21 +313,21 @@ export function TeacherDashboardView({
         </div>
       )}
 
-      {/* 2. THREE PRIMARY NAVIGATION TABS REQUESTED BY TEACHER */}
-      <div className="flex border-b border-cyan-500/30 gap-2 sm:gap-3 overflow-x-auto pb-1 scrollbar-none">
+      {/* 2. THREE PRIMARY NAVIGATION TABS (Clean Pill Tabs, Mobile-Friendly) */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
         {/* TAB 1: ดูนักเรียน */}
         <button
           type="button"
           onClick={() => setActiveTab('students')}
-          className={`flex items-center gap-2.5 px-5 py-3.5 rounded-t-xl text-xs sm:text-sm font-cyber font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap border-t border-x ${
+          className={`min-h-[42px] flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-thai font-bold transition-all cursor-pointer whitespace-nowrap border ${
             activeTab === 'students'
-              ? 'bg-cyan-950/80 text-cyan-300 border-cyan-500/60 shadow-[0_-5px_15px_rgba(0,240,255,0.2)]'
-              : 'bg-slate-950/50 text-slate-400 border-transparent hover:text-white hover:bg-slate-900/60'
+              ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white border-transparent shadow-sm'
+              : 'bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--neon-accent)]'
           }`}
         >
-          <UserCheck className={`w-4 h-4 ${activeTab === 'students' ? 'text-cyan-400' : 'text-slate-400'}`} />
-          <span>1. ดูนักเรียน (View Students)</span>
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-cyan-900/60 text-cyan-300 border border-cyan-500/30 ml-1">
+          <UserCheck className={`w-4 h-4 ${activeTab === 'students' ? 'text-white' : 'text-[var(--neon-accent)]'}`} />
+          <span className={activeTab === 'students' ? 'text-white' : ''}>1. ดูนักเรียน</span>
+          <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${activeTab === 'students' ? 'bg-white/20 text-white' : 'bg-[var(--accent-badge-bg)] text-[var(--accent-badge-text)]'}`}>
             {students.length}
           </span>
         </button>
@@ -340,15 +336,15 @@ export function TeacherDashboardView({
         <button
           type="button"
           onClick={() => setActiveTab('missions')}
-          className={`flex items-center gap-2.5 px-5 py-3.5 rounded-t-xl text-xs sm:text-sm font-cyber font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap border-t border-x ${
+          className={`min-h-[42px] flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-thai font-bold transition-all cursor-pointer whitespace-nowrap border ${
             activeTab === 'missions'
-              ? 'bg-amber-950/80 text-amber-300 border-amber-500/60 shadow-[0_-5px_15px_rgba(245,158,11,0.2)]'
-              : 'bg-slate-950/50 text-slate-400 border-transparent hover:text-white hover:bg-slate-900/60'
+              ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white border-transparent shadow-sm'
+              : 'bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--neon-accent)]'
           }`}
         >
-          <ClipboardCheck className={`w-4 h-4 ${activeTab === 'missions' ? 'text-amber-400' : 'text-slate-400'}`} />
-          <span>2. ตรวจสอบภารกิจ (Review Missions)</span>
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-900/60 text-amber-300 border border-amber-500/30 ml-1">
+          <ClipboardCheck className={`w-4 h-4 ${activeTab === 'missions' ? 'text-white' : 'text-[var(--neon-accent)]'}`} />
+          <span className={activeTab === 'missions' ? 'text-white' : ''}>2. ตรวจสอบภารกิจ</span>
+          <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${activeTab === 'missions' ? 'bg-white/20 text-white' : 'bg-[var(--accent-badge-bg)] text-[var(--accent-badge-text)]'}`}>
             {attempts.length}
           </span>
         </button>
@@ -357,14 +353,14 @@ export function TeacherDashboardView({
         <button
           type="button"
           onClick={() => setActiveTab('manage')}
-          className={`flex items-center gap-2.5 px-5 py-3.5 rounded-t-xl text-xs sm:text-sm font-cyber font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap border-t border-x ${
+          className={`min-h-[42px] flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-thai font-bold transition-all cursor-pointer whitespace-nowrap border ${
             activeTab === 'manage'
-              ? 'bg-rose-950/80 text-rose-300 border-rose-500/60 shadow-[0_-5px_15px_rgba(244,63,94,0.2)]'
-              : 'bg-slate-950/50 text-slate-400 border-transparent hover:text-white hover:bg-slate-900/60'
+              ? 'bg-rose-600 text-white border-transparent shadow-sm'
+              : 'bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-rose-500'
           }`}
         >
-          <UserX className={`w-4 h-4 ${activeTab === 'manage' ? 'text-rose-400' : 'text-slate-400'}`} />
-          <span>3. จัดการนักเรียน (Manage & Delete)</span>
+          <UserX className={`w-4 h-4 ${activeTab === 'manage' ? 'text-white' : 'text-rose-500'}`} />
+          <span className={activeTab === 'manage' ? 'text-white' : ''}>3. จัดการนักเรียน</span>
         </button>
       </div>
 

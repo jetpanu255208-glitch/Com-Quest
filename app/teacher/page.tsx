@@ -275,10 +275,10 @@ export default async function TeacherDashboardPage() {
       : profile.first_name || profile.username || user.email || 'อาจารย์ผู้ดูแลระบบ';
 
   return (
-    <div className="flex flex-col min-h-screen cyber-grid relative transition-colors duration-200">
+    <div className="flex flex-col min-h-screen bg-[var(--bg-dark)] text-[var(--text-primary)] relative transition-colors duration-200">
       <Navbar />
 
-      <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-6 sm:py-8 relative z-10">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 relative z-10">
         <TeacherDashboardView
           teacherName={teacherName}
           teacherEmail={user.email || ''}

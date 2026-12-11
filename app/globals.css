@@ -51,43 +51,43 @@
     --grid-line-color: rgba(37, 99, 235, 0.045);
   }
 
-  /* 3. DARK + PINK (ชมพูดำ) */
+  /* 3. DARK + PINK (ชมพูดำ — เข้ากับสีดำได้นุ่มนวล คมชัด) */
   html.theme-pink,
   html.dark.theme-pink {
-    --bg-dark: #12050f;
-    --bg-surface: #1e0919;
-    --bg-card: rgba(30, 9, 25, 0.85);
-    --border-color: rgba(255, 45, 149, 0.28);
-    --border-glow: rgba(255, 45, 149, 0.5);
-    --neon-accent: #ff2d95;
-    --neon-accent-secondary: #f43f5e;
-    --accent-badge-bg: rgba(76, 5, 41, 0.85);
-    --accent-badge-border: rgba(255, 45, 149, 0.45);
-    --accent-badge-text: #f472b6;
+    --bg-dark: #10070f;
+    --bg-surface: #1a0d18;
+    --bg-card: rgba(26, 13, 24, 0.94);
+    --border-color: rgba(244, 114, 182, 0.24);
+    --border-glow: rgba(236, 72, 153, 0.42);
+    --neon-accent: #f472b6;
+    --neon-accent-secondary: #db2777;
+    --accent-badge-bg: rgba(80, 7, 36, 0.72);
+    --accent-badge-border: rgba(244, 114, 182, 0.38);
+    --accent-badge-text: #fbcfe8;
     --text-primary: #fdf2f8;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --shadow-color: rgba(255, 45, 149, 0.2);
-    --grid-line-color: rgba(255, 45, 149, 0.06);
+    --text-secondary: #e2c7d7;
+    --text-muted: #a8869a;
+    --shadow-color: rgba(219, 39, 119, 0.18);
+    --grid-line-color: rgba(244, 114, 182, 0.045);
   }
 
-  /* 4. LIGHT + PINK (ชมพูขาว ทั่วทั้งเว็บ) */
+  /* 4. LIGHT + PINK (ชมพูขาว — สดใส สะอาดตา เข้ากับสีขาวได้ลงตัว) */
   html.light.theme-pink {
-    --bg-dark: #fff1f5;
+    --bg-dark: #fff5f8;
     --bg-surface: #ffffff;
-    --bg-card: rgba(255, 255, 255, 0.95);
-    --border-color: rgba(225, 29, 120, 0.25);
-    --border-glow: rgba(244, 63, 150, 0.4);
-    --neon-accent: #e11d48;
-    --neon-accent-secondary: #ec4899;
-    --accent-badge-bg: rgba(255, 228, 230, 0.9);
-    --accent-badge-border: rgba(225, 29, 120, 0.35);
-    --accent-badge-text: #be123c;
-    --text-primary: #1f0714;
-    --text-secondary: #4a1d35;
-    --text-muted: #831843;
-    --shadow-color: rgba(225, 29, 120, 0.12);
-    --grid-line-color: rgba(225, 29, 120, 0.06);
+    --bg-card: rgba(255, 255, 255, 0.96);
+    --border-color: rgba(236, 72, 153, 0.22);
+    --border-glow: rgba(219, 39, 119, 0.28);
+    --neon-accent: #ec4899;
+    --neon-accent-secondary: #be185d;
+    --accent-badge-bg: #fdf2f8;
+    --accent-badge-border: rgba(236, 72, 153, 0.28);
+    --accent-badge-text: #be185d;
+    --text-primary: #1f0a16;
+    --text-secondary: #5c334a;
+    --text-muted: #8c5a75;
+    --shadow-color: rgba(219, 39, 119, 0.09);
+    --grid-line-color: rgba(236, 72, 153, 0.045);
   }
 
   * {
@@ -618,7 +618,7 @@ html.light.theme-pink .bg-\[\#060913\]\/98 {
   background-color: var(--bg-dark) !important;
 }
 
-/* 1. TEXT ACCENTS (Hex & Tailwind Cyan/Sky/Blue) */
+/* 1. TEXT ACCENTS (Cyan/Sky -> Pink, Blue/Indigo -> Deep Pink) */
 html.theme-pink .text-\[\#00CFEF\],
 html.theme-pink .text-\[\#00cfef\],
 html.theme-pink .text-\[\#00f0ff\],
@@ -637,9 +637,20 @@ html.theme-pink .text-sky-200,
 html.theme-pink .text-sky-300,
 html.theme-pink .text-sky-400,
 html.theme-pink .text-sky-500,
-html.theme-pink .text-blue-300,
-html.theme-pink .text-blue-400 {
+html.theme-pink .text-sky-600,
+html.theme-pink .text-sky-700 {
   color: var(--neon-accent) !important;
+}
+
+html.theme-pink .text-blue-300,
+html.theme-pink .text-blue-400,
+html.theme-pink .text-blue-500,
+html.theme-pink .text-blue-600,
+html.theme-pink .text-blue-700,
+html.theme-pink .text-indigo-500,
+html.theme-pink .text-indigo-600,
+html.theme-pink .text-indigo-700 {
+  color: var(--neon-accent-secondary) !important;
 }
 
 /* Hover and Group-hover text */
@@ -662,7 +673,7 @@ html.theme-pink .group:hover .group-hover\:text-cyan-400 {
 }
 
 /* 2. BACKGROUND ACCENTS */
-/* Solid backgrounds */
+/* Solid backgrounds: Sky/Cyan -> Pink, Blue/Indigo -> Deep Pink */
 html.theme-pink .bg-\[\#00CFEF\],
 html.theme-pink .bg-\[\#00cfef\],
 html.theme-pink .bg-\[\#00f0ff\],
@@ -671,9 +682,62 @@ html.theme-pink .bg-cyan-300,
 html.theme-pink .bg-cyan-400,
 html.theme-pink .bg-cyan-500,
 html.theme-pink .bg-cyan-600,
+html.theme-pink .bg-sky-300,
 html.theme-pink .bg-sky-400,
-html.theme-pink .bg-sky-500 {
+html.theme-pink .bg-sky-500,
+html.theme-pink .bg-sky-600 {
   background-color: var(--neon-accent) !important;
+}
+
+html.theme-pink .bg-blue-500,
+html.theme-pink .bg-blue-600,
+html.theme-pink .bg-blue-700,
+html.theme-pink .bg-indigo-600 {
+  background-color: var(--neon-accent-secondary) !important;
+}
+
+/* Pastel Bento Surfaces in Pink Mode */
+html.light.theme-pink .bg-\[\#EAF4FF\],
+html.light.theme-pink .bg-\[\#EBF4FF\],
+html.light.theme-pink .bg-\[\#E8F4FD\],
+html.light.theme-pink .bg-\[\#F4F9FF\],
+html.light.theme-pink .bg-\[\#EEF2FF\],
+html.light.theme-pink .bg-sky-50,
+html.light.theme-pink .bg-blue-50 {
+  background-color: #fdf2f8 !important;
+  border-color: rgba(236, 72, 153, 0.22) !important;
+}
+
+html.dark.theme-pink .bg-\[\#EAF4FF\],
+html.dark.theme-pink .bg-\[\#EBF4FF\],
+html.dark.theme-pink .bg-\[\#E8F4FD\],
+html.dark.theme-pink .bg-\[\#F4F9FF\],
+html.dark.theme-pink .bg-\[\#EEF2FF\],
+html.dark.theme-pink .bg-sky-50,
+html.dark.theme-pink .bg-blue-50 {
+  background-color: #1f0d1c !important;
+  border-color: rgba(244, 114, 182, 0.24) !important;
+}
+
+/* Bento Dark Cards & Left Rail in Pink Theme */
+html.theme-pink .bento-dark-card {
+  background-color: #1e0a1a !important;
+  background-image: linear-gradient(145deg, #1e0a1a 0%, #500724 100%) !important;
+  border-color: rgba(244, 114, 182, 0.3) !important;
+}
+
+html.theme-pink .bento-dark-card .bento-pill-btn {
+  background-color: #f9a8d4 !important;
+  color: #1f0714 !important;
+}
+
+html.theme-pink .bento-dark-card .bento-pill-btn * {
+  color: #1f0714 !important;
+}
+
+html.theme-pink .bento-rail {
+  background-color: #160814 !important;
+  border-color: rgba(244, 114, 182, 0.22) !important;
 }
 
 /* Translucent pill/badge backgrounds */
@@ -838,30 +902,55 @@ html.theme-pink .drop-shadow-\[0_0_15px_rgba\(0\,207\,239\,0\.9\)\] {
   filter: drop-shadow(0 0 15px rgba(255, 45, 149, 0.9)) !important;
 }
 
-/* 6. GRADIENTS (From Cyan to Pink/Rose) */
+/* 6. GRADIENTS (Sky/Cyan -> Pink, Blue/Indigo -> Deep Pink) */
 html.theme-pink .from-cyan-400,
 html.theme-pink .from-cyan-500,
 html.theme-pink .from-sky-400,
 html.theme-pink .from-sky-500,
+html.theme-pink .from-sky-600,
 html.theme-pink .from-\[\#00CFEF\] {
-  --tw-gradient-from: #ff2d95 var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: rgba(255, 45, 149, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-from: var(--neon-accent) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(236, 72, 153, 0) var(--tw-gradient-to-position) !important;
   --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-from), var(--tw-gradient-to)) !important;
 }
 
+html.theme-pink .from-blue-500,
+html.theme-pink .from-blue-600,
 html.theme-pink .to-blue-500,
 html.theme-pink .to-blue-600,
+html.theme-pink .to-blue-700,
+html.theme-pink .to-indigo-600 {
+  --tw-gradient-to: var(--neon-accent-secondary) var(--tw-gradient-to-position) !important;
+}
+
 html.theme-pink .to-cyan-400,
 html.theme-pink .to-cyan-500,
+html.theme-pink .to-sky-400,
 html.theme-pink .to-sky-500,
 html.theme-pink .to-\[\#00CFEF\] {
-  --tw-gradient-to: #f43f5e var(--tw-gradient-to-position) !important;
+  --tw-gradient-to: var(--neon-accent) var(--tw-gradient-to-position) !important;
 }
 
 html.theme-pink .via-cyan-400,
-html.theme-pink .via-cyan-500 {
-  --tw-gradient-to: rgba(255, 45, 149, 0) var(--tw-gradient-to-position) !important;
-  --tw-gradient-stops: var(--tw-gradient-from), #ff69b4 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+html.theme-pink .via-cyan-500,
+html.theme-pink .via-sky-400,
+html.theme-pink .via-sky-500,
+html.theme-pink .via-blue-500,
+html.theme-pink .via-blue-600 {
+  --tw-gradient-to: rgba(219, 39, 119, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--neon-accent-secondary) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+/* Additional Sky/Blue Borders in Pink Theme */
+html.theme-pink .border-sky-100,
+html.theme-pink .border-sky-200,
+html.theme-pink .border-sky-200\/60,
+html.theme-pink .border-sky-200\/70,
+html.theme-pink .border-sky-200\/80,
+html.theme-pink .border-blue-200,
+html.theme-pink .border-blue-500,
+html.theme-pink .border-indigo-200\/60 {
+  border-color: var(--border-color) !important;
 }
 
 /* 7. FORM INPUTS & SELECTION */

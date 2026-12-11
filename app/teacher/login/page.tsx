@@ -167,28 +167,28 @@ export default function TeacherLoginPage() {
       <main className="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8 relative z-10">
         <AuthCard
           title="เข้าสู่ระบบครูผู้สอน"
-          subtitle="ระบบควบคุมและจัดการการเรียนรู้วิชาคอมพิวเตอร์ (Teacher & Admin Console)"
-          badge="TEACHER / ADMIN ACCESS"
-          variant="teacher"
+          subtitle="ระบบควบคุมและจัดการการเรียนรู้ DBT Center (Teacher & Admin Console)"
+          badge="DBT CENTER • TEACHER ACCESS"
+          variant="student"
           footer={
             <div className="space-y-3 font-thai">
-              <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400">
+              <div className="flex items-center justify-center gap-1.5 text-xs text-[var(--text-secondary)]">
                 <span>สำหรับนักเรียน กรุณา</span>
                 <Link
                   href="/login"
-                  className="text-cyan-400 hover:text-cyan-300 font-medium underline underline-offset-4"
+                  className="text-[var(--neon-accent)] hover:underline font-medium underline-offset-4"
                 >
                   เข้าสู่ระบบนักเรียนที่นี่
                 </Link>
               </div>
 
-              <div className="flex items-center justify-center pt-2 border-t border-slate-800/80">
+              <div className="flex items-center justify-center pt-2 border-t border-[var(--border-color)]">
                 <Link
                   href="/"
-                  className="text-xs text-slate-400 hover:text-slate-200 flex items-center gap-1.5 transition-colors"
+                  className="text-xs text-[var(--text-secondary)] hover:text-[var(--neon-accent)] flex items-center gap-1.5 transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>กลับสู่หน้าแรก Com Quest</span>
+                  <span>กลับสู่หน้าแรก DBT Center</span>
                 </Link>
               </div>
             </div>
@@ -270,18 +270,10 @@ export default function TeacherLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className={`
-                w-full py-3 px-4 rounded-md font-cyber text-sm font-bold uppercase tracking-wider
-                bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600
-                text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.35)]
-                hover:shadow-[0_0_30px_rgba(245,158,11,0.6)]
-                hover:brightness-110 active:scale-[0.99]
-                transition-all duration-200 flex items-center justify-center gap-2
-                disabled:opacity-50 disabled:pointer-events-none
-              `}
+              className="w-full min-h-[44px] py-3 px-4 rounded-xl font-thai text-sm font-bold bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md hover:brightness-105 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
             >
-              <Shield className="w-4 h-4 fill-current" />
-              <span>{loading ? 'กำลังตรวจสอบสิทธิ์...' : 'เข้าสู่ระบบครูผู้สอน'}</span>
+              <Shield className="w-4 h-4 text-white" />
+              <span className="text-white">{loading ? 'กำลังตรวจสอบสิทธิ์...' : 'เข้าสู่ระบบครูผู้สอน'}</span>
             </button>
           </form>
 

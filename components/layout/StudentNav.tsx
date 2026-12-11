@@ -279,22 +279,35 @@ export const StudentNav: React.FC<StudentNavProps> = ({
         className="hidden md:block sticky top-0 z-30 w-full border-b border-[var(--border-color)] bg-[var(--bg-surface)]/95 backdrop-blur-md transition-colors"
         aria-label="Student Desktop Header"
       >
-        <div className="w-full px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-          {/* Left: Clean Page Title (Reference Style: Overview / Subjects / Settings) */}
-          <div className="flex items-center gap-3">
-            <h2 className="font-cyber text-lg font-extrabold text-[var(--text-primary)] tracking-tight">
+        <div className="w-full px-6 lg:px-10 h-15 grid grid-cols-3 items-center gap-4">
+          {/* Left: Clean Page Title */}
+          <div className="flex items-center gap-2.5">
+            <h2 className="font-cyber text-base lg:text-lg font-extrabold text-[var(--text-primary)] tracking-tight truncate">
               {navItems.find((item) => item.href === pathname)?.name || 'DBT Center'}
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[10px] font-mono font-bold text-[var(--accent-badge-text)]">
-              DBT CENTER
-            </span>
           </div>
 
-          {/* Right: Clean Profile Pill */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Center: Web Logo + DBT Center Name */}
+          <div className="flex items-center justify-center">
+            <Link
+              href="/profile"
+              className="inline-flex items-center gap-2.5 group focus:outline-none"
+              aria-label="DBT Center"
+            >
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                <GraduationCap className="w-4 h-4 text-white" />
+              </div>
+              <span className="font-cyber text-base font-extrabold tracking-wide text-[var(--text-primary)] group-hover:text-[var(--neon-accent)] transition-colors">
+                DBT Center
+              </span>
+            </Link>
+          </div>
+
+          {/* Right: Quick Link & Clean Profile Pill */}
+          <div className="flex items-center justify-end gap-2.5 shrink-0">
             <Link
               href="/subjects"
-              className="px-3.5 py-1.5 rounded-full bg-[var(--accent-badge-bg)] hover:brightness-95 border border-[var(--accent-badge-border)] text-xs font-thai font-semibold text-[var(--accent-badge-text)] transition-all"
+              className="px-3.5 py-1.5 rounded-full bg-[var(--accent-badge-bg)] hover:brightness-95 border border-[var(--accent-badge-border)] text-xs font-thai font-semibold text-[var(--accent-badge-text)] transition-all whitespace-nowrap"
             >
               คลังรายวิชา
             </Link>
@@ -302,7 +315,7 @@ export const StudentNav: React.FC<StudentNavProps> = ({
             <Link
               href="/profile"
               title="โปรไฟล์ของฉัน"
-              className="flex items-center gap-2.5 pl-1.5 pr-3.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--neon-accent)] transition-all shadow-sm"
+              className="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--neon-accent)] transition-all shadow-sm"
             >
               <div className="w-7 h-7 rounded-full bg-[var(--accent-badge-bg)] flex items-center justify-center text-[var(--neon-accent)] overflow-hidden shrink-0">
                 {avatarUrl && !imgError ? (
@@ -317,7 +330,7 @@ export const StudentNav: React.FC<StudentNavProps> = ({
                   <User className="w-4 h-4" />
                 )}
               </div>
-              <span className="text-xs text-[var(--text-primary)] font-thai font-semibold max-w-[140px] truncate">
+              <span className="text-xs text-[var(--text-primary)] font-thai font-semibold max-w-[120px] truncate">
                 {username || 'นักเรียน'}
               </span>
             </Link>
