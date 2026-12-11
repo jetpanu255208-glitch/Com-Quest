@@ -550,6 +550,55 @@ html.light .animate-star-twinkle {
   display: none !important;
 }
 
+/* 11. DBT Center Bento Shell: Desktop Left Icon Rail & Dark Accent Cards */
+@media (min-width: 768px) {
+  body:has([data-student-rail]) {
+    padding-left: 76px;
+  }
+}
+
+html.light .bento-dark-card {
+  background-color: #0f172a !important;
+  background-image: linear-gradient(145deg, #0f172a 0%, #172554 100%) !important;
+  border-color: rgba(30, 41, 59, 0.8) !important;
+  color: #ffffff !important;
+}
+
+html.light .bento-dark-card .bento-dark-title {
+  color: #ffffff !important;
+}
+
+html.light .bento-dark-card .bento-dark-sub {
+  color: #cbd5e1 !important;
+}
+
+html.light .bento-dark-card .bento-pill-btn {
+  background-color: #7dd3fc !important;
+  color: #0f172a !important;
+}
+
+html.light .bento-dark-card .bento-pill-btn * {
+  color: #0f172a !important;
+}
+
+html.light .bento-rail {
+  background-color: #0f172a !important;
+  border-color: rgba(30, 41, 59, 0.9) !important;
+  color: #94a3b8 !important;
+}
+
+html.light .bento-rail .bento-rail-active {
+  color: #ffffff !important;
+}
+
+html.light .bento-rail .bento-rail-inactive {
+  color: #94a3b8 !important;
+}
+
+html.light .bento-rail .bento-rail-inactive:hover {
+  color: #ffffff !important;
+}
+
 /* ==============================================================================
    PINK ACCENT OVERRIDES (ALL UI ACCENTS BECOME PINK WHEN THEME-PINK IS ACTIVE)
    ============================================================================== */

@@ -8,11 +8,13 @@ import { createClient } from '@/lib/supabase/client';
 interface LogoutButtonProps {
   className?: string;
   variant?: 'cyan' | 'amber' | 'red';
+  compact?: boolean;
 }
 
 export const LogoutButton: React.FC<LogoutButtonProps> = ({
   className = '',
   variant = 'cyan',
+  compact = false,
 }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -59,6 +61,25 @@ export const LogoutButton: React.FC<LogoutButtonProps> = ({
       : variant === 'amber'
       ? 'border-amber-500/40 text-amber-300 hover:bg-amber-950/50 hover:text-amber-200 hover:border-amber-400'
       : 'border-cyan-500/40 text-cyan-300 hover:bg-cyan-950/50 hover:text-cyan-200 hover:border-cyan-400';
+
+  if (compact) {
+    return (
+      <button
+        type="button"
+        onClick={handleLogout}
+        disabled={loading}
+        className={`w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-400 hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50 ${className}`}
+        aria-label="ออกจากระบบ"
+        title="ออกจากระบบ (Log Out)"
+      >
+        {loading ? (
+          <Loader2 className="w-4 h-4 animate-spin" />
+        ) : (
+          <LogOut className="w-5 h-5" />
+        )}
+      </button>
+    );
+  }
 
   return (
     <button

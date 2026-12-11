@@ -6,8 +6,6 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { InteractiveRetroRoomExperience } from '@/components/landing/InteractiveRetroRoomExperience';
 import { MobileRedirectToLogin } from '@/components/mobile/MobileRedirectToLogin';
-import { PrimaryButton } from '@/components/ui/PrimaryButton';
-import { SecondaryButton } from '@/components/ui/SecondaryButton';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import {
   Trophy,
@@ -16,12 +14,14 @@ import {
   Code2,
   Sparkles,
   GraduationCap,
-  Layers,
   Cpu,
   Database,
   Globe,
   CheckCircle2,
   Gamepad2,
+  LayoutGrid,
+  Settings,
+  LogIn,
 } from 'lucide-react';
 
 export default async function HomePage() {
@@ -37,30 +37,39 @@ export default async function HomePage() {
   const subjects = [
     {
       title: 'การพัฒนาเว็บด้วย HTML',
-      en: 'Web & HTML Foundations',
-      desc: 'เรียนรู้โครงสร้างหน้าเว็บ แท็กพื้นฐาน ฟอร์ม และฝึกเขียนโค้ดจริง 8 บทเรียน พร้อมมินิเกมพิเศษ',
+      en: 'Web & HTML5',
+      desc: 'โครงสร้างเว็บ แท็กพื้นฐาน ฟอร์ม และฝึกเขียนโค้ดจริง 8 บทเรียน',
       status: 'active' as const,
-      badge: 'เปิดสอนแล้ว • 8 บทเรียน',
+      badge: 'เปิดสอนแล้ว',
+      meta: '8 บทเรียน • +800 EXP',
+      pastel: 'bg-[#E8F4FD] border-sky-200/70',
+      accentText: 'text-sky-700',
       href: '/subjects',
-      icon: <Code2 className="w-6 h-6" />,
+      icon: <Code2 className="w-5 h-5 text-sky-600" />,
     },
     {
       title: 'วิทยาการคำนวณ & Python',
-      en: 'Logic & Python Basics',
-      desc: 'ปูพื้นฐานการคิดเชิงคำนวณ อัลกอริทึม ตัวแปร เงื่อนไข และลูปผ่านโจทย์แบบโต้ตอบ',
+      en: 'Logic & Python',
+      desc: 'การคิดเชิงคำนวณ อัลกอริทึม ตัวแปร เงื่อนไข และลูปแบบโต้ตอบ',
       status: 'soon' as const,
       badge: 'เร็วๆ นี้',
+      meta: 'หลักสูตรใหม่',
+      pastel: 'bg-[#E7F8EE] border-emerald-200/70',
+      accentText: 'text-emerald-700',
       href: '/subjects',
-      icon: <Cpu className="w-6 h-6" />,
+      icon: <Cpu className="w-5 h-5 text-emerald-600" />,
     },
     {
       title: 'เทคโนโลยีธุรกิจดิจิทัล',
-      en: 'Digital Business Tech',
-      desc: 'เข้าใจระบบสารสนเทศ เครื่องมือดิจิทัลสมัยใหม่ และการประยุกต์ใช้ในงานธุรกิจ',
+      en: 'Digital Business',
+      desc: 'ระบบสารสนเทศ เครื่องมือดิจิทัล และการประยุกต์ใช้ในงานจริง',
       status: 'soon' as const,
       badge: 'เร็วๆ นี้',
+      meta: 'หลักสูตรใหม่',
+      pastel: 'bg-[#EEF2FF] border-indigo-200/70',
+      accentText: 'text-indigo-700',
       href: '/subjects',
-      icon: <Globe className="w-6 h-6" />,
+      icon: <Globe className="w-5 h-5 text-indigo-600" />,
     },
     {
       title: 'พื้นฐานฐานข้อมูล & SQL',
@@ -68,8 +77,11 @@ export default async function HomePage() {
       desc: 'ออกแบบตารางข้อมูล ความสัมพันธ์ และฝึกสืบค้นข้อมูลอย่างเป็นระบบ',
       status: 'soon' as const,
       badge: 'เร็วๆ นี้',
+      meta: 'หลักสูตรใหม่',
+      pastel: 'bg-[#FDF6E3] border-amber-200/70',
+      accentText: 'text-amber-700',
       href: '/subjects',
-      icon: <Database className="w-6 h-6" />,
+      icon: <Database className="w-5 h-5 text-amber-600" />,
     },
   ];
 
@@ -78,274 +90,241 @@ export default async function HomePage() {
       {/* MOBILE HOMEPAGE: DIRECT REDIRECT TO LOGIN (< md) */}
       <MobileRedirectToLogin />
 
-      {/* DESKTOP HOMEPAGE: CLEAN MODERN WHITE & BLUE DBT CENTER (>= md) */}
-      <div className="hidden md:flex flex-col min-h-screen bg-[var(--bg-dark)] text-[var(--text-primary)] relative overflow-x-hidden transition-colors">
-        {/* Soft Blue Ambient Orbs */}
-        <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[540px] pointer-events-none z-0">
-          <div className="absolute -top-10 left-1/5 w-[28rem] h-[28rem] bg-sky-400/15 rounded-full blur-[120px]" />
-          <div className="absolute top-16 right-1/5 w-[24rem] h-[24rem] bg-blue-500/10 rounded-full blur-[120px]" />
-        </div>
-
+      {/* DESKTOP HOMEPAGE: CLEAN MODERN WHITE & BLUE BENTO UI (Reference Inspired) */}
+      <div className="hidden md:flex flex-col min-h-screen bg-[#EAF4FF] dark:bg-[var(--bg-dark)] text-[var(--text-primary)] relative overflow-x-hidden transition-colors">
         <Navbar />
 
-        <main className="flex-1 relative z-10">
-          {/* HERO SECTION */}
-          <section className="relative pt-10 pb-12 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-            <div className="text-center max-w-3xl mx-auto space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[var(--accent-badge-text)] text-xs font-mono font-bold shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-[var(--neon-accent)]" />
-                <span>DBT CENTER • MODERN LEARNING PLATFORM</span>
+        <main className="flex-1 relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 py-8 space-y-10">
+          {/* =====================================================================
+              BENTO DASHBOARD HERO SHELL (Pure White Rounded Frame + Dark Left Rail)
+              ===================================================================== */}
+          <section className="rounded-[32px] bg-[#0f172a] p-2.5 shadow-[0_24px_70px_-15px_rgba(15,23,42,0.18)] border border-slate-800/80">
+            <div className="flex items-stretch min-h-[540px]">
+              {/* Slim Dark-Navy Left Rail (Reference Aesthetic) */}
+              <div className="w-16 shrink-0 flex flex-col items-center justify-between py-5 text-slate-400">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-100 to-white flex items-center justify-center shadow-sm">
+                  <GraduationCap className="w-5 h-5 text-slate-900" />
+                </div>
+
+                <div className="flex flex-col items-center gap-4">
+                  <Link href="/" title="ภาพรวม" className="w-10 h-10 rounded-xl bg-white/12 text-white flex items-center justify-center">
+                    <LayoutGrid className="w-5 h-5" />
+                  </Link>
+                  <Link href="/subjects" title="รายวิชาทั้งหมด" className="w-10 h-10 rounded-xl hover:bg-white/8 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                    <BookOpen className="w-5 h-5" />
+                  </Link>
+                  <Link href="/quest" title="มินิเกมพิเศษ" className="w-10 h-10 rounded-xl hover:bg-white/8 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                    <Gamepad2 className="w-5 h-5" />
+                  </Link>
+                  <Link href="/settings" title="ตั้งค่า" className="w-10 h-10 rounded-xl hover:bg-white/8 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                    <Settings className="w-5 h-5" />
+                  </Link>
+                </div>
+
+                <Link href="/login" title="เข้าสู่ระบบ" className="w-10 h-10 rounded-xl hover:bg-white/8 text-slate-400 hover:text-sky-300 flex items-center justify-center transition-colors">
+                  <LogIn className="w-5 h-5" />
+                </Link>
               </div>
 
-              <h1 className="text-4xl lg:text-5xl font-cyber font-extrabold tracking-tight text-[var(--text-primary)] leading-tight">
-                ศูนย์การเรียนรู้หลากหลายวิชา{' '}
-                <span className="bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent">
-                  DBT Center
-                </span>
-              </h1>
+              {/* Pure White Inner Bento Surface */}
+              <div className="flex-1 rounded-[24px] bg-white dark:bg-[#0b1220] p-6 lg:p-8 flex flex-col justify-between gap-6">
+                {/* Inner Top Bar */}
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <h1 className="text-2xl lg:text-3xl font-cyber font-extrabold text-slate-900 dark:text-white tracking-tight">
+                      DBT Center
+                    </h1>
+                    <span className="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-500/30 text-sky-700 dark:text-sky-300 text-xs font-mono font-bold">
+                      MULTI-SUBJECT HUB
+                    </span>
+                  </div>
 
-              <p className="text-base lg:text-lg font-thai text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto">
-                เรียนรู้หลากหลายรายวิชาให้สนุกและเข้าใจง่ายกว่าเดิม ด้วยบทเรียนแบบโต้ตอบ
-                แบบฝึกหัดเก็บ EXP อัปเลเวล มินิเกมเสริมทักษะ และระบบติดตามผลการเรียนแบบเรียลไทม์
-              </p>
-
-              {/* Hero CTAs */}
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <PrimaryButton href="/login" size="lg" icon={<ArrowRight className="w-4 h-4" />}>
-                  เข้าสู่ระบบนักเรียน
-                </PrimaryButton>
-                <SecondaryButton href="/register" size="lg" variant="outline" icon={<GraduationCap className="w-4 h-4" />}>
-                  สมัครสมาชิกฟรี
-                </SecondaryButton>
-                <SecondaryButton href="/teacher/login" size="lg" variant="teacher">
-                  สำหรับครูผู้สอน
-                </SecondaryButton>
-              </div>
-            </div>
-
-            {/* Quick Highlights Bar */}
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
-              <div className="flex items-center gap-3 p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
-                <div className="w-10 h-10 rounded-xl bg-[var(--accent-badge-bg)] flex items-center justify-center text-[var(--neon-accent)] shrink-0">
-                  <Layers className="w-5 h-5" />
+                  <div className="flex items-center gap-2.5">
+                    <Link
+                      href="/teacher/login"
+                      className="px-3.5 py-2 rounded-full bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-thai font-semibold text-slate-700 dark:text-slate-200 transition-colors"
+                    >
+                      สำหรับครูผู้สอน
+                    </Link>
+                    <Link
+                      href="/login"
+                      className="px-4 py-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-105 text-white text-xs font-thai font-bold shadow-sm transition-all inline-flex items-center gap-1.5"
+                    >
+                      <span className="text-white">เข้าสู่ระบบ</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-white" />
+                    </Link>
+                  </div>
                 </div>
-                <div className="text-left">
-                  <div className="text-sm font-thai font-bold text-[var(--text-primary)]">หลากหลายรายวิชา</div>
-                  <div className="text-xs font-thai text-[var(--text-secondary)]">ขยายหลักสูตรต่อเนื่องในที่เดียว</div>
-                </div>
-              </div>
 
-              <div className="flex items-center gap-3 p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
-                <div className="w-10 h-10 rounded-xl bg-[var(--accent-badge-bg)] flex items-center justify-center text-[var(--neon-accent)] shrink-0">
-                  <Trophy className="w-5 h-5" />
-                </div>
-                <div className="text-left">
-                  <div className="text-sm font-thai font-bold text-[var(--text-primary)]">ระบบ EXP & เหรียญรางวัล</div>
-                  <div className="text-xs font-thai text-[var(--text-secondary)]">ปลดล็อกเลเวลและมินิเกมพิเศษ</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
-                <div className="w-10 h-10 rounded-xl bg-[var(--accent-badge-bg)] flex items-center justify-center text-[var(--neon-accent)] shrink-0">
-                  <Gamepad2 className="w-5 h-5" />
-                </div>
-                <div className="text-left">
-                  <div className="text-sm font-thai font-bold text-[var(--text-primary)]">เรียนผ่านกิจกรรมโต้ตอบ</div>
-                  <div className="text-xs font-thai text-[var(--text-secondary)]">ฝึกปฏิบัติจริงพร้อมตรวจผลทันที</div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* MULTI-SUBJECT CATALOG SECTION */}
-          <section className="py-12 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-            <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[var(--accent-badge-text)] text-xs font-mono font-bold">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>COURSES &amp; SUBJECTS</span>
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-cyber font-bold text-[var(--text-primary)]">
-                  รายวิชาในศูนย์การเรียนรู้ DBT Center
-                </h2>
-                <p className="text-sm font-thai text-[var(--text-secondary)]">
-                  เลือกเรียนรู้ได้ตามความสนใจ พร้อมเพิ่มเติมรายวิชาใหม่ๆ อย่างต่อเนื่อง
-                </p>
-              </div>
-              <SecondaryButton href="/subjects" size="sm" variant="outline" icon={<ArrowRight className="w-3.5 h-3.5" />}>
-                ดูคลังรายวิชาทั้งหมด
-              </SecondaryButton>
-            </ScrollReveal>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {subjects.map((subject, idx) => (
-                <ScrollReveal key={subject.title} delay={idx * 60} className="h-full">
-                  <div
-                    className={`h-full flex flex-col justify-between p-5 rounded-2xl bg-[var(--bg-card)] border transition-all duration-200 shadow-sm hover:shadow-md ${
-                      subject.status === 'active'
-                        ? 'border-sky-400/60 ring-1 ring-sky-400/20'
-                        : 'border-[var(--border-color)] opacity-90'
-                    }`}
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <div
-                          className={`w-11 h-11 rounded-xl flex items-center justify-center ${
-                            subject.status === 'active'
-                              ? 'bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sm'
-                              : 'bg-[var(--accent-badge-bg)] text-[var(--neon-accent)]'
-                          }`}
-                        >
-                          {subject.icon}
-                        </div>
-                        <span
-                          className={`px-2.5 py-1 rounded-full text-[11px] font-thai font-semibold border ${
-                            subject.status === 'active'
-                              ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
-                              : 'bg-[var(--accent-badge-bg)] border-[var(--accent-badge-border)] text-[var(--text-secondary)]'
-                          }`}
-                        >
-                          {subject.badge}
-                        </span>
+                {/* TOP BENTO ROW: Ice-Blue Hero Card (Left) + 3 Pastel Subject Cards (Right) */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                  {/* Wide Soft Ice-Blue Welcome Card */}
+                  <div className="lg:col-span-5 rounded-3xl bg-[#EBF4FF] dark:bg-slate-900/90 border border-sky-200/70 dark:border-slate-800 p-6 flex flex-col justify-between gap-5">
+                    <div className="space-y-2">
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-white text-[11px] font-mono font-bold">
+                        <Sparkles className="w-3 h-3 text-sky-300" />
+                        <span>NEW PLATFORM</span>
                       </div>
-
-                      <div>
-                        <div className="text-[11px] font-mono font-semibold text-[var(--neon-accent)] uppercase tracking-wider">
-                          {subject.en}
-                        </div>
-                        <h3 className="text-base font-thai font-bold text-[var(--text-primary)] mt-0.5">
-                          {subject.title}
-                        </h3>
-                      </div>
-
-                      <p className="text-xs font-thai text-[var(--text-secondary)] leading-relaxed">
-                        {subject.desc}
+                      <h2 className="text-2xl font-thai font-extrabold text-slate-900 dark:text-white leading-snug">
+                        ศูนย์การเรียนรู้หลากหลายวิชา
+                        <span className="block text-sky-600 dark:text-sky-400">เรียนสนุก เข้าใจง่าย ทันสมัย</span>
+                      </h2>
+                      <p className="text-xs font-thai text-slate-600 dark:text-slate-300 leading-relaxed">
+                        รวมบทเรียนโต้ตอบ แบบฝึกหัดเก็บ EXP อัปเลเวล เหรียญรางวัล และมินิเกมเสริมทักษะไว้ในที่เดียว
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-[var(--border-color)]">
-                      {subject.status === 'active' ? (
-                        <Link
-                          href={subject.href}
-                          className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-thai font-bold text-xs shadow-sm hover:brightness-105 transition-all"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-white" />
-                          <span className="text-white">เข้าสู่บทเรียน</span>
-                        </Link>
-                      ) : (
-                        <div className="w-full py-2 px-3 rounded-xl bg-[var(--accent-badge-bg)] text-[var(--text-muted)] font-thai font-medium text-xs text-center">
-                          กำลังเตรียมเปิดสอน
-                        </div>
-                      )}
+                    <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                      <Link
+                        href="/register"
+                        className="px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 text-white font-thai font-bold text-xs shadow-sm hover:brightness-105 transition-all inline-flex items-center gap-1.5"
+                      >
+                        <span className="text-white">สมัครสมาชิกฟรี</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-white" />
+                      </Link>
+                      <Link
+                        href="/subjects"
+                        className="px-4 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-thai font-semibold text-xs hover:border-sky-400 transition-colors"
+                      >
+                        ดูรายวิชาทั้งหมด
+                      </Link>
                     </div>
                   </div>
-                </ScrollReveal>
-              ))}
+
+                  {/* Right 3 Pastel Vertical Cards */}
+                  <div className="lg:col-span-7 grid grid-cols-3 gap-4">
+                    {subjects.slice(0, 3).map((s) => (
+                      <Link
+                        key={s.title}
+                        href={s.href}
+                        className={`rounded-3xl ${s.pastel} dark:bg-slate-900/80 border p-5 flex flex-col justify-between min-h-[195px] hover:-translate-y-1 transition-all shadow-sm hover:shadow-md`}
+                      >
+                        <div>
+                          <div className="text-sm font-thai font-extrabold text-slate-900 dark:text-white leading-snug">
+                            {s.en}
+                          </div>
+                          <div className="text-[11px] font-thai text-slate-600 dark:text-slate-400 mt-1">
+                            {s.title}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between pt-4">
+                          <div className="w-10 h-10 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center shadow-sm">
+                            {s.icon}
+                          </div>
+                          <span className={`text-[11px] font-thai font-bold ${s.accentText} dark:text-sky-400`}>
+                            {s.badge}
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                {/* BOTTOM BENTO ROW: Clean Subject Table List (Left 7 cols) + Dark Navy Promo Card (Right 5 cols) */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                  {/* Left: Clean Borderless Subject List */}
+                  <div className="lg:col-span-7 flex flex-col justify-between">
+                    <div className="flex items-center justify-between pb-2">
+                      <h3 className="text-base font-thai font-extrabold text-slate-900 dark:text-white">
+                        รายวิชาทั้งหมดใน DBT Center
+                      </h3>
+                      <span className="text-xs font-thai text-slate-500">
+                        ขยายหลักสูตรต่อเนื่อง
+                      </span>
+                    </div>
+
+                    <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                      {subjects.map((s) => (
+                        <div
+                          key={s.title}
+                          className="py-3 px-2 -mx-2 rounded-2xl flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center shrink-0">
+                              {s.icon}
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-sm font-thai font-bold text-slate-900 dark:text-white truncate">
+                                {s.title}
+                              </div>
+                              <div className="text-[11px] font-thai text-slate-500 truncate">
+                                {s.desc}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-3 shrink-0">
+                            <span className="hidden sm:inline text-xs font-mono font-semibold text-slate-500">
+                              {s.meta}
+                            </span>
+                            {s.status === 'active' ? (
+                              <Link
+                                href={s.href}
+                                className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-thai font-bold inline-flex items-center gap-1"
+                              >
+                                <CheckCircle2 className="w-3 h-3" />
+                                <span>เข้าเรียน</span>
+                              </Link>
+                            ) : (
+                              <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-[11px] font-thai font-medium">
+                                เร็วๆ นี้
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Right: Signature High-Contrast Dark-Navy Accent Card */}
+                  <div className="lg:col-span-5 bento-dark-card rounded-3xl bg-[#0f172a] text-white p-7 flex flex-col justify-between gap-5 shadow-xl relative overflow-hidden">
+                    <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-sky-500/20 blur-2xl pointer-events-none" />
+                    <div className="relative z-10 space-y-3">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-300 text-[11px] font-mono font-bold">
+                        <Trophy className="w-3.5 h-3.5" />
+                        <span>GAMIFIED LEARNING</span>
+                      </span>
+                      <h3 className="bento-dark-title text-2xl font-thai font-extrabold leading-snug text-white">
+                        เรียนฟรี สะสม EXP &amp; ปลดล็อกมินิเกม!
+                      </h3>
+                      <p className="bento-dark-sub text-xs sm:text-sm font-thai text-slate-300 leading-relaxed">
+                        สมัครสมาชิกฟรีวันนี้เพื่อเริ่มทำบทเรียนโต้ตอบ เก็บเหรียญรางวัล และแข่งขันในมินิเกมพิเศษของ DBT Center
+                      </p>
+                    </div>
+
+                    <div className="relative z-10 pt-2">
+                      <Link
+                        href="/register"
+                        className="bento-pill-btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-sky-300 hover:bg-sky-200 text-slate-950 font-thai font-extrabold text-xs sm:text-sm shadow-md transition-all active:scale-95"
+                      >
+                        <span>เริ่มต้นเรียนเลย</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 
-          {/* INTERACTIVE LAUNCHPAD SHOWCASE */}
-          <section className="py-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-            <ScrollReveal className="mb-5 flex items-center justify-between">
+          {/* OPTIONAL INTERACTIVE LAUNCHPAD SHOWCASE */}
+          <ScrollReveal className="space-y-4">
+            <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-xl sm:text-2xl font-cyber font-bold text-[var(--text-primary)]">
+                <h2 className="text-xl font-cyber font-bold text-slate-900 dark:text-white">
                   โหมดจำลองการเรียนรู้ Interactive
                 </h2>
-                <p className="text-xs sm:text-sm font-thai text-[var(--text-secondary)]">
-                  คลิกที่ตลับบทเรียนเพื่อสัมผัสประสบการณ์เข้าสู่ระบบแบบโต้ตอบของ DBT Center
+                <p className="text-xs font-thai text-slate-600 dark:text-slate-400">
+                  คลิกที่ตลับบทเรียนเพื่อเข้าสู่ระบบแบบโต้ตอบของ DBT Center
                 </p>
               </div>
-            </ScrollReveal>
+            </div>
 
-            <div className="rounded-3xl border border-[var(--border-color)] bg-[#080D1A] overflow-hidden shadow-lg arcade-dark-canvas">
+            <div className="rounded-3xl border border-sky-200/80 dark:border-slate-800 bg-[#080D1A] overflow-hidden shadow-lg arcade-dark-canvas">
               <InteractiveRetroRoomExperience />
             </div>
-          </section>
-
-          {/* WHY DBT CENTER SECTION */}
-          <section className="py-14 border-t border-[var(--border-color)] bg-[var(--bg-surface)]/60">
-            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-              <ScrollReveal className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <div className="inline-block px-3 py-1 rounded-full bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[var(--accent-badge-text)] font-mono text-xs font-bold tracking-wider">
-                  WHY DBT CENTER
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-cyber font-bold text-[var(--text-primary)]">
-                  ออกแบบมาเพื่อการเรียนรู้ที่สะอาดตา ทันสมัย และมีส่วนร่วม
-                </h2>
-                <p className="text-[var(--text-secondary)] font-thai text-sm sm:text-base">
-                  รวมเครื่องมือการเรียน การฝึกปฏิบัติ และการประเมินผลไว้ในแพลตฟอร์มเดียวสำหรับทั้งนักเรียนและครูผู้สอน
-                </p>
-              </ScrollReveal>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <ScrollReveal delay={0} className="h-full">
-                  <div className="h-full p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm hover:shadow-md transition-all space-y-3">
-                    <div className="w-12 h-12 rounded-xl bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] flex items-center justify-center text-[var(--neon-accent)]">
-                      <Code2 className="w-6 h-6" />
-                    </div>
-                    <h3 className="text-lg font-thai font-bold text-[var(--text-primary)]">
-                      1. บทเรียนและแบบฝึกหัดโต้ตอบ
-                    </h3>
-                    <p className="text-sm font-thai text-[var(--text-secondary)] leading-relaxed">
-                      เรียนรู้ผ่านสื่อการสอนและพื้นที่ฝึกปฏิบัติแบบ Interactive ตรวจสอบคำตอบและผลลัพธ์ได้ทันทีบนเบราว์เซอร์โดยไม่ต้องติดตั้งโปรแกรมเพิ่ม
-                    </p>
-                  </div>
-                </ScrollReveal>
-
-                <ScrollReveal delay={80} className="h-full">
-                  <div className="h-full p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm hover:shadow-md transition-all space-y-3">
-                    <div className="w-12 h-12 rounded-xl bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] flex items-center justify-center text-[var(--neon-accent)]">
-                      <Trophy className="w-6 h-6" />
-                    </div>
-                    <h3 className="text-lg font-thai font-bold text-[var(--text-primary)]">
-                      2. สะสม EXP เลเวล &amp; มินิเกมพิเศษ
-                    </h3>
-                    <p className="text-sm font-thai text-[var(--text-secondary)] leading-relaxed">
-                      ทุกบทเรียนและแบบทดสอบที่ผ่านจะได้รับ EXP อัปเลเวล รับเหรียญรางวัล และปลดล็อกมินิเกมพิเศษเพื่อเพิ่มแรงจูงใจในการเรียน
-                    </p>
-                  </div>
-                </ScrollReveal>
-
-                <ScrollReveal delay={160} className="h-full">
-                  <div className="h-full p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm hover:shadow-md transition-all space-y-3">
-                    <div className="w-12 h-12 rounded-xl bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] flex items-center justify-center text-[var(--neon-accent)]">
-                      <BookOpen className="w-6 h-6" />
-                    </div>
-                    <h3 className="text-lg font-thai font-bold text-[var(--text-primary)]">
-                      3. ระบบบริหารจัดการสำหรับครูผู้สอน
-                    </h3>
-                    <p className="text-sm font-thai text-[var(--text-secondary)] leading-relaxed">
-                      ครูผู้สอนสามารถติดตามความคืบหน้านักเรียน ดูผลคะแนน จัดการบทเรียน และเปิด-ปิดแบบทดสอบได้อย่างสะดวกและปลอดภัย
-                    </p>
-                  </div>
-                </ScrollReveal>
-              </div>
-
-              {/* Bottom Call to Action Banner */}
-              <ScrollReveal delay={80} className="mt-14">
-                <div className="rounded-3xl bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl shadow-blue-500/20">
-                  <div className="space-y-2 text-center md:text-left">
-                    <div className="text-xs font-mono font-bold text-sky-100 tracking-wider">
-                      START LEARNING TODAY
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-cyber font-bold text-white">
-                      พร้อมเริ่มต้นเรียนรู้กับ DBT Center แล้วหรือยัง?
-                    </h3>
-                    <p className="text-sm sm:text-base text-sky-100 font-thai">
-                      สมัครสมาชิกฟรีวันนี้ เพื่อเข้าถึงบทเรียน แบบฝึกหัด และสะสม EXP ได้ทันที
-                    </p>
-                  </div>
-                  <Link
-                    href="/register"
-                    className="shrink-0 whitespace-nowrap px-6 py-3.5 rounded-xl bg-white hover:bg-sky-50 text-blue-700 font-thai font-bold text-sm sm:text-base shadow-md transition-all active:scale-95 inline-flex items-center gap-2"
-                  >
-                    <span>สมัครสมาชิกนักเรียน</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </ScrollReveal>
-            </div>
-          </section>
+          </ScrollReveal>
         </main>
 
         <Footer />

@@ -19,6 +19,9 @@ import {
   Gamepad2,
   Heart,
   Sparkles,
+  CheckCircle2,
+  Lock,
+  Layers,
 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -115,230 +118,317 @@ export default async function SubjectsPage() {
       />
 
       {/* =====================================================================
-          DESKTOP SUBJECTS VIEW (>= md: Full Retro Cartridge Experience)
+          DESKTOP SUBJECTS VIEW (>= md: Clean Bento White & Blue Dashboard)
           ===================================================================== */}
-      <main className="hidden md:block flex-1 w-full px-4 sm:px-6 lg:px-10 pt-4 sm:pt-5 pb-12 sm:pb-6 relative z-10 space-y-4 sm:space-y-5">
-        {/* Course Header (Clean & Minimal - DBT Center Multi-Subject) */}
-        <ScrollReveal className="flex flex-wrap items-end justify-between gap-3">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[var(--accent-badge-text)] text-[10px] font-mono font-bold">
-              <Sparkles className="w-3 h-3 text-[var(--neon-accent)]" />
-              <span>DBT CENTER • คลังรายวิชา</span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-cyber font-bold tracking-wide text-[var(--text-primary)]">
-              วิชาการเขียนภาษา HTML เบื้องต้น
-            </h1>
-            <p className="text-xs sm:text-sm font-thai text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-              หลักสูตรสร้างรากฐานการพัฒนาเว็บ 8 บทเรียน (+100 EXP ต่อบท สะสมครบ 8 เหรียญรวมเป็น 1 ถ้วยสำเร็จรายวิชา — รายวิชาเพิ่มเติมกำลังเปิดสอนเร็วๆ นี้)
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-xs font-mono">
-            <span className="px-3 py-1 rounded-xl bg-[#101827] border border-[#263449] text-amber-400 font-bold">
-              EXP สะสม: {currentLevel} / 800
-            </span>
-          </div>
-        </ScrollReveal>
-
-        {/* Featured Course Summary Card (Clean Surface Card) */}
-        <ScrollReveal delay={40}>
-          <div className="bg-[#101827]/95 border border-[#263449] rounded-2xl p-4 sm:p-5 relative shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
-              {/* Left: Cartridge Artwork */}
-              <div className="lg:col-span-4 flex justify-center">
-                <div className="scale-75 sm:scale-90 origin-center -my-4 sm:-my-2">
-                  <GameCartridge compact={true} />
+      <main className="hidden md:block flex-1 w-full max-w-7xl mx-auto px-6 lg:px-10 py-6 relative z-10 space-y-6">
+        {/* TOP BENTO ROW: Overview Progress Card (Left) + 3 Pastel Metric Cards (Right) */}
+        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Left Wide Soft Ice-Blue Overview Card */}
+          <div className="lg:col-span-5 rounded-3xl bg-[#EBF4FF] dark:bg-slate-900/90 border border-sky-200/70 dark:border-slate-800 p-6 flex flex-col justify-between gap-5 shadow-sm">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-thai font-semibold text-sky-700 dark:text-sky-400">
+                  ภาพรวมการเรียนรู้ • DBT Center
+                </p>
+                <div className="text-3xl font-cyber font-extrabold text-slate-900 dark:text-white mt-1 tracking-tight">
+                  {currentLevel} <span className="text-base font-mono font-semibold text-slate-500">/ 800 EXP</span>
                 </div>
               </div>
-
-              {/* Right: Course Information (Clean & Balanced) */}
-              <div className="lg:col-span-8 space-y-3">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#151F30] text-[#00CFEF] border border-[#263449] font-medium">
-                      HTML5 Beginner Course
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#151F30] text-emerald-400 border border-[#263449]">
-                      เคลียร์แล้ว {completedCount}/8 บทเรียน ({Math.round((completedCount / 8) * 100)}%)
-                    </span>
-                  </div>
-
-                  <h2 className="text-lg sm:text-xl font-cyber font-bold text-slate-100 tracking-wide">
-                    HTML เบื้องต้น (Introduction to HTML5)
-                  </h2>
-
-                  <p className="text-xs sm:text-sm font-thai text-slate-400 leading-relaxed max-w-2xl">
-                    เรียนรู้โครงสร้างพื้นฐานภาษา HTML ที่เป็นกระดูกสันหลังของทุกเว็บไซต์บนโลกอินเทอร์เน็ต ผ่านสไลด์เนื้อหา มินิเกมต่อบล็อกโค้ด และศึกปราบบอสท้ายบทเรียน
-                  </p>
-                </div>
-
-                {/* Course Progress Bar */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px] font-thai text-slate-400">
-                    <span>ความคืบหน้ารายวิชาทั้งหมด</span>
-                    <span className="font-mono font-bold text-[#00CFEF]">
-                      {completedCount} / 8 บทเรียน ({Math.round((completedCount / 8) * 100)}%)
-                    </span>
-                  </div>
-                  <div className="w-full h-2.5 rounded-full bg-[#080D1A] border border-[#263449] overflow-hidden p-0.5">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#00CFEF] via-sky-400 to-emerald-400 transition-all duration-500"
-                      style={{ width: `${Math.round((completedCount / 8) * 100)}%` }}
-                    />
-                  </div>
-                </div>
-
-                {/* Reward Rules + Primary CTA Buttons on one row */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-thai text-slate-300">
-                    <span className="flex items-center gap-1 text-amber-300">
-                      <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                      <span>จบ 1 บท = 1 เหรียญ (+100 EXP)</span>
-                    </span>
-                    <span className="text-slate-600">&bull;</span>
-                    <span className="text-emerald-300">ครบ 8 บท = 1 ถ้วยรางวัลใหญ่</span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {(() => {
-                      const activeLesson = lessons.find((l) => {
-                        const sum = summariesMap.get(l.id);
-                        const isUnlocked = l.lesson_number === 1 || completedLessonNumbers.has(l.lesson_number - 1);
-                        return isUnlocked && !sum?.isCompleted;
-                      });
-
-                      if (activeLesson) {
-                        return (
-                          <Link
-                            href={`/learn/${activeLesson.id}`}
-                            className="px-4 py-2 rounded-xl bg-[#00CFEF] hover:bg-[#00b8d4] text-[#080D1A] font-thai font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-all shadow-[0_0_18px_rgba(0,207,239,0.35)] cursor-pointer"
-                          >
-                            <BookOpen className="w-4 h-4" />
-                            <span>ลุยต่อบทที่ {activeLesson.lesson_number}</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </Link>
-                        );
-                      }
-                      return (
-                        <Link
-                          href="/learn/html_01?mode=review"
-                          className="px-4 py-2 rounded-xl bg-[#151F30] hover:bg-[#1e2c44] border border-[#263449] text-slate-200 font-thai font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
-                        >
-                          <BookOpen className="w-4 h-4 text-emerald-400" />
-                          <span>ทบทวนเนื้อหาบทเรียน</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </Link>
-                      );
-                    })()}
-
-                    <Link
-                      href="/profile"
-                      className="px-3.5 py-2 rounded-xl bg-[#151F30] border border-[#263449] text-slate-300 font-thai font-medium text-xs sm:text-sm hover:border-slate-500 hover:text-white transition-colors flex items-center gap-1.5"
-                    >
-                      <Award className="w-4 h-4 text-amber-400" />
-                      <span>ดูโปรไฟล์</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
+              <span className="px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-mono font-bold shadow-sm">
+                {Math.round((completedCount / 8) * 100)}% DONE
+              </span>
             </div>
-          </div>
-        </ScrollReveal>
 
-        {/* =====================================================================
-            8 LESSONS SYLLABUS GRID (RETRO CASSETTE CARTRIDGES)
-            ===================================================================== */}
-        <div className="space-y-3 sm:space-y-4">
-          <ScrollReveal className="flex items-center justify-between pb-2.5 border-b border-cyan-500/20">
-            <div>
-              <h3 className="text-lg sm:text-xl font-pixel font-bold tracking-wide text-white flex items-center gap-2 text-glow-cyan">
-                <BookOpen className="w-4 h-4 text-cyan-400" />
-                <span>โครงสร้างเนื้อหา 8 บทเรียน (8 Lessons Syllabus)</span>
-              </h3>
-              <p className="text-[11px] sm:text-xs font-thai text-slate-300 mt-0.5">
-                ตลับบทเรียนแต่ละบทจะปลดล็อกตามลำดับเควสต์ เมื่อผ่านแล้วตลับจะแวววาวเป็นสีเขียว
-              </p>
-            </div>
-            <span className="text-[11px] font-mono text-cyan-300 px-2.5 py-0.5 rounded-md bg-cyan-950/90 border border-cyan-400/60 font-bold shadow-[0_0_10px_rgba(0,240,255,0.3)]">
-              {completedCount} / 8 CLEARED
-            </span>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5">
-            {lessons.map((lesson, idx) => {
-              const summary = summariesMap.get(lesson.id);
-              const isCompleted = summary ? summary.isCompleted : completedLessonIds.includes(lesson.id);
-
-              // Sequential unlock rule:
-              // Lesson 1 is always unlocked.
-              // Lesson N requires Lesson N-1 to be completed.
-              const isUnlocked = lesson.lesson_number === 1 || completedLessonNumbers.has(lesson.lesson_number - 1);
-
-              const buttonLabel = isCompleted ? 'ทบทวนความรู้' : 'เริ่มเรียนรู้';
-              const buttonUrl = isCompleted
-                ? `/learn/${lesson.id}?mode=review`
-                : `/learn/${lesson.id}`;
-
-              return (
-                <ScrollReveal key={lesson.id} delay={(idx % 4) * 45} className="h-full">
-                  <RetroCartridgeCard
-                    lesson={lesson}
-                    isCleared={isCompleted}
-                    isUnlocked={isUnlocked}
-                    buttonLabel={buttonLabel}
-                    buttonUrl={buttonUrl}
+            {/* Clean Progress Bar + Next Action */}
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-thai text-slate-600 dark:text-slate-300">
+                  <span>วิชาการเขียนภาษา HTML เบื้องต้น</span>
+                  <span className="font-mono font-bold text-sky-700 dark:text-sky-400">
+                    {completedCount}/8 บทเรียน
+                  </span>
+                </div>
+                <div className="w-full h-2.5 rounded-full bg-white/90 dark:bg-slate-950 overflow-hidden p-0.5 border border-sky-200/60 dark:border-slate-800">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-sky-500 to-blue-600 transition-all duration-500"
+                    style={{ width: `${Math.max(4, Math.round((completedCount / 8) * 100))}%` }}
                   />
-                </ScrollReveal>
-              );
-            })}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {(() => {
+                  const activeLesson = lessons.find((l) => {
+                    const sum = summariesMap.get(l.id);
+                    const isUnlocked = l.lesson_number === 1 || completedLessonNumbers.has(l.lesson_number - 1);
+                    return isUnlocked && !sum?.isCompleted;
+                  });
+
+                  if (activeLesson) {
+                    return (
+                      <Link
+                        href={`/learn/${activeLesson.id}`}
+                        className="px-4 py-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-105 text-white font-thai font-bold text-xs inline-flex items-center gap-1.5 shadow-sm transition-all"
+                      >
+                        <BookOpen className="w-3.5 h-3.5 text-white" />
+                        <span className="text-white">เรียนต่อบทที่ {activeLesson.lesson_number}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-white" />
+                      </Link>
+                    );
+                  }
+                  return (
+                    <Link
+                      href="/learn/html_01?mode=review"
+                      className="px-4 py-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-105 text-white font-thai font-bold text-xs inline-flex items-center gap-1.5 shadow-sm transition-all"
+                    >
+                      <BookOpen className="w-3.5 h-3.5 text-white" />
+                      <span className="text-white">ทบทวนบทเรียน</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-white" />
+                    </Link>
+                  );
+                })()}
+
+                <Link
+                  href="/profile"
+                  className="px-3.5 py-2 rounded-full bg-white dark:bg-slate-800 border border-sky-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-thai font-semibold text-xs hover:border-sky-400 transition-colors inline-flex items-center gap-1.5"
+                >
+                  <Award className="w-3.5 h-3.5 text-amber-500" />
+                  <span>โปรไฟล์</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Right 3 Pastel Vertical Bento Cards (Reference "Your Assets" Row) */}
+          <div className="lg:col-span-7 grid grid-cols-3 gap-4">
+            {/* Pastel Card 1: Soft Sky */}
+            <div className="rounded-3xl bg-[#E8F4FD] dark:bg-slate-900/80 border border-sky-200/60 dark:border-slate-800 p-5 flex flex-col justify-between min-h-[175px]">
+              <div>
+                <div className="text-xl font-cyber font-extrabold text-slate-900 dark:text-white">
+                  {completedCount} / 8 บท
+                </div>
+                <div className="text-xs font-thai text-slate-600 dark:text-slate-400 mt-0.5">
+                  บทเรียนที่ผ่านแล้ว
+                </div>
+              </div>
+              <div className="flex items-center justify-between pt-4">
+                <div className="w-10 h-10 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center text-sky-600 shadow-sm">
+                  <Code2 className="w-5 h-5" />
+                </div>
+                <span className="text-xs font-mono font-bold text-sky-700 dark:text-sky-400">
+                  +100 EXP
+                </span>
+              </div>
+            </div>
+
+            {/* Pastel Card 2: Soft Mint */}
+            <div className="rounded-3xl bg-[#E7F8EE] dark:bg-slate-900/80 border border-emerald-200/60 dark:border-slate-800 p-5 flex flex-col justify-between min-h-[175px]">
+              <div>
+                <div className="text-xl font-cyber font-extrabold text-slate-900 dark:text-white">
+                  {completedCount} เหรียญ
+                </div>
+                <div className="text-xs font-thai text-slate-600 dark:text-slate-400 mt-0.5">
+                  เหรียญรางวัลสะสม
+                </div>
+              </div>
+              <div className="flex items-center justify-between pt-4">
+                <div className="w-10 h-10 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center text-emerald-600 shadow-sm">
+                  <Trophy className="w-5 h-5" />
+                </div>
+                <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                  {completedCount >= 8 ? '1 ถ้วย 🏆' : 'ครบ 8 = ถ้วย'}
+                </span>
+              </div>
+            </div>
+
+            {/* Pastel Card 3: Soft Indigo */}
+            <div className="rounded-3xl bg-[#EEF2FF] dark:bg-slate-900/80 border border-indigo-200/60 dark:border-slate-800 p-5 flex flex-col justify-between min-h-[175px]">
+              <div>
+                <div className="text-xl font-cyber font-extrabold text-slate-900 dark:text-white">
+                  DBT Hub
+                </div>
+                <div className="text-xs font-thai text-slate-600 dark:text-slate-400 mt-0.5">
+                  คลังหลากหลายรายวิชา
+                </div>
+              </div>
+              <div className="flex items-center justify-between pt-4">
+                <div className="w-10 h-10 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center text-indigo-600 shadow-sm">
+                  <Layers className="w-5 h-5" />
+                </div>
+                <span className="text-xs font-mono font-bold text-indigo-700 dark:text-indigo-400">
+                  +เร็วๆ นี้
+                </span>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
+
+        {/* BOTTOM BENTO ROW: Clean Lesson List (Left 8 cols) + Dark Accent Promo Card (Right 4 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left: Clean Modern Lesson List */}
+          <div className="lg:col-span-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-color)] p-6 shadow-sm space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-color)]">
+              <div>
+                <h3 className="text-base sm:text-lg font-cyber font-bold text-[var(--text-primary)]">
+                  บทเรียนทั้งหมด — ภาษา HTML เบื้องต้น
+                </h3>
+                <p className="text-xs font-thai text-[var(--text-secondary)]">
+                  ปลดล็อกตามลำดับบทเรียน เมื่อเรียนและทำแบบฝึกหัดผ่านจะได้รับ +100 EXP
+                </p>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-xs font-mono font-bold text-[var(--accent-badge-text)]">
+                {completedCount}/8 ผ่านแล้ว
+              </span>
+            </div>
+
+            <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              {lessons.map((lesson) => {
+                const summary = summariesMap.get(lesson.id);
+                const isCompleted = summary ? summary.isCompleted : completedLessonIds.includes(lesson.id);
+                const isUnlocked = lesson.lesson_number === 1 || completedLessonNumbers.has(lesson.lesson_number - 1);
+                const buttonLabel = isCompleted ? 'ทบทวน' : 'เข้าเรียน';
+                const buttonUrl = isCompleted
+                  ? `/learn/${lesson.id}?mode=review`
+                  : `/learn/${lesson.id}`;
+
+                return (
+                  <div
+                    key={lesson.id}
+                    className="py-3.5 px-2 -mx-2 rounded-2xl flex items-center justify-between gap-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center font-mono font-bold text-sm shrink-0 ${
+                          isCompleted
+                            ? 'bg-emerald-500 text-white'
+                            : isUnlocked
+                            ? 'bg-slate-900 dark:bg-sky-500 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                        }`}
+                      >
+                        {isCompleted ? (
+                          <CheckCircle2 className="w-5 h-5 text-white" />
+                        ) : isUnlocked ? (
+                          String(lesson.lesson_number).padStart(2, '0')
+                        ) : (
+                          <Lock className="w-4 h-4" />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-sm font-thai font-bold text-[var(--text-primary)] truncate">
+                          บทที่ {lesson.lesson_number}: {lesson.title}
+                        </div>
+                        <div className="text-xs font-thai text-[var(--text-secondary)] truncate">
+                          {lesson.description}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span
+                        className={`hidden sm:inline-block text-xs font-mono font-bold ${
+                          isCompleted
+                            ? 'text-emerald-600 dark:text-emerald-400'
+                            : isUnlocked
+                            ? 'text-sky-600 dark:text-sky-400'
+                            : 'text-slate-400'
+                        }`}
+                      >
+                        {isCompleted ? '+100 EXP ✓' : '+100 EXP'}
+                      </span>
+
+                      {isUnlocked ? (
+                        <Link
+                          href={buttonUrl}
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-thai font-bold transition-all ${
+                            isCompleted
+                              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/40 hover:bg-emerald-100'
+                              : 'bg-sky-600 hover:bg-sky-500 text-white shadow-sm'
+                          }`}
+                        >
+                          {buttonLabel}
+                        </Link>
+                      ) : (
+                        <span className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 text-xs font-thai font-medium">
+                          ล็อกอยู่
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: Signature Dark-Navy Accent Card (Reference "Earn free crypto" Style) */}
+          <div className="lg:col-span-4 space-y-5">
+            <div className="bento-dark-card rounded-3xl bg-[#0f172a] text-white p-6 space-y-5 shadow-xl relative overflow-hidden">
+              <div className="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-sky-500/20 blur-2xl pointer-events-none" />
+              <div className="relative z-10 space-y-3">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-300 text-[11px] font-mono font-bold">
+                  <Gamepad2 className="w-3.5 h-3.5" />
+                  <span>SPECIAL GAMES ARCADE</span>
+                </span>
+
+                <h3 className="bento-dark-title text-xl font-cyber font-extrabold leading-snug text-white">
+                  {completedCount >= 8
+                    ? 'ปลดล็อกมินิเกมพิเศษ DBT Center แล้ว!'
+                    : 'เรียนครบ 8 บท ปลดล็อกมินิเกมพิเศษ!'}
+                </h3>
+
+                <p className="bento-dark-sub text-xs font-thai text-slate-300 leading-relaxed">
+                  {completedCount >= 8
+                    ? 'ยินดีด้วย! เข้าเล่น Jump Head Quiz และ PC Shooting ปกป้องฐานคอมพิวเตอร์ได้ทันที'
+                    : `คุณผ่านไปแล้ว ${completedCount}/8 บทเรียน เหลืออีก ${8 - completedCount} บทเรียนเพื่อปลดล็อกโหมดมินิเกมพิเศษของ DBT Center`}
+                </p>
+
+                <div className="pt-2">
+                  {completedCount >= 8 ? (
+                    <Link
+                      href="/quest"
+                      className="bento-pill-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-sky-300 hover:bg-sky-200 text-slate-950 font-thai font-extrabold text-xs shadow-md transition-all active:scale-95"
+                    >
+                      <span>เข้าเล่นเกมพิเศษเลย</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  ) : (
+                    <Link
+                      href="/learn/html_01"
+                      className="bento-pill-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-sky-300 hover:bg-sky-200 text-slate-950 font-thai font-extrabold text-xs shadow-md transition-all active:scale-95"
+                    >
+                      <span>เริ่มเก็บ EXP ทันที</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Secondary Clean Multi-Subject Roadmap Card */}
+            <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-color)] p-5 space-y-3 shadow-sm">
+              <div className="text-xs font-mono font-bold text-[var(--neon-accent)] uppercase tracking-wider">
+                UPCOMING SUBJECTS
+              </div>
+              <h4 className="text-sm font-thai font-bold text-[var(--text-primary)]">
+                รายวิชาใหม่ที่กำลังจะเปิดสอนใน DBT Center
+              </h4>
+              <ul className="space-y-2 text-xs font-thai text-[var(--text-secondary)]">
+                <li className="flex items-center justify-between">
+                  <span>• วิทยาการคำนวณ &amp; Python</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--accent-badge-bg)] text-[var(--accent-badge-text)]">Soon</span>
+                </li>
+                <li className="flex items-center justify-between">
+                  <span>• เทคโนโลยีธุรกิจดิจิทัล</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--accent-badge-bg)] text-[var(--accent-badge-text)]">Soon</span>
+                </li>
+                <li className="flex items-center justify-between">
+                  <span>• พื้นฐานฐานข้อมูล &amp; SQL</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--accent-badge-bg)] text-[var(--accent-badge-text)]">Soon</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
-
-        {/* =====================================================================
-            SPECIAL BONUS STAGE GAME BANNER (APPEARS ONLY WHEN ALL 8 LESSONS ARE COMPLETED)
-            ===================================================================== */}
-        {completedCount >= 8 && (
-          <ScrollReveal delay={120}>
-            <div className="rounded-2xl border-2 border-amber-400/70 bg-gradient-to-r from-[#121A2F] via-[#1b1f3a] to-[#231836] p-4 sm:p-5 shadow-[0_0_35px_rgba(245,158,11,0.25)] relative overflow-hidden">
-              <div className="absolute -right-10 -top-10 w-44 h-44 bg-amber-500/15 rounded-full blur-2xl pointer-events-none" />
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
-                <div className="flex items-start sm:items-center gap-3.5">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-amber-300 shrink-0 shadow-[0_0_20px_rgba(245,158,11,0.35)]">
-                    <Gamepad2 className="w-6 h-6 sm:w-7 sm:h-7" />
-                  </div>
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-mono font-extrabold tracking-wider uppercase flex items-center gap-1">
-                        <Sparkles className="w-3 h-3" />
-                        UNLOCKED BONUS GAME (8/8 CLEARED)
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/50 text-rose-300 text-[10px] font-mono font-bold flex items-center gap-1">
-                        <Heart className="w-3 h-3 fill-rose-500 text-rose-500" />
-                        3 HEARTS (♥♥♥)
-                      </span>
-                    </div>
-                    <h3 className="text-base sm:text-lg font-cyber font-bold text-white tracking-wide">
-                      ปลดล็อกเมนูเกมพิเศษแล้ว: SUPER HTML TAG RUNNER (โหมดเกมเต็มหน้าจอแนวนอน)
-                    </h3>
-                    <p className="text-xs font-thai text-slate-300 leading-relaxed">
-                      ยินดีด้วยที่เรียนครบทั้ง 8 บทเรียน! กดเข้าสู่โหมดเกมเต็มหน้าจอแนวนอนเพื่อตะลุยด่าน Com-Quest HTML Runner กระโดดโหม่งบล็อก <code className="text-amber-300 font-mono">[ ? ]</code> แท็ก HTML ทั้ง 5 ด่านได้ทันที
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2.5 shrink-0">
-                  <Link
-                    href="/quest"
-                    className="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-thai font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-[0_0_25px_rgba(245,158,11,0.45)] transition-all active:scale-95"
-                  >
-                    <Gamepad2 className="w-4 h-4" />
-                    <span>เข้าเล่นเกมพิเศษ (เต็มหน้าจอแนวนอน)</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-        )}
       </main>
 
       <Footer />

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BookOpen, User, Settings, Gamepad2 } from 'lucide-react';
+import { BookOpen, User, Settings, Gamepad2, GraduationCap, LayoutGrid } from 'lucide-react';
 import { LogoutButton } from '../dashboard/LogoutButton';
 import { createClient } from '@/lib/supabase/client';
 import { OFFICIAL_HTML_LESSONS } from '@/lib/supabase/types';
@@ -213,86 +213,98 @@ export const StudentNav: React.FC<StudentNavProps> = ({
       </header>
 
       {/* =========================================================================
-          DESKTOP TOP HEADER (>= md: Full Cyberpunk Desktop Bar)
+          DESKTOP LEFT ICON RAIL + CLEAN WHITE TOP BAR (>= md: Reference Bento Shell)
           ========================================================================= */}
-      <header
-        className="hidden md:block sticky top-0 z-40 w-full border-b border-[var(--border-color)] bg-[var(--bg-surface)]/95 backdrop-blur-md transition-colors"
-        aria-label="Student Desktop Navigation"
+      <aside
+        data-student-rail="true"
+        className="hidden md:flex fixed left-0 top-0 bottom-0 w-[76px] z-40 flex-col items-center justify-between py-5 bento-rail bg-[#0f172a] border-r border-slate-800/80 select-none"
+        aria-label="Student Desktop Sidebar"
       >
-        <div className="w-full px-4 sm:px-6 lg:px-10 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-4">
-          {/* Left: Brand Logo */}
-          <Link
-            href="/profile"
-            className="flex items-center gap-2.5 group focus:outline-none shrink-0"
-            aria-label="DBT Center หน้าโปรไฟล์"
-          >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all">
-              <span className="font-cyber text-white text-base font-extrabold">
-                D
-              </span>
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="font-cyber text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-wide group-hover:text-[var(--neon-accent)] transition-colors">
-                DBT Center
-              </span>
-              <span className="text-[10px] font-mono font-bold tracking-widest text-[var(--neon-accent)]">
-                LEARNING HUB
-              </span>
-            </div>
-          </Link>
+        {/* Top Brand Square Tile */}
+        <Link
+          href="/profile"
+          title="DBT Center"
+          className="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-100 to-white flex items-center justify-center shadow-md hover:scale-105 transition-transform"
+        >
+          <GraduationCap className="w-6 h-6 text-slate-900" />
+        </Link>
 
-          {/* Center: Minimal Navigation Tabs */}
-          <div className="flex items-center gap-1 bg-[var(--accent-badge-bg)] p-1 rounded-xl border border-[var(--border-color)]">
-            {navItems.map((item) => {
-              const isActive = activePath === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  prefetch={true}
-                  onClick={() => {
-                    if (pathname !== item.href) {
-                      setPendingHref(item.href);
-                    }
-                  }}
-                  className={`
-                    flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-thai font-medium
-                    transition-colors select-none whitespace-nowrap
-                    ${
-                      isActive
-                        ? 'bg-[var(--neon-accent)] text-white dark:text-[#080D1A] font-semibold shadow-sm'
-                        : item.isSpecial
-                        ? 'bg-gradient-to-r from-amber-400/20 to-orange-400/20 border border-amber-400/50 text-amber-300 hover:from-amber-400 hover:to-orange-400 hover:text-slate-950 font-bold shadow-[0_0_12px_rgba(245,158,11,0.25)]'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]'
-                    }
-                  `}
+        {/* Center Navigation Icons */}
+        <nav className="flex flex-col items-center gap-3 w-full">
+          {navItems.map((item) => {
+            const isActive = activePath === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch={true}
+                title={item.name}
+                onClick={() => {
+                  if (pathname !== item.href) {
+                    setPendingHref(item.href);
+                  }
+                }}
+                className={`relative w-full py-2.5 flex items-center justify-center transition-colors group ${
+                  isActive
+                    ? 'bento-rail-active text-white'
+                    : item.isSpecial
+                    ? 'text-amber-300 hover:text-amber-200'
+                    : 'bento-rail-inactive text-slate-400 hover:text-white'
+                }`}
+              >
+                {isActive && (
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-7 rounded-r-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]" />
+                )}
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
+                    isActive
+                      ? 'bg-white/12 text-white'
+                      : 'hover:bg-white/8'
+                  }`}
                 >
-                  <span
-                    className={
-                      isActive
-                        ? 'text-white dark:text-[#080D1A]'
-                        : item.isSpecial
-                        ? 'text-amber-300 group-hover:text-slate-950'
-                        : 'text-[var(--text-muted)]'
-                    }
-                  >
-                    {item.icon}
-                  </span>
-                  <span>{item.name}</span>
-                </Link>
-              );
-            })}
+                  {item.href === '/profile' ? <LayoutGrid className="w-5 h-5" /> : item.icon}
+                </div>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Bottom Logout Trigger */}
+        <div className="px-2">
+          <LogoutButton variant="red" compact={true} />
+        </div>
+      </aside>
+
+      <header
+        className="hidden md:block sticky top-0 z-30 w-full border-b border-[var(--border-color)] bg-[var(--bg-surface)]/95 backdrop-blur-md transition-colors"
+        aria-label="Student Desktop Header"
+      >
+        <div className="w-full px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+          {/* Left: Clean Page Title (Reference Style: Overview / Subjects / Settings) */}
+          <div className="flex items-center gap-3">
+            <h2 className="font-cyber text-lg font-extrabold text-[var(--text-primary)] tracking-tight">
+              {navItems.find((item) => item.href === pathname)?.name || 'DBT Center'}
+            </h2>
+            <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-badge-bg)] border border-[var(--accent-badge-border)] text-[10px] font-mono font-bold text-[var(--accent-badge-text)]">
+              DBT CENTER
+            </span>
           </div>
 
-          {/* Right: Avatar & Logout */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            {/* Character / Avatar button */}
+          {/* Right: Clean Profile Pill */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/subjects"
+              className="px-3.5 py-1.5 rounded-full bg-[var(--accent-badge-bg)] hover:brightness-95 border border-[var(--accent-badge-border)] text-xs font-thai font-semibold text-[var(--accent-badge-text)] transition-all"
+            >
+              คลังรายวิชา
+            </Link>
+
             <Link
               href="/profile"
               title="โปรไฟล์ของฉัน"
-              className="flex items-center gap-2 p-1 sm:px-2.5 sm:py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--neon-accent)] text-xs font-mono transition-colors group"
+              className="flex items-center gap-2.5 pl-1.5 pr-3.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--neon-accent)] transition-all shadow-sm"
             >
-              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-[var(--accent-badge-bg)] border border-cyan-500/30 flex items-center justify-center text-[var(--neon-accent)] overflow-hidden shrink-0">
+              <div className="w-7 h-7 rounded-full bg-[var(--accent-badge-bg)] flex items-center justify-center text-[var(--neon-accent)] overflow-hidden shrink-0">
                 {avatarUrl && !imgError ? (
                   <img
                     src={avatarUrl}
@@ -302,18 +314,13 @@ export const StudentNav: React.FC<StudentNavProps> = ({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <User className="w-3.5 h-3.5" />
+                  <User className="w-4 h-4" />
                 )}
               </div>
-              {username && (
-                <span className="hidden lg:inline text-xs text-[var(--text-primary)] font-thai font-medium max-w-[130px] truncate">
-                  {username}
-                </span>
-              )}
+              <span className="text-xs text-[var(--text-primary)] font-thai font-semibold max-w-[140px] truncate">
+                {username || 'นักเรียน'}
+              </span>
             </Link>
-
-            {/* Desktop Logout Button */}
-            <LogoutButton variant="red" />
           </div>
         </div>
       </header>
