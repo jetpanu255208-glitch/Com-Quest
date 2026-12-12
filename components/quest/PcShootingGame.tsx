@@ -238,6 +238,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
   const [muted, setMuted] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [isMobileDevice, setIsMobileDevice] = useState<boolean>(false);
+  const [isCompactLandscape, setIsCompactLandscape] = useState<boolean>(false);
   const [isPortrait, setIsPortrait] = useState<boolean>(false);
 
   // Persistent Game State: Player Damage starts at 25 per hit (balanced for mobile & desktop)
@@ -353,7 +354,9 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
     const checkViewport = () => {
       const isTouch = typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
       const isNarrow = typeof window !== 'undefined' && window.innerWidth <= 1024;
+      const isShort = typeof window !== 'undefined' && window.innerHeight <= 560;
       setIsMobileDevice(isTouch || isNarrow);
+      setIsCompactLandscape(isTouch || isShort || isNarrow);
       setIsPortrait(typeof window !== 'undefined' && window.innerHeight > window.innerWidth);
       setIsFullscreen(Boolean(document.fullscreenElement));
     };
@@ -2079,7 +2082,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
     ctx.font = `bold ${Math.max(7, Math.round(9 * scale))}px monospace`;
     ctx.fillStyle = '#22c55e';
     ctx.fillText('SYS: DEFENSE ONLINE', scrX + 4 * scale, scrY + 14 * scale);
-    ctx.fillText(`AMMO: ${stateRef.current.ammo}/35`, scrX + 4 * scale, scrY + 26 * scale);
+    ctx.fillText(`AMMO: ${stateRef.current.ammo}/${MAX_AMMO}`, scrX + 4 * scale, scrY + 26 * scale);
     ctx.fillText(`HP: ${baseCurrentHp}`, scrX + 4 * scale, scrY + 38 * scale);
 
     // Scanline CRT raster overlay
@@ -2255,11 +2258,11 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
     ctx.lineWidth = 1;
     ctx.strokeRect(crateX + crateW / 2 - 4 * scale, crateY + 6 * scale, 8 * scale, 7 * scale);
 
-    // Ammo Stenciled Badge: "AMMO 35"
+    // Ammo Stenciled Badge
     ctx.font = `bold ${Math.max(6, Math.round(7.5 * scale))}px monospace`;
     ctx.fillStyle = '#fde047';
     ctx.textAlign = 'center';
-    ctx.fillText('AMMO 35', crateX + crateW / 2, crateY + crateH - 3 * scale);
+    ctx.fillText(`AMMO ${MAX_AMMO}`, crateX + crateW / 2, crateY + crateH - 3 * scale);
 
     // Status Indicator Light on Crate (Pulsing Green = Ready, Red = Empty)
     const isOutOfAmmo = stateRef.current.ammo === 0;
@@ -2290,7 +2293,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
       );
       ctx.font = `bold ${Math.max(7, Math.round(8 * scale))}px monospace`;
       ctx.fillStyle = isAmmoFull ? '#6ee7b7' : '#fde047';
-      ctx.fillText(isAmmoFull ? '(35/35)' : `เติม (${stateRef.current.ammo}/35)`, 0, 4 * scale);
+      ctx.fillText(isAmmoFull ? `(${MAX_AMMO}/${MAX_AMMO})` : `เติม (${stateRef.current.ammo}/${MAX_AMMO})`, 0, 4 * scale);
     } else {
       ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
       ctx.font = `bold ${Math.max(7, Math.round(8 * scale))}px monospace`;
@@ -2503,7 +2506,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 w-screen h-[100dvh] flex flex-col bg-[#050914] text-white select-none overflow-hidden touch-none"
+      className="fixed inset-0 z-[60] w-full h-full flex flex-col bg-[#050914] text-white select-none overflow-hidden touch-none arcade-dark-canvas"
     >
       {/* MOBILE PORTRAIT OVERLAY: Guide user to rotate to landscape */}
       {isMobileDevice && isPortrait && (
@@ -2549,14 +2552,15 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
         </div>
       )}
 
-      {/* 1. TOP HEADER HUD */}
-      <header className="h-11 sm:h-14 px-2.5 sm:px-6 bg-[#080e1e]/95 backdrop-blur-md border-b border-slate-800 flex items-center justify-between shrink-0 z-30">
+      {/* 1. TOP HEADER HUD: Desktop solid bar vs Mobile/Landscape Contra-style floating translucent HUD */}
+      {!isCompactLandscape ? (
+      <header className="h-14 px-6 bg-[#080e1e]/95 backdrop-blur-md border-b border-slate-800 flex items-center justify-between shrink-0 z-30">
         {/* Left: Stage & Wave */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={handleExitToMenu}
-            className="p-1.5 sm:p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer"
+            className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer"
             title="กลับสู่หน้าเลือกเกม"
           >
             <Gamepad2 className="w-4 h-4 text-amber-400" />
@@ -2564,28 +2568,28 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
 
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/50 text-[11px] sm:text-xs font-mono font-bold text-cyan-300">
+              <span className="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/50 text-xs font-mono font-bold text-cyan-300">
                 STAGE {currentStage}/5
               </span>
-              <span className="text-xs font-mono text-slate-400 hidden sm:inline">
+              <span className="text-xs font-mono text-slate-400">
                 WAVE {currentWave}/{currentStage === 5 ? 1 : 3}
               </span>
             </div>
-            <div className="text-[10px] font-thai text-slate-400 hidden md:block">
+            <div className="text-[10px] font-thai text-slate-400">
               ปกป้องฐานคอมพิวเตอร์จากเหล่าไวรัส!
             </div>
           </div>
         </div>
 
         {/* Center: Computer Base HP Health Bar & Ammo Counter */}
-        <div className="flex items-center gap-2 max-w-xs sm:max-w-sm w-full mx-2 sm:mx-4">
+        <div className="flex items-center gap-2 max-w-sm w-full mx-4">
           <Shield
             className={`w-4 h-4 shrink-0 transition-colors ${
               shieldActiveTimer > 0 ? 'text-emerald-400 animate-pulse' : 'text-cyan-400'
             }`}
           />
           <div className="flex-1">
-            <div className="flex justify-between items-center text-[10px] sm:text-[11px] font-mono mb-0.5">
+            <div className="flex justify-between items-center text-[11px] font-mono mb-0.5">
               <span className="text-slate-300 font-bold">BASE HP</span>
               <span
                 className={`font-bold ${
@@ -2599,7 +2603,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                 {baseCurrentHp}/{baseMaxHp}
               </span>
             </div>
-            <div className="w-full h-2.5 sm:h-3 rounded-full bg-slate-950 border border-slate-700 overflow-hidden">
+            <div className="w-full h-3 rounded-full bg-slate-950 border border-slate-700 overflow-hidden">
               <div
                 className={`h-full transition-all duration-200 ${
                   shieldActiveTimer > 0
@@ -2633,8 +2637,8 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
         </div>
 
         {/* Right: Score + Sound + Tutorial + Pause */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900 border border-amber-500/40 text-xs font-mono font-bold text-amber-300">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900 border border-amber-500/40 text-xs font-mono font-bold text-amber-300">
             <Trophy className="w-3.5 h-3.5 text-amber-400" />
             <span>{score}</span>
           </div>
@@ -2642,7 +2646,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
           <button
             type="button"
             onClick={() => setGameModal('tutorial')}
-            className="p-1.5 sm:p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 transition-colors cursor-pointer"
             title="คู่มือวิธีการเล่น"
           >
             <HelpCircle className="w-4 h-4 text-cyan-400" />
@@ -2651,7 +2655,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
           <button
             type="button"
             onClick={toggleMute}
-            className="p-1.5 sm:p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 transition-colors cursor-pointer"
             title={muted ? 'เปิดเสียง' : 'ปิดเสียง'}
           >
             {muted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-cyan-400" />}
@@ -2660,50 +2664,139 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
           <button
             type="button"
             onClick={() => setGameModal('paused')}
-            className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-thai font-bold text-xs flex items-center gap-1 cursor-pointer transition-all active:scale-95 shadow-[0_0_12px_rgba(225,29,72,0.4)]"
+            className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-thai font-bold text-xs flex items-center gap-1 cursor-pointer transition-all active:scale-95 shadow-[0_0_12px_rgba(225,29,72,0.4)]"
           >
             <Pause className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">พักเกม</span>
+            <span>พักเกม</span>
           </button>
         </div>
       </header>
+      ) : (
+      /* MOBILE / LANDSCAPE FLOATING CONTRA-STYLE TOP HUD */
+      <div className="absolute top-0 inset-x-0 z-30 pointer-events-none px-2.5 pt-1.5 flex items-start justify-between gap-2">
+        {/* Top-Left Compact Telemetry Pill */}
+        <div className="pointer-events-auto flex items-center gap-1.5 px-2 py-1 rounded-full bg-slate-950/65 backdrop-blur-sm border border-white/15 shadow-md">
+          <button
+            type="button"
+            onClick={handleExitToMenu}
+            className="w-7 h-7 rounded-full bg-slate-900/80 border border-white/15 flex items-center justify-center text-amber-400 active:scale-95 cursor-pointer"
+            title="กลับสู่หน้าเลือกเกม"
+          >
+            <Gamepad2 className="w-3.5 h-3.5" />
+          </button>
+
+          <span className="px-1.5 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-mono font-bold text-cyan-300 leading-none">
+            S{currentStage}/5·W{currentWave}
+          </span>
+
+          {/* Compact Base HP */}
+          <div className="flex items-center gap-1">
+            <Shield
+              className={`w-3.5 h-3.5 shrink-0 ${
+                shieldActiveTimer > 0 ? 'text-emerald-400 animate-pulse' : 'text-cyan-400'
+              }`}
+            />
+            <div className="w-16 sm:w-20 h-2 rounded-full bg-slate-900/90 border border-white/15 overflow-hidden">
+              <div
+                className={`h-full transition-all duration-200 ${
+                  shieldActiveTimer > 0
+                    ? 'bg-gradient-to-r from-emerald-400 to-cyan-400'
+                    : baseCurrentHp <= 50
+                    ? 'bg-rose-500'
+                    : baseCurrentHp <= 100
+                    ? 'bg-amber-400'
+                    : 'bg-emerald-400'
+                }`}
+                style={{ width: `${Math.max(0, (baseCurrentHp / baseMaxHp) * 100)}%` }}
+              />
+            </div>
+            <span className="text-[10px] font-mono font-bold text-emerald-300">
+              {baseCurrentHp}
+            </span>
+          </div>
+
+          <span className="text-white/20 text-[10px]">|</span>
+
+          {/* Compact Ammo */}
+          <span
+            className={`text-[10px] font-mono font-bold ${
+              ammo <= 5 ? 'text-rose-400 animate-pulse' : ammo <= 12 ? 'text-amber-400' : 'text-cyan-300'
+            }`}
+          >
+            ⚡{ammo}/{MAX_AMMO}
+          </span>
+        </div>
+
+        {/* Top-Right Compact Arcade Icon Buttons (Contra-style Pause + Sound + Help) */}
+        <div className="pointer-events-auto flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setGameModal('tutorial')}
+            className="w-8 h-8 rounded-xl bg-slate-950/65 backdrop-blur-sm border border-white/20 flex items-center justify-center text-cyan-300 active:scale-95 cursor-pointer"
+            title="คู่มือวิธีการเล่น"
+          >
+            <HelpCircle className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleMute}
+            className="w-8 h-8 rounded-xl bg-slate-950/65 backdrop-blur-sm border border-white/20 flex items-center justify-center active:scale-95 cursor-pointer"
+            title={muted ? 'เปิดเสียง' : 'ปิดเสียง'}
+          >
+            {muted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-cyan-300" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setGameModal('paused')}
+            className="w-8 h-8 rounded-xl bg-rose-600/85 backdrop-blur-sm border border-rose-300/60 flex items-center justify-center text-white shadow-[0_0_12px_rgba(225,29,72,0.5)] active:scale-95 cursor-pointer"
+            title="พักเกม"
+          >
+            <Pause className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+      )}
 
       {/* 2. GAME CANVAS ARENA (100% Screen Fill, Zero Letterbox Black Bars) */}
       <div
         ref={arenaRef}
-        className="relative flex-1 w-full bg-[#0c1520] flex items-center justify-center overflow-hidden"
+        className="relative flex-1 w-full h-full bg-[#0c1520] flex items-center justify-center overflow-hidden"
       >
 
-        {/* Boss Dual Status Bar in Stage 5: Special Shield (2000) + Core HP (1500) */}
+        {/* Boss Dual Status Bar in Stage 5: Compact on Mobile Landscape so it never overlaps action */}
         {currentStage === 5 && (
-          <div className="absolute top-2.5 inset-x-3 sm:inset-x-4 max-w-md mx-auto z-20 flex flex-col items-center gap-1 bg-slate-950/90 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-amber-400/60 shadow-[0_0_25px_rgba(0,0,0,0.85)]">
-            <div className="w-full flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-amber-300 font-cyber font-bold text-xs tracking-wider">
-                <Crown className="w-4 h-4 text-amber-400 animate-bounce" />
-                <span>GOLDEN VIRUS LORD</span>
+          <div
+            className={`absolute z-20 flex flex-col items-center gap-0.5 bg-slate-950/80 backdrop-blur-md border border-amber-400/60 shadow-[0_0_20px_rgba(0,0,0,0.75)] pointer-events-none ${
+              isCompactLandscape
+                ? 'top-11 left-1/2 -translate-x-1/2 w-60 sm:w-72 px-2.5 py-1 rounded-xl'
+                : 'top-2.5 inset-x-4 max-w-md mx-auto px-3.5 py-1.5 rounded-2xl gap-1'
+            }`}
+          >
+            <div className="w-full flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1 text-amber-300 font-cyber font-bold text-[10px] sm:text-xs tracking-wider truncate">
+                <Crown className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span className="truncate">GOLDEN BOSS</span>
               </div>
-              <div className="flex items-center gap-2 font-mono text-[10px] sm:text-[11px]">
+              <div className="flex items-center gap-1.5 font-mono text-[9px] sm:text-[11px] shrink-0">
                 {bossShield > 0 ? (
-                  <span className="text-cyan-300 font-bold flex items-center gap-1">
-                    <Shield className="w-3 h-3 text-cyan-400" />
-                    <span>{bossShield}/{BOSS_MAX_SHIELD} SHIELD</span>
+                  <span className="text-cyan-300 font-bold">
+                    🛡 {bossShield}
                   </span>
                 ) : (
-                  <span className="text-rose-400 font-bold flex items-center gap-1">
-                    <ShieldAlert className="w-3 h-3 text-rose-400 animate-pulse" />
-                    <span>SHIELD BROKEN</span>
-                  </span>
+                  <span className="text-rose-400 font-bold">SHIELD OFF</span>
                 )}
-                <span className="text-amber-300 font-bold">({bossHp}/{BOSS_MAX_HP} HP)</span>
+                <span className="text-amber-300 font-bold">HP {bossHp}</span>
               </div>
             </div>
 
             {/* Special Shield Bar */}
-            <div className="w-full h-2.5 rounded-full bg-slate-900 border border-cyan-400/70 overflow-hidden shadow-[0_0_12px_rgba(0,207,239,0.35)]">
+            <div className="w-full h-1.5 sm:h-2 rounded-full bg-slate-900 border border-cyan-400/60 overflow-hidden">
               <div
                 className={`h-full transition-all duration-100 ${
                   bossShield > 0
-                    ? 'bg-gradient-to-r from-cyan-500 via-sky-300 to-blue-500 shadow-[0_0_10px_rgba(56,189,248,0.7)]'
+                    ? 'bg-gradient-to-r from-cyan-500 via-sky-300 to-blue-500'
                     : 'bg-transparent'
                 }`}
                 style={{ width: `${Math.max(0, (bossShield / BOSS_MAX_SHIELD) * 100)}%` }}
@@ -2711,7 +2804,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
             </div>
 
             {/* Core Boss HP Bar */}
-            <div className="w-full h-2 rounded-full bg-slate-900 border border-amber-400/70 overflow-hidden shadow-[0_0_10px_rgba(245,158,11,0.3)]">
+            <div className="w-full h-1.5 sm:h-2 rounded-full bg-slate-900 border border-amber-400/60 overflow-hidden">
               <div
                 className="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-500 transition-all duration-150"
                 style={{ width: `${Math.max(0, (bossHp / BOSS_MAX_HP) * 100)}%` }}
@@ -2723,7 +2816,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
         {/* Wave Banner Notification */}
         {waveBanner && (
           <div className="absolute top-1/4 inset-x-0 z-20 flex justify-center pointer-events-none animate-in fade-in zoom-in duration-300">
-            <div className="px-6 py-2.5 rounded-2xl bg-slate-950/90 border-2 border-cyan-400 text-cyan-300 font-cyber font-bold text-base sm:text-xl shadow-[0_0_30px_rgba(0,207,239,0.5)]">
+            <div className="px-5 py-2 rounded-2xl bg-slate-950/90 border-2 border-cyan-400 text-cyan-300 font-cyber font-bold text-sm sm:text-xl shadow-[0_0_30px_rgba(0,207,239,0.5)]">
               {waveBanner}
             </div>
           </div>
@@ -2736,63 +2829,91 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
         />
       </div>
 
-      {/* 3. MOBILE (FLOATING HUD OVERLAY) & DESKTOP CONTROLS */}
-      <footer className="w-full select-none z-30 pointer-events-none absolute bottom-0 inset-x-0 md:relative md:pointer-events-auto md:bg-[#070c1a] md:border-t-2 md:border-slate-800/90 md:px-3 md:py-2 md:shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
-        <div className="w-full max-w-5xl mx-auto flex items-end md:items-center justify-between gap-3 px-3 pb-3 md:pb-0">
-          {/* Left Controls: Walk Left & Walk Right */}
-          <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
+      {/* 3. MOBILE CONTRA-STYLE FLOATING TRANSLUCENT CONTROLS vs DESKTOP FOOTER */}
+      <footer
+        className={
+          isCompactLandscape
+            ? 'w-full select-none z-30 pointer-events-none absolute bottom-0 inset-x-0 px-3 pb-2.5'
+            : 'w-full select-none z-30 relative bg-[#070c1a] border-t-2 border-slate-800/90 px-4 py-2 shadow-[0_-10px_30px_rgba(0,0,0,0.8)]'
+        }
+      >
+        <div
+          className={
+            isCompactLandscape
+              ? 'w-full flex items-end justify-between gap-3'
+              : 'w-full max-w-5xl mx-auto flex items-center justify-between gap-3'
+          }
+        >
+          {/* Left Controls: Walk Left & Walk Right (Contra-style translucent pads on mobile) */}
+          <div className="pointer-events-auto flex items-center gap-2.5">
             <button
               type="button"
               onMouseDown={handleTouchLeftStart}
               onMouseUp={handleTouchLeftEnd}
+              onMouseLeave={handleTouchLeftEnd}
               onTouchStart={handleTouchLeftStart}
               onTouchEnd={handleTouchLeftEnd}
-              className="w-13 h-13 sm:w-15 sm:h-15 rounded-2xl bg-slate-950/70 backdrop-blur-md border-2 border-slate-700/80 active:border-cyan-400 active:bg-cyan-500/20 active:translate-y-0.5 shadow-[0_4px_12px_rgba(0,0,0,0.6)] flex items-center justify-center cursor-pointer touch-manipulation transition-all"
+              onTouchCancel={handleTouchLeftEnd}
+              className={
+                isCompactLandscape
+                  ? 'w-14 h-14 rounded-full bg-slate-950/45 backdrop-blur-sm border-2 border-white/35 active:border-cyan-400 active:bg-cyan-400/25 active:scale-95 shadow-[0_4px_14px_rgba(0,0,0,0.45)] flex items-center justify-center cursor-pointer touch-manipulation transition-all'
+                  : 'w-14 h-14 rounded-2xl bg-slate-900 border-2 border-slate-700 hover:border-cyan-400/70 active:border-cyan-400 active:bg-cyan-500/20 flex items-center justify-center cursor-pointer transition-all'
+              }
               title="เดินซ้าย (A / ←)"
             >
-              <div className="w-0 h-0 border-y-[9px] border-y-transparent border-r-[15px] border-r-cyan-400 drop-shadow-[0_0_6px_rgba(0,207,239,0.7)]" />
+              <div className="w-0 h-0 border-y-[9px] border-y-transparent border-r-[14px] border-r-cyan-300 drop-shadow-[0_0_6px_rgba(0,207,239,0.8)] -ml-0.5" />
             </button>
 
             <button
               type="button"
               onMouseDown={handleTouchRightStart}
               onMouseUp={handleTouchRightEnd}
+              onMouseLeave={handleTouchRightEnd}
               onTouchStart={handleTouchRightStart}
               onTouchEnd={handleTouchRightEnd}
-              className="w-13 h-13 sm:w-15 sm:h-15 rounded-2xl bg-slate-950/70 backdrop-blur-md border-2 border-slate-700/80 active:border-cyan-400 active:bg-cyan-500/20 active:translate-y-0.5 shadow-[0_4px_12px_rgba(0,0,0,0.6)] flex items-center justify-center cursor-pointer touch-manipulation transition-all"
+              onTouchCancel={handleTouchRightEnd}
+              className={
+                isCompactLandscape
+                  ? 'w-14 h-14 rounded-full bg-slate-950/45 backdrop-blur-sm border-2 border-white/35 active:border-cyan-400 active:bg-cyan-400/25 active:scale-95 shadow-[0_4px_14px_rgba(0,0,0,0.45)] flex items-center justify-center cursor-pointer touch-manipulation transition-all'
+                  : 'w-14 h-14 rounded-2xl bg-slate-900 border-2 border-slate-700 hover:border-cyan-400/70 active:border-cyan-400 active:bg-cyan-500/20 flex items-center justify-center cursor-pointer transition-all'
+              }
               title="เดินขวา (D / →)"
             >
-              <div className="w-0 h-0 border-y-[9px] border-y-transparent border-l-[15px] border-l-cyan-400 drop-shadow-[0_0_6px_rgba(0,207,239,0.7)]" />
+              <div className="w-0 h-0 border-y-[9px] border-y-transparent border-l-[14px] border-l-cyan-300 drop-shadow-[0_0_6px_rgba(0,207,239,0.8)] ml-0.5" />
             </button>
           </div>
 
-          {/* Center Info: Weapon & Remaining Wave Enemies (Hidden on mobile landscape to eliminate clutter!) */}
-          <div className="hidden md:flex flex-col items-center text-center">
-            <div className="text-[11px] font-mono text-cyan-300">
-              DAMAGE: <strong className="text-white">{weaponDamage}</strong> PTS / HIT
+          {/* Center Info: Desktop only */}
+          {!isCompactLandscape && (
+            <div className="flex flex-col items-center text-center">
+              <div className="text-[11px] font-mono text-cyan-300">
+                DAMAGE: <strong className="text-white">{weaponDamage}</strong> PTS / HIT
+              </div>
+              <div className="text-[10px] font-mono text-slate-400">
+                ศัตรูในเวฟนี้: {remainingEnemies} ตัว
+              </div>
             </div>
-            <div className="text-[10px] font-mono text-slate-400">
-              ศัตรูในเวฟนี้: {remainingEnemies} ตัว
-            </div>
-          </div>
+          )}
 
-          {/* Right Action Buttons: Reload + Shield + Explosive + SHOOT */}
-          <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
+          {/* Right Action Buttons: Reload + Shield + Explosive + SHOOT (Contra-style translucent circles on mobile) */}
+          <div className="pointer-events-auto flex items-end gap-2">
             {/* Ability 0: Reload Ammo at Base (R) */}
             <button
               type="button"
               onClick={reloadAmmo}
-              className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 backdrop-blur-md flex flex-col items-center justify-center transition-all cursor-pointer ${
+              className={`${
+                isCompactLandscape ? 'w-11 h-11 rounded-full' : 'w-14 h-14 rounded-2xl'
+              } border-2 backdrop-blur-sm flex flex-col items-center justify-center transition-all active:scale-95 cursor-pointer ${
                 isNearBase
                   ? ammo >= MAX_AMMO
-                    ? 'bg-slate-950/70 border-slate-700 text-slate-500'
-                    : 'bg-emerald-950/90 border-emerald-400 text-emerald-300 shadow-[0_0_15px_rgba(52,211,153,0.5)] animate-pulse'
-                  : 'bg-slate-950/70 border-slate-700/80 text-slate-400 hover:text-slate-200'
+                    ? 'bg-slate-950/45 border-white/25 text-slate-400'
+                    : 'bg-emerald-600/70 border-emerald-300 text-white shadow-[0_0_15px_rgba(52,211,153,0.6)] animate-pulse'
+                  : 'bg-slate-950/45 border-white/25 text-slate-300'
               }`}
               title={isNearBase ? 'เติมกระสุนให้เต็ม (R)' : 'ต้องเดินกลับไปใกล้ฐานเพื่อเติมกระสุน'}
             >
-              <RotateCcw className="w-4 h-4 mb-0.5" />
-              <span className="text-[9px] font-mono font-bold">
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span className="text-[8px] font-mono font-bold leading-none mt-0.5">
                 {ammo >= MAX_AMMO ? 'เต็ม' : 'R เติม'}
               </span>
             </button>
@@ -2803,17 +2924,19 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                 type="button"
                 onClick={activateBaseShield}
                 disabled={shieldActiveTimer > 0 || shieldCooldownTimer > 0}
-                className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 backdrop-blur-md flex flex-col items-center justify-center transition-all cursor-pointer ${
+                className={`${
+                  isCompactLandscape ? 'w-11 h-11 rounded-full' : 'w-14 h-14 rounded-2xl'
+                } border-2 backdrop-blur-sm flex flex-col items-center justify-center transition-all cursor-pointer ${
                   shieldActiveTimer > 0
-                    ? 'bg-emerald-500/30 border-emerald-400 text-emerald-300 shadow-[0_0_15px_rgba(52,211,153,0.5)] animate-pulse'
+                    ? 'bg-emerald-500/50 border-emerald-300 text-white shadow-[0_0_15px_rgba(52,211,153,0.6)] animate-pulse'
                     : shieldCooldownTimer > 0
-                    ? 'bg-slate-950/70 border-slate-800 text-slate-600 cursor-not-allowed'
-                    : 'bg-emerald-950/80 border-emerald-500/70 text-emerald-300 hover:scale-105 active:scale-95 shadow-[0_0_10px_rgba(52,211,153,0.3)]'
+                    ? 'bg-slate-950/45 border-white/15 text-slate-500 cursor-not-allowed'
+                    : 'bg-emerald-900/65 border-emerald-400/80 text-emerald-200 active:scale-95 shadow-[0_0_12px_rgba(52,211,153,0.35)]'
                 }`}
                 title="เปิดโล่ป้องกันฐาน (Q)"
               >
-                <Shield className="w-4 h-4 mb-0.5" />
-                <span className="text-[9px] font-mono font-bold">
+                <Shield className="w-3.5 h-3.5" />
+                <span className="text-[8px] font-mono font-bold leading-none mt-0.5">
                   {shieldActiveTimer > 0
                     ? `${shieldActiveTimer}s`
                     : shieldCooldownTimer > 0
@@ -2829,37 +2952,43 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                 type="button"
                 onClick={fireExplosiveBullet}
                 disabled={explosiveBulletUsed}
-                className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 backdrop-blur-md flex flex-col items-center justify-center transition-all cursor-pointer ${
+                className={`${
+                  isCompactLandscape ? 'w-11 h-11 rounded-full' : 'w-14 h-14 rounded-2xl'
+                } border-2 backdrop-blur-sm flex flex-col items-center justify-center transition-all cursor-pointer ${
                   explosiveBulletUsed
-                    ? 'bg-slate-950/70 border-slate-800 text-slate-600 cursor-not-allowed line-through'
-                    : 'bg-amber-950/80 border-amber-500/80 text-amber-300 hover:scale-105 active:scale-95 shadow-[0_0_12px_rgba(245,158,11,0.4)]'
+                    ? 'bg-slate-950/45 border-white/15 text-slate-500 cursor-not-allowed line-through'
+                    : 'bg-amber-700/70 border-amber-300/90 text-amber-100 active:scale-95 shadow-[0_0_14px_rgba(245,158,11,0.5)]'
                 }`}
-                title="กระสุนระเบิด 90 DMG (F / 2)"
+                title="กระสุนระเบิด 150 DMG (F / 2)"
               >
-                <Flame className="w-4 h-4 mb-0.5 text-amber-400" />
-                <span className="text-[9px] font-mono font-bold">
+                <Flame className="w-3.5 h-3.5 text-amber-300" />
+                <span className="text-[8px] font-mono font-bold leading-none mt-0.5">
                   {explosiveBulletUsed ? 'ใช้แล้ว' : 'F ระเบิด'}
                 </span>
               </button>
             )}
 
-            {/* Primary Shoot Button (E / Space / Touch) */}
+            {/* Primary Shoot Button (Contra-style large glowing translucent action circle) */}
             <button
               type="button"
               onMouseDown={handleTouchShootStart}
               onMouseUp={handleTouchShootEnd}
+              onMouseLeave={handleTouchShootEnd}
               onTouchStart={handleTouchShootStart}
               onTouchEnd={handleTouchShootEnd}
-              className={`w-16 h-16 sm:w-18 sm:h-18 rounded-full border-3 flex flex-col items-center justify-center cursor-pointer touch-manipulation transition-all active:scale-95 shadow-lg ${
+              onTouchCancel={handleTouchShootEnd}
+              className={`${
+                isCompactLandscape ? 'w-15 h-15' : 'w-16 h-16'
+              } rounded-full border-2 backdrop-blur-sm flex flex-col items-center justify-center cursor-pointer touch-manipulation transition-all active:scale-95 shadow-lg ${
                 ammo <= 0
-                  ? 'bg-gradient-to-b from-rose-600 to-rose-900 border-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.6)] animate-pulse'
-                  : 'bg-gradient-to-b from-cyan-400 via-sky-500 to-blue-600 border-cyan-200 shadow-[0_0_20px_rgba(0,207,239,0.6)]'
+                  ? 'bg-rose-600/80 border-rose-300 text-white shadow-[0_0_20px_rgba(244,63,94,0.65)] animate-pulse'
+                  : 'bg-cyan-500/75 border-cyan-200/90 text-slate-950 shadow-[0_0_20px_rgba(0,207,239,0.55)]'
               }`}
               title="ยิงกระสุน (E / Space / คลิกเมาส์)"
             >
-              <Zap className="w-5 h-5 text-slate-950 fill-slate-950 mb-0.5" />
-              <span className="font-thai font-black text-slate-950 text-xs tracking-wider">
-                {ammo <= 0 ? 'หมด! (R)' : `ยิง (${ammo})`}
+              <Zap className={`w-5 h-5 ${ammo <= 0 ? 'text-white fill-white' : 'text-slate-950 fill-slate-950'}`} />
+              <span className={`font-thai font-black text-[11px] leading-tight ${ammo <= 0 ? 'text-white' : 'text-slate-950'}`}>
+                {ammo <= 0 ? 'หมด!' : `ยิง ${ammo}`}
               </span>
             </button>
           </div>
@@ -2872,54 +3001,54 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
 
       {/* MODAL: STAGE 1 CLEAR UPGRADE (2 CARDS) */}
       {gameModal === 'stage1-upgrade' && (
-        <div className="absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-in fade-in">
-          <div className="max-w-lg w-full max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0a1122] border-2 border-cyan-400/80 p-4 sm:p-6 text-center space-y-3 sm:space-y-4 shadow-[0_0_50px_rgba(0,207,239,0.35)]">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 text-xs font-mono font-bold">
-              <Sparkles className="w-3.5 h-3.5" />
+        <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in">
+          <div className="max-w-lg w-full max-h-[94dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#0a1122] border-2 border-cyan-400/80 p-3 sm:p-5 text-center space-y-2 sm:space-y-3.5 shadow-[0_0_50px_rgba(0,207,239,0.35)]">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 text-[10px] sm:text-xs font-mono font-bold">
+              <Sparkles className="w-3 h-3" />
               <span>STAGE 1 COMPLETE!</span>
             </div>
 
             <div>
-              <h3 className="text-lg sm:text-xl font-cyber font-bold text-white">เลือกการ์ดอัพเกรด (เลือกได้ 1 ใบ)</h3>
-              <p className="text-[11px] sm:text-xs font-thai text-slate-300 mt-0.5">
-                คุณผ่านด่านที่ 1 แล้ว! กรุณาเลือกการ์ดเพื่อเสริมพลังในการรับมือกับไวรัสในด่านถัดไป
+              <h3 className="text-base sm:text-xl font-cyber font-bold text-white">เลือกการ์ดอัพเกรด (เลือกได้ 1 ใบ)</h3>
+              <p className="text-[10px] sm:text-xs font-thai text-slate-300 mt-0.5">
+                คุณผ่านด่านที่ 1 แล้ว! เลือกการ์ดเพื่อเสริมพลังในด่านถัดไป
               </p>
             </div>
 
             {/* 2 Upgrade Cards */}
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-1">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3.5">
               {/* Card 1: Weapon Damage */}
               <button
                 type="button"
                 onClick={() => handleStage1Upgrade('damage')}
-                className="p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c182f] to-slate-950 border-2 border-cyan-400 hover:border-cyan-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(0,207,239,0.2)] hover:shadow-[0_0_30px_rgba(0,207,239,0.4)] hover:-translate-y-1 active:scale-95"
+                className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c182f] to-slate-950 border-2 border-cyan-400 hover:border-cyan-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(0,207,239,0.2)] active:scale-95"
               >
-                <div className="space-y-2">
+                <div className="space-y-1.5 sm:space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-mono font-bold border border-cyan-400/40">
+                    <span className="px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[9px] sm:text-[10px] font-mono font-bold border border-cyan-400/40">
                       CARD 01
                     </span>
-                    <Flame className="w-4 h-4 text-cyan-400 group-hover:scale-125 transition-transform" />
+                    <Flame className="w-3.5 h-3.5 text-cyan-400" />
                   </div>
 
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-[0_0_15px_rgba(0,207,239,0.25)] group-hover:scale-105 transition-transform">
-                    <Crosshair className="w-6 h-6 text-cyan-400" />
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 mx-auto rounded-xl bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+                    <Crosshair className="w-5 h-5 text-cyan-400" />
                   </div>
 
                   <div className="text-center">
                     <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">WEAPON DAMAGE</h4>
-                    <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-cyan-400/20 text-cyan-300 font-mono font-extrabold text-[11px] sm:text-xs">
+                    <div className="mt-0.5 inline-block px-2 py-0.5 rounded-md bg-cyan-400/20 text-cyan-300 font-mono font-extrabold text-[10px] sm:text-xs">
                       25 → 35 DMG
                     </div>
                   </div>
 
-                  <p className="text-[10px] sm:text-[11px] font-thai text-slate-300 text-center leading-relaxed">
+                  <p className="text-[10px] font-thai text-slate-300 text-center leading-snug">
                     เพิ่มพลังทำลายของกระสุนปกติ จัดการไวรัสได้ไวยิ่งขึ้น
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-800 text-center">
-                  <span className="inline-block w-full py-1.5 rounded-xl bg-cyan-500/25 text-cyan-300 font-thai font-bold text-xs group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors shadow">
+                <div className="mt-2 pt-1.5 border-t border-slate-800 text-center">
+                  <span className="inline-block w-full py-1 rounded-lg bg-cyan-500/25 text-cyan-300 font-thai font-bold text-[11px] sm:text-xs group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors">
                     เลือกการ์ดใบนี้
                   </span>
                 </div>
@@ -2929,34 +3058,34 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
               <button
                 type="button"
                 onClick={() => handleStage1Upgrade('hp')}
-                className="p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c2420] to-slate-950 border-2 border-emerald-400 hover:border-emerald-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(52,211,153,0.2)] hover:shadow-[0_0_30px_rgba(52,211,153,0.4)] hover:-translate-y-1 active:scale-95"
+                className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c2420] to-slate-950 border-2 border-emerald-400 hover:border-emerald-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(52,211,153,0.2)] active:scale-95"
               >
-                <div className="space-y-2">
+                <div className="space-y-1.5 sm:space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold border border-emerald-400/40">
+                    <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] sm:text-[10px] font-mono font-bold border border-emerald-400/40">
                       CARD 02
                     </span>
-                    <Heart className="w-4 h-4 text-emerald-400 group-hover:scale-125 transition-transform" />
+                    <Heart className="w-3.5 h-3.5 text-emerald-400" />
                   </div>
 
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shadow-[0_0_15px_rgba(52,211,153,0.25)] group-hover:scale-105 transition-transform">
-                    <Shield className="w-6 h-6 text-emerald-400" />
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 mx-auto rounded-xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                    <Shield className="w-5 h-5 text-emerald-400" />
                   </div>
 
                   <div className="text-center">
                     <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">BASE MAX HP</h4>
-                    <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-mono font-extrabold text-[11px] sm:text-xs">
+                    <div className="mt-0.5 inline-block px-2 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-mono font-extrabold text-[10px] sm:text-xs">
                       200 → 250 HP
                     </div>
                   </div>
 
-                  <p className="text-[10px] sm:text-[11px] font-thai text-slate-300 text-center leading-relaxed">
+                  <p className="text-[10px] font-thai text-slate-300 text-center leading-snug">
                     เพิ่มพลังชีวิตสูงสุดของฐานคอมพิวเตอร์ และฟื้นฟูเลือดทันที
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-800 text-center">
-                  <span className="inline-block w-full py-1.5 rounded-xl bg-emerald-500/25 text-emerald-300 font-thai font-bold text-xs group-hover:bg-emerald-400 group-hover:text-slate-950 transition-colors shadow">
+                <div className="mt-2 pt-1.5 border-t border-slate-800 text-center">
+                  <span className="inline-block w-full py-1 rounded-lg bg-emerald-500/25 text-emerald-300 font-thai font-bold text-[11px] sm:text-xs group-hover:bg-emerald-400 group-hover:text-slate-950 transition-colors">
                     เลือกการ์ดใบนี้
                   </span>
                 </div>
@@ -2968,56 +3097,56 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
 
       {/* MODAL: STAGE 2 CLEAR UPGRADE (2 CARDS) */}
       {gameModal === 'stage2-upgrade' && (
-        <div className="absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-in fade-in">
-          <div className="max-w-lg w-full max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0a1122] border-2 border-cyan-400/80 p-4 sm:p-6 text-center space-y-3 sm:space-y-4 shadow-[0_0_50px_rgba(0,207,239,0.35)]">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 text-xs font-mono font-bold">
-              <Sparkles className="w-3.5 h-3.5" />
+        <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in">
+          <div className="max-w-lg w-full max-h-[94dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#0a1122] border-2 border-cyan-400/80 p-3 sm:p-5 text-center space-y-2 sm:space-y-3.5 shadow-[0_0_50px_rgba(0,207,239,0.35)]">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 text-[10px] sm:text-xs font-mono font-bold">
+              <Sparkles className="w-3 h-3" />
               <span>STAGE 2 COMPLETE!</span>
             </div>
 
             <div>
-              <h3 className="text-lg sm:text-xl font-cyber font-bold text-white">เลือกการ์ดอัพเกรดขั้นที่ 2</h3>
-              <p className="text-[11px] sm:text-xs font-thai text-slate-300 mt-0.5">
+              <h3 className="text-base sm:text-xl font-cyber font-bold text-white">เลือกการ์ดอัพเกรดขั้นที่ 2</h3>
+              <p className="text-[10px] sm:text-xs font-thai text-slate-300 mt-0.5">
                 เลือกการ์ด 1 ใน 2 ใบเพื่อพัฒนาประสิทธิภาพตามสายที่คุณเลือกไว้
               </p>
             </div>
 
             {/* 2 Upgrade Cards */}
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-1">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3.5">
               {stage1UpgradeChoice === 'damage' ? (
                 <>
                   {/* Card 1: Super Weapon Damage */}
                   <button
                     type="button"
                     onClick={() => handleStage2Upgrade('damage')}
-                    className="p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c182f] to-slate-950 border-2 border-cyan-400 hover:border-cyan-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(0,207,239,0.2)] hover:shadow-[0_0_30px_rgba(0,207,239,0.4)] hover:-translate-y-1 active:scale-95"
+                    className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c182f] to-slate-950 border-2 border-cyan-400 hover:border-cyan-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(0,207,239,0.2)] active:scale-95"
                   >
-                    <div className="space-y-2">
+                    <div className="space-y-1.5 sm:space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-mono font-bold border border-cyan-400/40">
+                        <span className="px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[9px] sm:text-[10px] font-mono font-bold border border-cyan-400/40">
                           CARD 01
                         </span>
-                        <Flame className="w-4 h-4 text-cyan-400 group-hover:scale-125 transition-transform" />
+                        <Flame className="w-3.5 h-3.5 text-cyan-400" />
                       </div>
 
-                      <div className="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-[0_0_15px_rgba(0,207,239,0.25)] group-hover:scale-105 transition-transform">
-                        <Crosshair className="w-6 h-6 text-cyan-400" />
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 mx-auto rounded-xl bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+                        <Crosshair className="w-5 h-5 text-cyan-400" />
                       </div>
 
                       <div className="text-center">
                         <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">SUPER DAMAGE</h4>
-                        <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-cyan-400/20 text-cyan-300 font-mono font-extrabold text-[11px] sm:text-xs">
+                        <div className="mt-0.5 inline-block px-2 py-0.5 rounded-md bg-cyan-400/20 text-cyan-300 font-mono font-extrabold text-[10px] sm:text-xs">
                           35 → 50 DMG
                         </div>
                       </div>
 
-                      <p className="text-[10px] sm:text-[11px] font-thai text-slate-300 text-center leading-relaxed">
-                        ยกระดับพลังทำลายสู่ 40 DMG ยิงทะลวงไวรัสได้ในพริบตา
+                      <p className="text-[10px] font-thai text-slate-300 text-center leading-snug">
+                        ยกระดับพลังทำลายสู่ 50 DMG ยิงทะลวงไวรัสได้ในพริบตา
                       </p>
                     </div>
 
-                    <div className="mt-3 pt-2 border-t border-slate-800 text-center">
-                      <span className="inline-block w-full py-1.5 rounded-xl bg-cyan-500/25 text-cyan-300 font-thai font-bold text-xs group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors shadow">
+                    <div className="mt-2 pt-1.5 border-t border-slate-800 text-center">
+                      <span className="inline-block w-full py-1 rounded-lg bg-cyan-500/25 text-cyan-300 font-thai font-bold text-[11px] sm:text-xs group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors">
                         เลือกการ์ดใบนี้
                       </span>
                     </div>
@@ -3027,34 +3156,34 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                   <button
                     type="button"
                     onClick={() => handleStage2Upgrade('hp')}
-                    className="p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c2420] to-slate-950 border-2 border-emerald-400 hover:border-emerald-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(52,211,153,0.2)] hover:shadow-[0_0_30px_rgba(52,211,153,0.4)] hover:-translate-y-1 active:scale-95"
+                    className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c2420] to-slate-950 border-2 border-emerald-400 hover:border-emerald-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(52,211,153,0.2)] active:scale-95"
                   >
-                    <div className="space-y-2">
+                    <div className="space-y-1.5 sm:space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold border border-emerald-400/40">
+                        <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] sm:text-[10px] font-mono font-bold border border-emerald-400/40">
                           CARD 02
                         </span>
-                        <Heart className="w-4 h-4 text-emerald-400 group-hover:scale-125 transition-transform" />
+                        <Heart className="w-3.5 h-3.5 text-emerald-400" />
                       </div>
 
-                      <div className="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shadow-[0_0_15px_rgba(52,211,153,0.25)] group-hover:scale-105 transition-transform">
-                        <Shield className="w-6 h-6 text-emerald-400" />
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 mx-auto rounded-xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                        <Shield className="w-5 h-5 text-emerald-400" />
                       </div>
 
                       <div className="text-center">
                         <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">BASE REINFORCE</h4>
-                        <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-mono font-extrabold text-[11px] sm:text-xs">
+                        <div className="mt-0.5 inline-block px-2 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-mono font-extrabold text-[10px] sm:text-xs">
                           200 → 250 HP
                         </div>
                       </div>
 
-                      <p className="text-[10px] sm:text-[11px] font-thai text-slate-300 text-center leading-relaxed">
+                      <p className="text-[10px] font-thai text-slate-300 text-center leading-snug">
                         เสริมเกราะฐานคอมพิวเตอร์เป็น 250 HP และฟื้นฟูเลือด
                       </p>
                     </div>
 
-                    <div className="mt-3 pt-2 border-t border-slate-800 text-center">
-                      <span className="inline-block w-full py-1.5 rounded-xl bg-emerald-500/25 text-emerald-300 font-thai font-bold text-xs group-hover:bg-emerald-400 group-hover:text-slate-950 transition-colors shadow">
+                    <div className="mt-2 pt-1.5 border-t border-slate-800 text-center">
+                      <span className="inline-block w-full py-1 rounded-lg bg-emerald-500/25 text-emerald-300 font-thai font-bold text-[11px] sm:text-xs group-hover:bg-emerald-400 group-hover:text-slate-950 transition-colors">
                         เลือกการ์ดใบนี้
                       </span>
                     </div>
@@ -3066,34 +3195,34 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                   <button
                     type="button"
                     onClick={() => handleStage2Upgrade('damage')}
-                    className="p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c182f] to-slate-950 border-2 border-cyan-400 hover:border-cyan-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(0,207,239,0.2)] hover:shadow-[0_0_30px_rgba(0,207,239,0.4)] hover:-translate-y-1 active:scale-95"
+                    className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c182f] to-slate-950 border-2 border-cyan-400 hover:border-cyan-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(0,207,239,0.2)] active:scale-95"
                   >
-                    <div className="space-y-2">
+                    <div className="space-y-1.5 sm:space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-mono font-bold border border-cyan-400/40">
+                        <span className="px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[9px] sm:text-[10px] font-mono font-bold border border-cyan-400/40">
                           CARD 01
                         </span>
-                        <Flame className="w-4 h-4 text-cyan-400 group-hover:scale-125 transition-transform" />
+                        <Flame className="w-3.5 h-3.5 text-cyan-400" />
                       </div>
 
-                      <div className="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-[0_0_15px_rgba(0,207,239,0.25)] group-hover:scale-105 transition-transform">
-                        <Crosshair className="w-6 h-6 text-cyan-400" />
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 mx-auto rounded-xl bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+                        <Crosshair className="w-5 h-5 text-cyan-400" />
                       </div>
 
                       <div className="text-center">
                         <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">WEAPON DAMAGE</h4>
-                        <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-cyan-400/20 text-cyan-300 font-mono font-extrabold text-[11px] sm:text-xs">
+                        <div className="mt-0.5 inline-block px-2 py-0.5 rounded-md bg-cyan-400/20 text-cyan-300 font-mono font-extrabold text-[10px] sm:text-xs">
                           25 → 35 DMG
                         </div>
                       </div>
 
-                      <p className="text-[10px] sm:text-[11px] font-thai text-slate-300 text-center leading-relaxed">
-                        เพิ่มพลังทำลายของกระสุนขึ้นเป็น 30 DMG
+                      <p className="text-[10px] font-thai text-slate-300 text-center leading-snug">
+                        เพิ่มพลังทำลายของกระสุนขึ้นเป็น 35 DMG
                       </p>
                     </div>
 
-                    <div className="mt-3 pt-2 border-t border-slate-800 text-center">
-                      <span className="inline-block w-full py-1.5 rounded-xl bg-cyan-500/25 text-cyan-300 font-thai font-bold text-xs group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors shadow">
+                    <div className="mt-2 pt-1.5 border-t border-slate-800 text-center">
+                      <span className="inline-block w-full py-1 rounded-lg bg-cyan-500/25 text-cyan-300 font-thai font-bold text-[11px] sm:text-xs group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors">
                         เลือกการ์ดใบนี้
                       </span>
                     </div>
@@ -3103,34 +3232,34 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                   <button
                     type="button"
                     onClick={() => handleStage2Upgrade('hp')}
-                    className="p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c2420] to-slate-950 border-2 border-emerald-400 hover:border-emerald-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(52,211,153,0.2)] hover:shadow-[0_0_30px_rgba(52,211,153,0.4)] hover:-translate-y-1 active:scale-95"
+                    className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c2420] to-slate-950 border-2 border-emerald-400 hover:border-emerald-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(52,211,153,0.2)] active:scale-95"
                   >
-                    <div className="space-y-2">
+                    <div className="space-y-1.5 sm:space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold border border-emerald-400/40">
+                        <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] sm:text-[10px] font-mono font-bold border border-emerald-400/40">
                           CARD 02
                         </span>
-                        <Heart className="w-4 h-4 text-emerald-400 group-hover:scale-125 transition-transform" />
+                        <Heart className="w-3.5 h-3.5 text-emerald-400" />
                       </div>
 
-                      <div className="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shadow-[0_0_15px_rgba(52,211,153,0.25)] group-hover:scale-105 transition-transform">
-                        <Shield className="w-6 h-6 text-emerald-400" />
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 mx-auto rounded-xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                        <Shield className="w-5 h-5 text-emerald-400" />
                       </div>
 
                       <div className="text-center">
                         <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">TITAN BASE</h4>
-                        <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-mono font-extrabold text-[11px] sm:text-xs">
+                        <div className="mt-0.5 inline-block px-2 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-mono font-extrabold text-[10px] sm:text-xs">
                           250 → 270 HP
                         </div>
                       </div>
 
-                      <p className="text-[10px] sm:text-[11px] font-thai text-slate-300 text-center leading-relaxed">
+                      <p className="text-[10px] font-thai text-slate-300 text-center leading-snug">
                         ขยายขีดสุดพลังชีวิตฐานเป็น 270 HP อึดทนทานสูงสุด
                       </p>
                     </div>
 
-                    <div className="mt-3 pt-2 border-t border-slate-800 text-center">
-                      <span className="inline-block w-full py-1.5 rounded-xl bg-emerald-500/25 text-emerald-300 font-thai font-bold text-xs group-hover:bg-emerald-400 group-hover:text-slate-950 transition-colors shadow">
+                    <div className="mt-2 pt-1.5 border-t border-slate-800 text-center">
+                      <span className="inline-block w-full py-1 rounded-lg bg-emerald-500/25 text-emerald-300 font-thai font-bold text-[11px] sm:text-xs group-hover:bg-emerald-400 group-hover:text-slate-950 transition-colors">
                         เลือกการ์ดใบนี้
                       </span>
                     </div>
@@ -3144,56 +3273,56 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
 
       {/* MODAL: STAGE 3 CLEAR SPECIAL ABILITY (2 CARDS) */}
       {gameModal === 'stage3-ability' && (
-        <div className="absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-in fade-in">
-          <div className="max-w-lg w-full max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0a1122] border-2 border-amber-400/80 p-4 sm:p-6 text-center space-y-3 sm:space-y-4 shadow-[0_0_50px_rgba(245,158,11,0.35)]">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs font-mono font-bold">
-              <Zap className="w-3.5 h-3.5" />
+        <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in">
+          <div className="max-w-lg w-full max-h-[94dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#0a1122] border-2 border-amber-400/80 p-3 sm:p-5 text-center space-y-2 sm:space-y-3.5 shadow-[0_0_50px_rgba(245,158,11,0.35)]">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-[10px] sm:text-xs font-mono font-bold">
+              <Zap className="w-3 h-3" />
               <span>SPECIAL ABILITY UNLOCKED!</span>
             </div>
 
             <div>
-              <h3 className="text-lg sm:text-xl font-cyber font-bold text-white">เลือกการ์ดสกิลพิเศษ (เลือกได้ 1 สกิล)</h3>
-              <p className="text-[11px] sm:text-xs font-thai text-slate-300 mt-0.5">
+              <h3 className="text-base sm:text-xl font-cyber font-bold text-white">เลือกการ์ดสกิลพิเศษ (เลือกได้ 1 สกิล)</h3>
+              <p className="text-[10px] sm:text-xs font-thai text-slate-300 mt-0.5">
                 สกิลนี้จะติดตัวคุณไปใช้ในด่านที่ 4 และด่านต่อสู้บอสใหญ่ (ด่าน 5)!
               </p>
             </div>
 
             {/* 2 Skill Cards */}
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-1">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3.5">
               {/* Card 1: Base Shield [Q] */}
               <button
                 type="button"
                 onClick={() => handleStage3Ability('shield')}
-                className="p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c2420] to-slate-950 border-2 border-emerald-400 hover:border-emerald-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(52,211,153,0.25)] hover:shadow-[0_0_30px_rgba(52,211,153,0.45)] hover:-translate-y-1 active:scale-95"
+                className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-slate-900 via-[#0c2420] to-slate-950 border-2 border-emerald-400 hover:border-emerald-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(52,211,153,0.25)] active:scale-95"
               >
-                <div className="space-y-2">
+                <div className="space-y-1.5 sm:space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold border border-emerald-400/40">
+                    <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] sm:text-[10px] font-mono font-bold border border-emerald-400/40">
                       SKILL 01
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 font-mono font-black text-[10px]">
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 font-mono font-black text-[9px]">
                       [Q]
                     </span>
                   </div>
 
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shadow-[0_0_15px_rgba(52,211,153,0.3)] group-hover:scale-105 transition-transform">
-                    <Shield className="w-6 h-6 text-emerald-400" />
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 mx-auto rounded-xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                    <Shield className="w-5 h-5 text-emerald-400" />
                   </div>
 
                   <div className="text-center">
                     <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">CYBER SHIELD</h4>
-                    <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-mono font-extrabold text-[11px] sm:text-xs">
+                    <div className="mt-0.5 inline-block px-2 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-mono font-extrabold text-[10px] sm:text-xs">
                       5s INVINCIBLE
                     </div>
                   </div>
 
-                  <p className="text-[10px] sm:text-[11px] font-thai text-slate-300 text-center leading-relaxed">
+                  <p className="text-[10px] font-thai text-slate-300 text-center leading-snug">
                     เปิดบาเรียป้องกันฐานคอมพิวเตอร์ <strong>5 วินาที</strong> กันความเสียหายทุกชนิด!
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-800 text-center">
-                  <span className="inline-block w-full py-1.5 rounded-xl bg-emerald-500/25 text-emerald-300 font-thai font-bold text-xs group-hover:bg-emerald-400 group-hover:text-slate-950 transition-colors shadow">
+                <div className="mt-2 pt-1.5 border-t border-slate-800 text-center">
+                  <span className="inline-block w-full py-1 rounded-lg bg-emerald-500/25 text-emerald-300 font-thai font-bold text-[11px] sm:text-xs group-hover:bg-emerald-400 group-hover:text-slate-950 transition-colors">
                     เลือกการ์ดสกิลนี้
                   </span>
                 </div>
@@ -3203,36 +3332,36 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
               <button
                 type="button"
                 onClick={() => handleStage3Ability('explosive')}
-                className="p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-slate-900 via-[#2d1c0c] to-slate-950 border-2 border-amber-400 hover:border-amber-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(245,158,11,0.25)] hover:shadow-[0_0_30px_rgba(245,158,11,0.45)] hover:-translate-y-1 active:scale-95"
+                className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-slate-900 via-[#2d1c0c] to-slate-950 border-2 border-amber-400 hover:border-amber-300 text-left flex flex-col justify-between transition-all cursor-pointer group shadow-[0_0_20px_rgba(245,158,11,0.25)] active:scale-95"
               >
-                <div className="space-y-2">
+                <div className="space-y-1.5 sm:space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-mono font-bold border border-amber-400/40">
+                    <span className="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[9px] sm:text-[10px] font-mono font-bold border border-amber-400/40">
                       SKILL 02
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-black text-[10px]">
+                    <span className="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-black text-[9px]">
                       [F]
                     </span>
                   </div>
 
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-2xl bg-amber-500/10 border border-amber-400/40 flex items-center justify-center text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.3)] group-hover:scale-105 transition-transform">
-                    <Flame className="w-6 h-6 text-amber-400" />
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 mx-auto rounded-xl bg-amber-500/10 border border-amber-400/40 flex items-center justify-center text-amber-300">
+                    <Flame className="w-5 h-5 text-amber-400" />
                   </div>
 
                   <div className="text-center">
                     <h4 className="font-cyber font-bold text-white text-xs sm:text-sm">EX-BOMB MISSILE</h4>
-                    <div className="mt-1 inline-block px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 font-mono font-extrabold text-[11px] sm:text-xs">
+                    <div className="mt-0.5 inline-block px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 font-mono font-extrabold text-[10px] sm:text-xs">
                       150 AOE DAMAGE
                     </div>
                   </div>
 
-                  <p className="text-[10px] sm:text-[11px] font-thai text-slate-300 text-center leading-relaxed">
-                    ยิงขีปนาวุธระเบิดวงกว้าง <strong>90 DMG</strong> โดนศัตรูทั้งฝูง (ใช้ได้ 1 ครั้ง/เวฟ)
+                  <p className="text-[10px] font-thai text-slate-300 text-center leading-snug">
+                    ยิงขีปนาวุธระเบิดวงกว้าง <strong>150 DMG</strong> โดนศัตรูทั้งฝูง (1 ครั้ง/เวฟ)
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-800 text-center">
-                  <span className="inline-block w-full py-1.5 rounded-xl bg-amber-500/25 text-amber-300 font-thai font-bold text-xs group-hover:bg-amber-400 group-hover:text-slate-950 transition-colors shadow">
+                <div className="mt-2 pt-1.5 border-t border-slate-800 text-center">
+                  <span className="inline-block w-full py-1 rounded-lg bg-amber-500/25 text-amber-300 font-thai font-bold text-[11px] sm:text-xs group-hover:bg-amber-400 group-hover:text-slate-950 transition-colors">
                     เลือกการ์ดสกิลนี้
                   </span>
                 </div>
@@ -3244,25 +3373,25 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
 
       {/* MODAL: STAGE 4 COMPLETE PROMPT */}
       {gameModal === 'stage4-prompt' && (
-        <div className="absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
-          <div className="max-w-md w-full rounded-2xl bg-[#0f172a] border-2 border-rose-500 p-5 sm:p-6 text-center space-y-4 shadow-[0_0_40px_rgba(244,63,94,0.35)]">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-rose-500/20 border-2 border-rose-400 flex items-center justify-center text-rose-400">
-              <AlertTriangle className="w-6 h-6" />
+        <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in">
+          <div className="max-w-md w-full max-h-[94dvh] overflow-y-auto rounded-2xl bg-[#0f172a] border-2 border-rose-500 p-4 sm:p-6 text-center space-y-2.5 sm:space-y-4 shadow-[0_0_40px_rgba(244,63,94,0.35)]">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-2xl bg-rose-500/20 border-2 border-rose-400 flex items-center justify-center text-rose-400">
+              <AlertTriangle className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
 
-            <h3 className="text-lg sm:text-xl font-thai font-bold text-white leading-relaxed">
+            <h3 className="text-base sm:text-xl font-thai font-bold text-white leading-snug">
               &ldquo;โทษทีนะด่านนี้ไม่มีอัพเกรด เตรียมใจสู้บอสหรือยังล่ะ?&rdquo;
             </h3>
 
-            <p className="text-xs font-thai text-slate-300">
-              ด่านที่ 5 คือการเผชิญหน้ากับ Golden Virus Lord (เกราะโล่พิเศษ: 2000 SHIELD + HP บอส: 1500)! ต้องยิงทำลายหลอดโล่พิเศษให้หมดก่อนจึงจะลดเลือดบอสได้! ระวังอย่าให้ชนฐานเด็ดขาด!
+            <p className="text-[11px] sm:text-xs font-thai text-slate-300">
+              ด่านที่ 5 คือการเผชิญหน้ากับ Golden Virus Lord (เกราะโล่พิเศษ: {BOSS_MAX_SHIELD} SHIELD + HP บอส: {BOSS_MAX_HP})! ต้องยิงทำลายหลอดโล่ให้หมดก่อนจึงจะลดเลือดบอสได้!
             </p>
 
-            <div className="grid grid-cols-2 gap-3 pt-2">
+            <div className="grid grid-cols-2 gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={handleExitToMenu}
-                className="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-thai font-bold text-sm cursor-pointer transition-all"
+                className="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-thai font-bold text-xs sm:text-sm cursor-pointer transition-all"
               >
                 ยอมแพ้
               </button>
@@ -3270,7 +3399,7 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
               <button
                 type="button"
                 onClick={handleStage4ProceedToBoss}
-                className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-slate-950 font-thai font-extrabold text-sm shadow-[0_0_20px_rgba(244,63,94,0.45)] cursor-pointer transition-all active:scale-95"
+                className="py-2 px-3 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-slate-950 font-thai font-extrabold text-xs sm:text-sm shadow-[0_0_20px_rgba(244,63,94,0.45)] cursor-pointer transition-all active:scale-95"
               >
                 สู้บอสเลย!
               </button>
@@ -3281,32 +3410,32 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
 
       {/* MODAL: GAME OVER */}
       {gameModal === 'game-over' && (
-        <div className="absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
-          <div className="max-w-md w-full rounded-2xl bg-[#0f172a] border-2 border-rose-500 p-6 text-center space-y-4 shadow-[0_0_50px_rgba(244,63,94,0.4)]">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-500/20 border-2 border-rose-400 flex items-center justify-center text-rose-400">
-              <AlertTriangle className="w-7 h-7" />
+        <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in">
+          <div className="max-w-md w-full max-h-[94dvh] overflow-y-auto rounded-2xl bg-[#0f172a] border-2 border-rose-500 p-4 sm:p-6 text-center space-y-2.5 sm:space-y-4 shadow-[0_0_50px_rgba(244,63,94,0.4)]">
+            <div className="w-11 h-11 sm:w-14 sm:h-14 mx-auto rounded-2xl bg-rose-500/20 border-2 border-rose-400 flex items-center justify-center text-rose-400">
+              <AlertTriangle className="w-6 h-6 sm:w-7 sm:h-7" />
             </div>
 
-            <h3 className="text-2xl font-cyber font-bold text-rose-400">BASE DESTROYED!</h3>
-            <p className="text-sm font-thai text-slate-300">
+            <h3 className="text-xl sm:text-2xl font-cyber font-bold text-rose-400">BASE DESTROYED!</h3>
+            <p className="text-xs sm:text-sm font-thai text-slate-300">
               ฐานคอมพิวเตอร์ถูกไวรัสเจาะทำลาย! คุณทำคะแนนได้{' '}
               <strong className="text-cyan-300 font-mono">{score} PTS</strong>
             </p>
 
-            <div className="flex flex-col gap-2 pt-2">
+            <div className="grid grid-cols-2 sm:grid-cols-1 gap-2 pt-1">
               <button
                 type="button"
                 onClick={restartFullGame}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-thai font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.35)]"
+                className="w-full py-2 sm:py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-thai font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.35)]"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>เล่นใหม่อีกครั้ง (Restart Game)</span>
+                <span>เล่นใหม่อีกครั้ง</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleExitToMenu}
-                className="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-thai font-bold text-sm cursor-pointer"
+                className="w-full py-2 sm:py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-thai font-bold text-xs sm:text-sm cursor-pointer"
               >
                 กลับสู่หน้าเลือกเกม
               </button>
@@ -3317,18 +3446,20 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
 
       {/* MODAL: VICTORY SCREEN */}
       {gameModal === 'victory' && (
-        <div className="absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 animate-in zoom-in duration-300">
-          <div className="max-w-md w-full rounded-2xl bg-[#0f172a] border-2 border-amber-400 p-6 text-center space-y-4 shadow-[0_0_60px_rgba(245,158,11,0.5)]">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-amber-300 animate-bounce">
-              <Crown className="w-8 h-8" />
+        <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 animate-in zoom-in duration-300">
+          <div className="max-w-md w-full max-h-[94dvh] overflow-y-auto rounded-2xl bg-[#0f172a] border-2 border-amber-400 p-3.5 sm:p-6 text-center space-y-2.5 sm:space-y-4 shadow-[0_0_60px_rgba(245,158,11,0.5)]">
+            <div className="w-11 h-11 sm:w-14 sm:h-14 mx-auto rounded-2xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-amber-300">
+              <Crown className="w-6 h-6 sm:w-7 sm:h-7" />
             </div>
 
-            <h3 className="text-2xl font-cyber font-bold text-amber-300">VICTORY CLEAR!</h3>
-            <p className="text-sm font-thai text-slate-200">
-              ยินดีด้วย! คุณได้ปกป้องฐานคอมพิวเตอร์ ทำลายเกราะโล่ 2000 และปราบ <strong>Golden Virus Lord (1500 HP)</strong> สำเร็จครบทั้ง 5 ด่าน!
-            </p>
+            <div>
+              <h3 className="text-xl sm:text-2xl font-cyber font-bold text-amber-300">VICTORY CLEAR!</h3>
+              <p className="text-[11px] sm:text-sm font-thai text-slate-200 mt-0.5">
+                ยินดีด้วย! คุณปราบ <strong>Golden Virus Lord</strong> สำเร็จครบทั้ง 5 ด่าน!
+              </p>
+            </div>
 
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-700 space-y-1 font-mono text-xs">
+            <div className="p-2.5 sm:p-3 rounded-xl bg-slate-900 border border-slate-700 space-y-1 font-mono text-[11px] sm:text-xs">
               <div className="flex justify-between text-slate-300">
                 <span>FINAL SCORE:</span>
                 <span className="text-amber-300 font-bold">{score} PTS</span>
@@ -3345,20 +3476,20 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 pt-1">
+            <div className="grid grid-cols-2 sm:grid-cols-1 gap-2 pt-0.5">
               <button
                 type="button"
                 onClick={restartFullGame}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-thai font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(245,158,11,0.45)]"
+                className="w-full py-2 sm:py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-thai font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer shadow-[0_0_20px_rgba(245,158,11,0.45)]"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>เล่นอีกครั้ง (Play Again)</span>
+                <span>เล่นอีกครั้ง</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleExitToMenu}
-                className="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-thai font-bold text-sm cursor-pointer"
+                className="w-full py-2 sm:py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-thai font-bold text-xs sm:text-sm cursor-pointer"
               >
                 กลับสู่หน้าเลือกเกม
               </button>
@@ -3369,50 +3500,54 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
 
       {/* MODAL: PAUSE MENU */}
       {gameModal === 'paused' && (
-        <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
-          <div className="max-w-md w-full rounded-2xl bg-[#0f172a] border-2 border-cyan-400 p-5 sm:p-6 text-center space-y-4 shadow-[0_0_40px_rgba(0,207,239,0.3)]">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 text-xs font-mono font-bold">
-              <Pause className="w-3.5 h-3.5" />
+        <div className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in">
+          <div className="max-w-md w-full max-h-[94dvh] overflow-y-auto rounded-2xl bg-[#0f172a] border-2 border-cyan-400 p-4 sm:p-6 text-center space-y-2.5 sm:space-y-4 shadow-[0_0_40px_rgba(0,207,239,0.3)]">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 text-[10px] sm:text-xs font-mono font-bold">
+              <Pause className="w-3 h-3" />
               <span>GAME PAUSED • พักเกมชั่วคราว</span>
             </div>
 
-            <h3 className="text-lg font-cyber font-bold text-white">PC SHOOTING</h3>
-            <p className="text-xs font-thai text-slate-300">
-              STAGE {currentStage}/5 • WAVE {currentWave} • คะแนน {score} PTS
-            </p>
+            <div>
+              <h3 className="text-base sm:text-lg font-cyber font-bold text-white">PC SHOOTING</h3>
+              <p className="text-[11px] sm:text-xs font-thai text-slate-300">
+                STAGE {currentStage}/5 • WAVE {currentWave} • คะแนน {score} PTS
+              </p>
+            </div>
 
-            <div className="space-y-2 pt-1">
+            <div className="space-y-1.5 sm:space-y-2 pt-0.5">
               <button
                 type="button"
                 onClick={() => setGameModal(null)}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-thai font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(16,185,129,0.35)]"
+                className="w-full py-2 sm:py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-thai font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(16,185,129,0.35)]"
               >
                 <Play className="w-4 h-4 fill-slate-950" />
                 <span>เล่นเกมต่อ (Resume)</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setGameModal('tutorial')}
-                className="w-full py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-300 font-thai font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <HelpCircle className="w-4 h-4" />
-                <span>คู่มือวิธีการเล่น (How to Play)</span>
-              </button>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setGameModal('tutorial')}
+                  className="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-300 font-thai font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <HelpCircle className="w-3.5 h-3.5" />
+                  <span>คู่มือเล่น</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={restartFullGame}
-                className="w-full py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-thai font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <RotateCcw className="w-4 h-4 text-amber-400" />
-                <span>เริ่มเล่นด่าน 1 ใหม่ (Restart)</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={restartFullGame}
+                  className="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-thai font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
+                  <span>เริ่มใหม่</span>
+                </button>
+              </div>
 
               <button
                 type="button"
                 onClick={handleExitToMenu}
-                className="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-thai font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(225,29,72,0.3)]"
+                className="w-full py-2 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-thai font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(225,29,72,0.3)]"
               >
                 <Gamepad2 className="w-4 h-4" />
                 <span>กลับสู่หน้าเลือกเกม (Game Select)</span>
@@ -3450,10 +3585,10 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
             </div>
 
             <div className="space-y-3 font-thai text-xs text-slate-300">
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-700 space-y-1">
+              <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-700 space-y-1">
                 <span className="font-bold text-amber-300 text-xs">เป้าหมายของเกม:</span>
                 <p className="text-[11px] leading-relaxed text-slate-300">
-                  ไวรัสจะเดินมาจากขวาเข้าหาเคสคอมพิวเตอร์ (ฐาน) ทางซ้าย หากไวรัสชนฐานจะทำให้ HP ฐานลดลง คุณต้องควบคุมตัวละครเดินยิงสกัดไวรัสให้หมดทุกเวฟ (กระสุนเริ่มต้นนัดละ 20 DMG) มีกระสุน 35 นัด เมื่อหมดต้องเดินกลับไปเติมที่ฐาน! เอาชีวิตรอดครบ 5 ด่าน และปราบ Golden Virus Boss (1500 HP)!
+                  ไวรัสจะเดินมาจากขวาเข้าหาเคสคอมพิวเตอร์ (ฐาน) ทางซ้าย หากไวรัสชนฐานจะทำให้ HP ฐานลดลง คุณต้องควบคุมตัวละครเดินยิงสกัดไวรัสให้หมดทุกเวฟ (กระสุนเริ่มต้นนัดละ 25 DMG) มีกระสุน {MAX_AMMO} นัด เมื่อหมดต้องเดินกลับไปเติมที่ฐาน! เอาชีวิตรอดครบ 5 ด่าน และปราบ Golden Virus Boss ({BOSS_MAX_HP} HP)!
                 </p>
               </div>
 
@@ -3462,10 +3597,10 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                   <span className="font-bold text-cyan-300 text-xs">การควบคุมบนคอม (Keyboard):</span>
                   <ul className="text-[11px] space-y-0.5 text-slate-300">
                     <li>• <span className="font-mono text-cyan-200 font-bold">[A] [D]</span> หรือ <span className="font-mono text-cyan-200 font-bold">[←] [→]</span>: เดินซ้าย/ขวา</li>
-                    <li>• <span className="font-mono text-emerald-300 font-bold">[E]</span> หรือ <span className="font-mono text-emerald-300 font-bold">[Space]</span> หรือ คลิกเมาส์: ยิงกระสุน 20 DMG</li>
-                    <li>• <span className="font-mono text-cyan-300 font-bold">[R]</span>: เติมกระสุนให้เต็ม 35 นัด (ต้องอยู่ใกล้ฐาน)</li>
+                    <li>• <span className="font-mono text-emerald-300 font-bold">[E]</span> หรือ <span className="font-mono text-emerald-300 font-bold">[Space]</span> หรือ คลิกเมาส์: ยิงกระสุน 25 DMG</li>
+                    <li>• <span className="font-mono text-cyan-300 font-bold">[R]</span>: เติมกระสุนให้เต็ม {MAX_AMMO} นัด (ต้องอยู่ใกล้ฐาน)</li>
                     <li>• <span className="font-mono text-emerald-300 font-bold">[Q]</span>: เปิดโล่ป้องกันฐาน (เมื่อปลดล็อก)</li>
-                    <li>• <span className="font-mono text-amber-300 font-bold">[F]</span>: ยิงกระสุนระเบิด 90 DMG AOE (เมื่อปลดล็อก)</li>
+                    <li>• <span className="font-mono text-amber-300 font-bold">[F]</span>: ยิงกระสุนระเบิด 150 DMG AOE (เมื่อปลดล็อก)</li>
                   </ul>
                 </div>
 
@@ -3473,8 +3608,8 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
                   <span className="font-bold text-cyan-300 text-xs">การควบคุมบนมือถือ (Touch):</span>
                   <ul className="text-[11px] space-y-0.5 text-slate-300">
                     <li>• ปุ่ม <span className="text-cyan-300 font-bold">[◀] [▶]</span> ซ้ายล่าง: เดินซ้าย/ขวา (กดค้างได้)</li>
-                    <li>• ปุ่มกลม <span className="text-cyan-300 font-bold">[ยิง! (E)]</span> ขวาล่าง: แสดงจำนวนกระสุนคงเหลือ</li>
-                    <li>• ปุ่ม <span className="text-emerald-400 font-bold">[R เติม]</span>: เติมกระสุน 35 นัดเมื่อเดินไปใกล้ฐาน</li>
+                    <li>• ปุ่มกลม <span className="text-cyan-300 font-bold">[ยิง]</span> ขวาล่าง: แสดงจำนวนกระสุนคงเหลือ</li>
+                    <li>• ปุ่ม <span className="text-emerald-400 font-bold">[R เติม]</span>: เติมกระสุน {MAX_AMMO} นัดเมื่อเดินไปใกล้ฐาน</li>
                     <li>• ปุ่ม <span className="text-emerald-300 font-bold">[Q โล่]</span> และ <span className="text-amber-300 font-bold">[F ระเบิด]</span> อยู่ข้างปุ่มยิง</li>
                   </ul>
                 </div>
@@ -3483,10 +3618,10 @@ export const PcShootingGame: React.FC<PcShootingGameProps> = ({
               <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-700 space-y-1">
                 <span className="font-bold text-rose-300 text-xs">ประเภทของไวรัส & ค่า HP:</span>
                 <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-                  <div>• <strong className="text-slate-100">White Virus</strong>: HP 100, Base DMG 10</div>
-                  <div>• <strong className="text-emerald-400">Green Virus</strong>: HP 100, Base DMG 15 (วิ่งไว)</div>
-                  <div>• <strong className="text-rose-400">Red Virus</strong>: HP 500, Base DMG 50 (ตัวใหญ่ เลือดหนา)</div>
-                  <div>• <strong className="text-amber-400">Golden Boss</strong>: HP 1500, บอสใหญ่ด่าน 5 ชนฐานทีเดียวแตก!</div>
+                  <div>• <strong className="text-slate-100">White Virus</strong>: HP 75, Base DMG 8</div>
+                  <div>• <strong className="text-emerald-400">Green Virus</strong>: HP 85, Base DMG 12 (วิ่งไว)</div>
+                  <div>• <strong className="text-rose-400">Red Virus</strong>: HP 280, Base DMG 35 (ตัวใหญ่ เลือดหนา)</div>
+                  <div>• <strong className="text-amber-400">Golden Boss</strong>: โล่ {BOSS_MAX_SHIELD} + HP {BOSS_MAX_HP} (ด่าน 5)</div>
                 </div>
               </div>
             </div>
